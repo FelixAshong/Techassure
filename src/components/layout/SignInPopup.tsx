@@ -15,7 +15,8 @@ type PanelPos = {
   right: number;
 };
 
-export function SignInPopup() {
+/** `stacked` puts a small "Account" label under the icon (header logo row). */
+export function SignInPopup({ stacked = false }: { stacked?: boolean }) {
   const [open, setOpen] = useState(false);
   const mounted = useHydrated();
   const router = useRouter();
@@ -241,17 +242,20 @@ export function SignInPopup() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
+        className={`${styles.trigger} ${stacked ? styles.stacked : ""} ${open ? styles.triggerOpen : ""}`}
         aria-label={user ? `Account: ${user.name}` : "Sign in"}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <User size={26} strokeWidth={1.6} aria-hidden />
-        <span className={styles.label}>
-          {mounted && user ? `Hi, ${user.name.split(" ")[0]}` : "Sign In"}
-          <small>My account</small>
-        </span>
+        <User size={stacked ? 22 : 26} strokeWidth={stacked ? 1.8 : 1.6} aria-hidden />
+        {stacked && <span className={styles.stackLabel}>{mounted && user ? user.name.split(" ")[0] : "Account"}</span>}
+        {!stacked && (
+          <span className={styles.triggerLabel}>
+            {mounted && user ? `Hi, ${user.name.split(" ")[0]}` : "Sign In"}
+            <small>My account</small>
+          </span>
+        )}
       </button>
       {popup}
     </div>
