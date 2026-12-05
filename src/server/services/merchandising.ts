@@ -60,8 +60,8 @@ const SPOTLIGHT = {
   ],
   ideas: [
     { title: "Campus Setup", slugs: ["macbook-air-13-m4", "airpods-4"], href: "/shop?category=laptops", count: { category: "laptops" } },
-    { title: "Creator Kit", slugs: ["iphone-17-pro-max", "apple-magsafe-charger"], href: "/shop?q=pro", count: { q: "pro" } },
-    { title: "Study on iPad", slugs: ["ipad-air-13-m4", "apple-pencil-usb-c"], href: "/shop?category=tablets", count: { category: "tablets" } },
+    { title: "Creator Kit", slugs: ["iphone-17-pro-max", "apple-20w-usb-c-power-adapter"], href: "/shop?q=pro", count: { q: "pro" } },
+    { title: "Study on iPad", slugs: ["ipad-air-13-m4", "apple-magic-keyboard-for-ipad"], href: "/shop?category=tablets", count: { category: "tablets" } },
     { title: "Sound Corner", slugs: ["harman-kardon-onyx-studio-9", "beats-solo-pro"], href: "/shop?category=audio", count: { category: "audio" } },
     { title: "Under GH₵5,000", slugs: ["iphone-13", "samsung-galaxy-a36-5g"], href: "/shop?sort=price-asc", count: { max: 4999 } },
   ] as const,
