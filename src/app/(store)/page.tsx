@@ -37,7 +37,7 @@ export default async function HomePage() {
         <DealSpotlight deals={d.dealsOfTheDay} />
         <ProductRow title="Best Deals" href="/shop?deals=1" items={d.bestDeals} />
         <ProductRow title="New Arrivals" href="/shop?sort=newest" items={d.rows.newArrivals} />
-        <ProductRow title="Tested UK Used" href="/shop?condition=uk-used" items={d.rows.ukUsed} />
+        <ProductRow title="Used" href="/shop?condition=uk-used" items={d.rows.ukUsed} />
         <OfferBanners {...d.banners} />
         <ProductRow title="TVs & Air Conditioners" href="/shop?category=televisions" items={d.rows.tvsAndAcs} />
         <ProductRow title="Laptops" href="/shop?category=laptops" items={d.rows.laptops} />
