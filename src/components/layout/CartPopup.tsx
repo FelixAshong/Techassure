@@ -19,7 +19,8 @@ function formatCount(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export function CartPopup() {
+/** `stacked` puts a small "Cart" label under the icon (header logo row). */
+export function CartPopup({ stacked = false }: { stacked?: boolean }) {
   const [open, setOpen] = useState(false);
   const mounted = useHydrated();
   const lines = useCart((st) => st.lines);
@@ -177,15 +178,15 @@ export function CartPopup() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
+        className={`${styles.trigger} ${stacked ? styles.stacked : ""} ${open ? styles.triggerOpen : ""}`}
         aria-label="Shopping cart"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <ShoppingCart size={26} strokeWidth={1.6} aria-hidden />
+        <ShoppingCart size={stacked ? 22 : 26} strokeWidth={stacked ? 1.8 : 1.6} aria-hidden />
         {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
-        <span className={styles.label}>Cart</span>
+        {stacked ? <span className={styles.stackLabel}>Cart</span> : <span className={styles.triggerLabel}>Cart</span>}
       </button>
       {popup}
     </div>
