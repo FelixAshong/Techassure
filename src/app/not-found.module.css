@@ -99,7 +99,7 @@
 }
 
 .phone:hover {
-  border-color: rgba(123, 47, 247, 0.35);
+  border-color: rgba(14, 127, 192, 0.35);
   color: var(--purple);
   transform: translateY(-2px);
 }
