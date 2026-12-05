@@ -21,7 +21,7 @@ import { useCarousel } from "./useCarousel";
 type Deal = HomePageData["dealsOfTheDay"][number];
 
 /** "Deal of the Day" slider between Trending and Best Deals. Each deal picks its own look
-    (merchandising.ts SPOTLIGHT.dealsOfTheDay): "split", "bigprice" or "lineup". */
+    (merchandising.ts SPOTLIGHT.dealsOfTheDay): "split" or "bigprice". */
 export function DealSpotlight({ deals }: { deals: Deal[] }) {
   const count = deals.length;
   const { active, go, rootProps } = useCarousel(count, 7000);
@@ -146,20 +146,12 @@ function OffMark({ off }: { off: number }) {
 /** Drops a photo by its empty space underneath so the product stands on the card's edge. */
 const foot = (share: number) => ({ "--foot": `${(share * 100).toFixed(1)}%` }) as React.CSSProperties;
 
-/** Products grouped as in design 05 (or one group photo), optionally with the % off sticker. */
+/** Products grouped as in design 05, optionally with the % off sticker. */
 function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
-  const { product, extras, photo } = deal;
+  const { product, extras } = deal;
   const off = percentOff(product.price, product.originalPrice);
-  if (photo) {
-    return (
-      <div className={styles.spotArt} data-look="lineup">
-        <Image src={photo} alt={product.title} width={760} height={320} sizes="(max-width: 900px) 92vw, 640px" className={styles.spotLineup} />
-        {sticker && off ? <OffMark off={off} /> : null}
-      </div>
-    );
-  }
   return (
-    <div className={styles.spotArt} data-look={sticker ? "split" : undefined}>
+    <div className={styles.spotArt} data-look={sticker ? "split" : undefined} data-wide={deal.wide || undefined}>
       <div className={styles.spotStage}>
         {extras[0] && (
           <Image
