@@ -21,6 +21,8 @@ export type CatalogEntry = {
   summary: string;
   description?: string;
   images: string[];
+  /** Photo for product cards only. */
+  cardImage?: string;
   colors?: string[];
   variants: V[];
   specs?: Record<string, string>;
@@ -588,7 +590,8 @@ export const CATALOG: CatalogEntry[] = [
     summary: "The newest iPhone. 256GB in eSIM, physical-SIM or network-locked versions, sealed with 1-year warranty.",
     description:
       "Brand new iPhone 18 Pro Max, sealed in box with a 1-year warranty.\n\nChoose eSIM (unlocked), physical SIM, or the network-locked eSIM version at a lower price. Ask us which networks the locked model supports before you buy.",
-    images: img("iphone-18-pro-max-colours", "iphone-18-pro-max-3d", "iphone-18-pro-max-3d-flat", "iphone-18-pro-max", "iphone-18-pro-max-burgundy", "iphone-18-pro-max-blue"),
+    images: img("iphone-18-pro-max-colours", "iphone-18-pro-max-burgundy-pair", "iphone-18-pro-max-silver-pair", "iphone-18-pro-max-glacier-blue-pair", "iphone-18-pro-max-black-pair", "iphone-18-pro-max-3d", "iphone-18-pro-max-3d-flat"),
+    cardImage: "/images/products/iphone-18-pro-max-card.png",
     colors: ["Burgundy", "Silver", "Glacier Blue", "Black"],
     variants: [
       ["256GB · eSIM", 17999, 19500, 5], // flyer
