@@ -32,15 +32,27 @@ export default async function HomePage() {
       <div className={`container ${styles.body}`}>
         <BrandGrid brands={d.brands} />
         <TrendingTabs tabs={d.trending} />
-        {d.dealOfTheDay && <DealSpotlight {...d.dealOfTheDay} />}
-        <ProductRow title="Best Deals" href="/shop?deals=1" items={d.bestDeals} />
-        <OfferBanners flash={d.banners.flash} newArrival={d.banners.newArrival} />
-        <ProductRow title="Recommended for You" href="/shop?category=accessories" items={d.recommended} />
+        <DealSpotlight deals={d.dealsOfTheDay} />
+        <ProductRow
+          title="Best Deals"
+          href="/shop?deals=1"
+          items={d.bestDeals}
+        />
+        <OfferBanners
+          flash={d.banners.flash}
+          newArrival={d.banners.newArrival}
+        />
+        <ProductRow
+          title="Recommended for You"
+          href="/shop?category=accessories"
+          items={d.recommended}
+        />
         <UpgradeIdeas ideas={d.ideas} />
         <ProductRow
           title="Deals of the Day"
           href="/shop?deals=1"
           items={d.dayDeals}
+          rail
           extra={
             <span className={styles.chip}>
               <Clock size={14} aria-hidden /> New picks every day
