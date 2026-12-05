@@ -65,7 +65,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "phones",
     condition: "new",
     summary: "6.3-inch ProMotion, A19 Pro and pro camera system in a compact body. eSIM, unlocked.",
-    images: img("iphone-17-pro-blue", "iphone-17-pro-silver"),
+    images: img("iphone-17-pro-deepblue", "iphone-17-pro-silver-2"),
     colors: ["Deep Blue", "Silver", "Cosmic Orange"],
     variants: [
       ["256GB", 22000, undefined, 5],
@@ -82,7 +82,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "phones",
     condition: "new",
     summary: "The thinnest iPhone ever — 5.6mm titanium design with A19 Pro. eSIM only.",
-    images: img("iphone-air-skyblue"),
+    images: img("iphone-air-skyblue", "iphone-air-colours"),
     colors: ["Sky Blue", "Space Black", "Cloud White", "Light Gold"],
     variants: [
       ["256GB", 19000, undefined, 3],
@@ -99,7 +99,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "phones",
     condition: "new",
     summary: "ProMotion 120Hz comes to the standard iPhone, with 256GB base storage and A19.",
-    images: img("iphone-17-black", "iphone-17-lavender", "iphone-17-sage"),
+    images: img("iphone-17-black", "iphone-17-lavender-2", "iphone-17-sage"),
     colors: ["Black", "Lavender", "Sage", "Mist Blue", "White"],
     variants: [
       ["256GB", 15500, undefined, 7],
@@ -150,7 +150,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "phones",
     condition: "new",
     summary: "Brand new, sealed. A18, Camera Control and Apple Intelligence ready.",
-    images: img("iphone-16-black", "iphone-16-teal"),
+    images: img("iphone-16-black", "iphone-16-teal", "iphone-16-ultramarine"),
     colors: ["Black", "Teal", "Ultramarine", "Pink", "White"],
     variants: [
       ["128GB", 11500, undefined, 5],
@@ -336,7 +336,7 @@ export const CATALOG: CatalogEntry[] = [
     condition: "uk-used",
     summary: "UK used, grade A. Titanium, S Pen and 200MP camera — flagship for less.",
     description: "Tested and graded. Comes with S Pen and charging cable.",
-    images: img("galaxy-s24-ultra"),
+    images: img("galaxy-s24-ultra", "galaxy-s24-ultra-black", "galaxy-s24-ultra-gray", "galaxy-s24-ultra-yellow", "galaxy-s24-ultra-colours"),
     colors: ["Titanium Black", "Titanium Gray"],
     variants: [["12GB / 256GB", 9000, 10200, 3]],
     specs: { Display: '6.8" QHD+ AMOLED', Chip: "Snapdragon 8 Gen 3", Camera: "200MP" },
@@ -588,7 +588,7 @@ export const CATALOG: CatalogEntry[] = [
     summary: "The newest iPhone. 256GB in eSIM, physical-SIM or network-locked versions, sealed with 1-year warranty.",
     description:
       "Brand new iPhone 18 Pro Max, sealed in box with a 1-year warranty.\n\nChoose eSIM (unlocked), physical SIM, or the network-locked eSIM version at a lower price. Ask us which networks the locked model supports before you buy.",
-    images: img("iphone-18-pro-max", "iphone-18-pro-max-burgundy"),
+    images: img("iphone-18-pro-max", "iphone-18-pro-max-burgundy", "iphone-18-pro-max-blue"),
     colors: ["Burgundy", "Silver", "Glacier Blue", "Black"],
     variants: [
       ["256GB · eSIM", 17999, 19500, 5], // flyer
@@ -683,7 +683,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "laptops",
     condition: "new",
     summary: "M5 Pro MacBook Pro with Liquid Retina XDR. 14-inch with 2TB or 16-inch with 1TB.",
-    images: img("macbook-pro-m5-m6", "macbook-pro-16-silver"),
+    images: img("macbook-pro-m5-pro-black", "macbook-pro-m5-pro-pair"),
     colors: ["Space Black", "Silver"],
     variants: [
       ['14" · 15-core CPU, 16-core GPU · 24GB / 2TB', 29000, undefined, 1], // flyer
@@ -700,7 +700,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "laptops",
     condition: "new",
     summary: "The new M6 MacBook Pro: 12-core CPU, 12-core GPU, 1TB and a 14-inch Liquid Retina XDR display.",
-    images: img("macbook-pro-m5-m6", "macbook-pro-14-black"),
+    images: img("macbook-pro-m6-black", "macbook-pro-14-black"),
     colors: ["Space Black", "Silver"],
     variants: [
       ["M6 · 16GB / 1TB", 25499, undefined, 2], // flyer
@@ -718,7 +718,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "laptops",
     condition: "new",
     summary: "All-in-one 24-inch 4.5K iMac with M4, 16GB memory and 256GB storage.",
-    images: img("imac-24-m4-blue"),
+    images: img("imac-24-m4-blue", "imac-24-m4-silver"),
     colors: ["Blue", "Silver", "Green", "Pink", "Yellow", "Orange", "Purple"],
     variants: [["M4 · 16GB / 256GB", 21800, undefined, 1]], // flyer (Black Friday)
     specs: { Display: '24" 4.5K Retina', Chip: "Apple M4", Memory: "16GB", Warranty: "1 year" },
