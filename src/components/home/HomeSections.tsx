@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { formatGHS } from "@/lib/money";
 import { STORE } from "@/lib/store-info";
 import type { ProductCardDTO } from "@/lib/types";
-import type { HomePageData, HomeTile } from "@/server/services/merchandising";
+import type { HomePageData } from "@/server/services/merchandising";
 import styles from "./Home.module.css";
 
 type Img = { src: string; alt: string } | undefined;
@@ -29,7 +29,15 @@ export function TrustBar({ freeThreshold }: { freeThreshold: number }) {
     { Icon: Truck, title: "Delivery across Ghana", text: `Free in Accra over ${formatGHS(freeThreshold)}` },
     { Icon: ShieldCheck, title: "Tested & warrantied", text: "New and UK used" },
     { Icon: RefreshCcw, title: "Swap & sell", text: "Instant trade-in estimate" },
-    { Icon: Store, title: "Two branches", text: "UPSA · KNUST" },
+    {
+      Icon: Store,
+      title: "Two branches",
+      // One line per branch, in full: "Opposite Sel Filling Station, UPSA, Accra".
+      text: STORE.branches.map(({ place, city }) => {
+        const line = place.replace(/ \((.+)\)$/, ", $1");
+        return line.includes(city) ? line : `${line}, ${city}`;
+      }),
+    },
   ];
   return (
     <section className={styles.strip} aria-label="Why shop with techassure">
@@ -39,33 +47,14 @@ export function TrustBar({ freeThreshold }: { freeThreshold: number }) {
             <Icon size={28} strokeWidth={1.5} aria-hidden />
             <p>
               <b>{title}</b>
-              <span>{text}</span>
+              {(Array.isArray(text) ? text : [text]).map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </p>
           </li>
         ))}
       </ul>
     </section>
-  );
-}
-
-/** Design 02 category cards. */
-export function CategoryCards({ items }: { items: HomeTile[] }) {
-  if (!items.length) return null;
-  return (
-    <nav className={styles.cats} aria-label="Shop by category">
-      {items.map((c) => (
-        <Link key={c.title} href={c.href} className={styles.cat}>
-          <Image src={c.image} alt="" width={320} height={320} />
-          <span>
-            <b>{c.title}</b>
-            <small>{c.text}</small>
-          </span>
-          <i>
-            <ChevronRight size={16} strokeWidth={2.4} aria-hidden />
-          </i>
-        </Link>
-      ))}
-    </nav>
   );
 }
 
