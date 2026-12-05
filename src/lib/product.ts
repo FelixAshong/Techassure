@@ -45,6 +45,7 @@ export function toCard(p: Product): ProductCardDTO {
     defaultVariantId: v.id,
     defaultVariantLabel: v.label,
     defaultColor: p.colors[0],
+    warrantyMonths: p.warrantyMonths || undefined,
   };
 }
 
