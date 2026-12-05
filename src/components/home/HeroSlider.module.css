@@ -313,11 +313,11 @@
 /* sized by the tile's height so the phone stays big as the hero grows */
 .tile img {
   position: absolute;
-  right: -3%;
-  bottom: -6%;
+  right: -14%;
+  bottom: -12%;
   width: auto;
-  max-width: 56%;
-  height: 92%;
+  max-width: 76%;
+  height: 116%;
   object-fit: contain;
   object-position: right bottom;
   filter: drop-shadow(0 14px 14px rgba(4, 25, 44, 0.3));
