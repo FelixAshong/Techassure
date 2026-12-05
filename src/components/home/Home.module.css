@@ -47,63 +47,105 @@
   font-weight: 600;
 }
 
-/* trending tabs */
-.headTabs {
-  flex-wrap: wrap;
-}
-
-.tabs {
+/* trending: design 03 swipe rail */
+.railHead {
   display: flex;
-  gap: 26px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 22px;
 }
 
-.tabs button {
-  position: relative;
-  padding: 4px 0;
+.railHead h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.seg button {
+  padding: 7px 14px;
+  border-radius: 9px;
   color: var(--mute);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.tabs button[aria-selected="true"] {
+.seg button[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(13, 19, 36, 0.12);
+}
+
+.viewAll {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
   color: var(--ocean);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.tabs button[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -19px;
-  height: 2px;
-  background: var(--ocean);
+.railNav {
+  display: flex;
+  gap: 8px;
+}
+
+.railNav button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.railNav button:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* 4.6 cards in view so the cut-off one says "swipe for more" */
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * 16px) / 4.6);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  scroll-snap-align: start;
+}
+
+.rail[hidden] {
+  display: none;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
-}
-
-.grid[hidden] {
-  display: none;
-}
-
-.seeAll {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  color: var(--ocean);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.seeAll span {
-  aspect-ratio: 1;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--ocean-tint);
 }
 
 /* trust bar */
@@ -167,33 +209,75 @@
   color: #ffffff;
 }
 
-/* brands */
+/* brands: two marquee rows, the top drifting right, the bottom drifting left */
 .brands {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
+.brandRow {
+  display: flex;
+  width: max-content;
+  animation: brandsLeft 38s linear infinite;
+}
+
+.brandRow[data-dir="right"] {
+  animation-name: brandsRight;
+}
+
+.brands:hover .brandRow {
+  animation-play-state: paused;
+}
+
+.brandTrack {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Six logos per row: each slot is wide enough that one copy of the row is wider
+   than the screen, so the loop never shows the same brand twice at once. */
 .brand {
-  height: 96px;
-  padding: 18px;
+  width: max(180px, 100vw / 5.4);
+  height: 64px;
+  padding: 0 28px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #ffffff;
-  transition: border-color 0.2s ease;
 }
 
-.brand:hover {
-  border-color: var(--ocean);
-}
-
+/* Size comes from logoSize() in HomeSections.tsx (equal visual weight per logo). */
 .brand img {
-  max-height: 40px;
-  width: auto;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
   max-width: 100%;
   object-fit: contain;
+}
+
+@keyframes brandsLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes brandsRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandRow {
+    animation: none;
+  }
 }
 
 /* flash + new arrivals */
@@ -746,6 +830,10 @@
 
 /* responsive */
 @media (max-width: 1100px) {
+  .rail {
+    grid-auto-columns: calc((100% - 3 * 16px) / 3.4);
+  }
+
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -756,10 +844,6 @@
 
   .strip ul {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .brands {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .banners,
@@ -788,6 +872,11 @@
 }
 
 @media (max-width: 640px) {
+  /* Long rows (Best Deals has 12) show their first six on phones: three rows, not six. */
+  .grid > :nth-child(n + 7) {
+    display: none;
+  }
+
   .sec {
     margin-top: 44px;
   }
@@ -805,27 +894,45 @@
     font-size: 21px;
   }
 
-  .headTabs .tabs {
-    order: 3;
-    width: 100%;
-    gap: 18px;
-    overflow-x: auto;
+  .railHead h2 {
+    font-size: 21px;
   }
 
-  .tabs button[aria-selected="true"]::after {
-    bottom: -6px;
+  .seg {
+    order: 3;
+    width: 100%;
+  }
+
+  .seg button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+
+  .railNav {
+    display: none;
+  }
+
+  .rail {
+    grid-auto-columns: 62%;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--page-pad));
+    padding-inline: var(--page-pad);
+    scroll-padding-inline: var(--page-pad);
   }
 
   .strip ul {
     grid-template-columns: 1fr;
   }
 
-  .brands {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .brand {
+    width: max(120px, 100vw / 3.2);
+    height: 52px;
+    padding: 0 20px;
   }
 
-  .brand {
-    height: 76px;
+  .brand img {
+    width: calc(var(--w) * 0.72px);
+    height: calc(var(--h) * 0.72px);
   }
 
   .spotArt {
