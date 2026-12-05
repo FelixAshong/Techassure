@@ -33,7 +33,7 @@ export function toCard(p: Product): ProductCardDTO {
     brand: p.brand,
     category: p.category,
     condition: p.condition,
-    image: p.images[0],
+    image: p.cardImage ?? p.images[0],
     price: v.price,
     originalPrice: v.compareAtPrice,
     badge,
