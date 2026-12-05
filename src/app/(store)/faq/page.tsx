@@ -6,7 +6,7 @@ import { STORE } from "@/lib/store-info";
 export const metadata: Metadata = { title: "FAQ", description: "Answers about UK used phones, swaps, payment, delivery and warranty at techassure." };
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
-  { q: "What does “UK used” mean?", a: "Pre-owned devices sourced from the UK, inspected and graded by us before sale. They come with a 3-month warranty and battery health of 85% or more unless stated." },
+  { q: "What does “UK used” mean?", a: "Pre-owned devices sourced from the UK, inspected and graded by us before sale. They come with a 1-year warranty and battery health of 85% or more unless stated." },
   { q: "How does swapping work?", a: <>Get an instant estimate on our <Link href="/swap">Swap page</Link>, then bring your device for a free 10-minute inspection. We confirm the final offer and you top up the difference.</> },
   { q: "Which payment methods do you accept?", a: "MTN MoMo, Telecel Cash, AT Money, Visa/Mastercard, bank transfer, and cash or MoMo when you pick up or receive your order." },
   { q: "Do you deliver outside Accra?", a: <>Yes — by courier to all regions, usually within 1–3 working days. See <Link href="/policies/delivery">delivery &amp; pickup</Link>.</> },
