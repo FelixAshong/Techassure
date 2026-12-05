@@ -142,7 +142,9 @@ export async function homePageData(settings: StoreSettings) {
   const deals = cards
     .filter((c) => c.originalPrice)
     .sort((a, b) => (percentOff(b.price, b.originalPrice) ?? 0) - (percentOff(a.price, a.originalPrice) ?? 0));
-  const bestDeals = deals.slice(0, 12); // two rows of six on desktop
+  // Deal of the Day products already have their own slide, so they are not repeated here.
+  const spotlightSlugs = new Set<string>(SPOTLIGHT.dealsOfTheDay.map((d) => d.slug));
+  const bestDeals = deals.filter((c) => !spotlightSlugs.has(c.slug)).slice(0, 12); // two rows of six on desktop
 
   const ideas = SPOTLIGHT.ideas.map((idea) => {
     const c = idea.count as { category?: string; q?: string; max?: number };
@@ -221,12 +223,8 @@ export async function homePageData(settings: StoreSettings) {
     ukUsed: take(ukUsed),
     tvsAndAcs: take(cards.filter((c) => c.category === "televisions" || c.category === "air-conditioners")),
     laptops: take(cards.filter((c) => c.category === "laptops")),
-    accessories: take(
-      [...live]
-        .filter((p) => ["accessories", "audio", "wearables", "gaming"].includes(p.category))
-        .sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating)
-        .map(toCard),
-    ),
+    // Newest first: there are no reviews yet to rank by popularity.
+    accessories: take(cards.filter((c) => ["accessories", "audio", "wearables", "gaming"].includes(c.category))),
   };
 
   return {
