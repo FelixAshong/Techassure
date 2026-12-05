@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const POINTS = [
   { Icon: BadgeCheck, title: "Tested before sale", text: "Every UK used device is inspected and graded — battery, screen, cameras, Face ID and network." },
   { Icon: RefreshCcw, title: "Swap & upgrade", text: "Trade in your old phone or laptop towards a new one and top up the difference." },
-  { Icon: ShieldCheck, title: "Warranty included", text: "12 months on brand new, 3 months on UK used, plus a 7-day fault return." },
+  { Icon: ShieldCheck, title: "Warranty included", text: "1 year on everything, brand new and UK used, plus a 7-day fault return." },
   { Icon: MapPin, title: "Right on campus", text: `Visit us at ${STORE.address} — inspect before you pay.` },
 ];
 
