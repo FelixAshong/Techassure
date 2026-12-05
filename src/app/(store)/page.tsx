@@ -3,7 +3,6 @@ import { DealSpotlight } from "@/components/home/DealSpotlight";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import {
   BrandGrid,
-  CategoryCards,
   DealsAndNewsletter,
   OfferBanners,
   ProductRow,
@@ -31,7 +30,6 @@ export default async function HomePage() {
         <TrustBar freeThreshold={settings.delivery.freeThreshold} />
       </div>
       <div className={`container ${styles.body}`}>
-        <CategoryCards items={d.categories} />
         <TrendingTabs tabs={d.trending} />
         <BrandGrid brands={d.brands} />
         <ProductRow title="Best Deals" href="/shop?deals=1" items={d.bestDeals} />
