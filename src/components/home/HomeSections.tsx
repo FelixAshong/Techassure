@@ -3,16 +3,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   ChevronRight,
-  Gift,
+  MessageCircle,
   RefreshCcw,
   ShieldCheck,
   Store,
   Truck,
-  Zap,
 } from "lucide-react";
 import { NewsletterForm } from "@/components/layout/Newsletter";
 import { ProductCard } from "@/components/product/ProductCard";
-import { formatGHS } from "@/lib/money";
+import { InstagramIcon } from "@/components/icons/SocialIcons";
+import { formatGHS, percentOff } from "@/lib/money";
 import { STORE } from "@/lib/store-info";
 import type { ProductCardDTO } from "@/lib/types";
 import type { HomePageData } from "@/server/services/merchandising";
@@ -184,40 +184,167 @@ export function ProductRow({
   );
 }
 
-/** Design 03 Flash Offers + New Arrivals banners. */
-export function OfferBanners({
-  flash,
-  newArrival,
+type Banners = HomePageData["banners"];
+
+/** Flash offers mark: a filled amber lightning bolt with a lit edge, like a sale sticker. */
+function FlashBolt() {
+  return (
+    <svg
+      className={styles.offerMark}
+      width="20"
+      height="26"
+      viewBox="0 0 20 26"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="flash-bolt" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0" stopColor="#ffe37a" />
+          <stop offset="0.55" stopColor="#ffb020" />
+          <stop offset="1" stopColor="#f07800" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12.6 0.8 1.6 14.6h7.1l-2.3 10.6 11.9-15.1h-7.3l1.6-9.3z"
+        fill="url(#flash-bolt)"
+        stroke="#b85600"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <path d="M11.4 3.6 4.3 12.9h2.4z" fill="#fff6cf" opacity="0.8" />
+    </svg>
+  );
+}
+
+/** New arrival mark: a shop swing tag with a punched hole, a string and "NEW" on it. */
+function NewTag() {
+  return (
+    <svg
+      className={styles.offerMark}
+      width="46"
+      height="22"
+      viewBox="0 0 46 22"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="new-tag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a9be0" />
+          <stop offset="1" stopColor="#0b6aa6" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12.6 11C9 9 6 4 1 1.5"
+        fill="none"
+        stroke="#8a94a6"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M6 11 12.5 3.2C13 2.6 13.6 2.3 14.4 2.3H43a2 2 0 0 1 2 2v13.4a2 2 0 0 1-2 2H14.4c-.8 0-1.4-.3-1.9-.9z"
+        fill="url(#new-tag)"
+        stroke="#0a5a8e"
+        strokeWidth="0.8"
+      />
+      <circle
+        cx="12.6"
+        cy="11"
+        r="1.7"
+        fill="#ffffff"
+        stroke="#0a5a8e"
+        strokeWidth="0.6"
+      />
+      <text
+        x="30"
+        y="14.6"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="800"
+        fill="#ffffff"
+        letterSpacing="0.4"
+      >
+        NEW
+      </text>
+    </svg>
+  );
+}
+
+/** A product standing on the card's floor, with a soft mirror image under it. `fit` says where
+    the product sits in its photo, so its base meets the floor line and every product shows at
+    the same height however much empty space its photo has. */
+function FloorShot({
+  image,
+  fit,
 }: {
-  flash: Img;
-  newArrival: Img;
+  image: { src: string };
+  fit: { foot: number; fill: number };
 }) {
+  const style = {
+    "--foot": `${(fit.foot * 100).toFixed(1)}%`,
+    "--fill": fit.fill.toFixed(3),
+  } as React.CSSProperties;
+  return (
+    <span className={styles.room} style={style} aria-hidden>
+      <Image
+        src={image.src}
+        alt=""
+        width={420}
+        height={420}
+        className={styles.roomP}
+      />
+      <Image
+        src={image.src}
+        alt=""
+        width={420}
+        height={420}
+        className={styles.roomR}
+      />
+    </span>
+  );
+}
+
+/** Design 02 "Floor & Reflection": Flash offers + New Arrivals banners. */
+export function OfferBanners({ flash, newArrival }: Banners) {
   return (
     <section className={`${styles.sec} ${styles.banners}`}>
-      <div className={styles.flash}>
-        <h2>
-          <Zap size={30} aria-hidden /> Flash offers
-        </h2>
-        <p>Top tech, lower prices. Real price drops on tested devices.</p>
-        <Link href="/shop?deals=1" className={styles.pill}>
-          Shop Now <ArrowRight size={16} aria-hidden />
-        </Link>
-        {flash && <Image src={flash.src} alt="" width={360} height={360} />}
-      </div>
-      <div className={styles.newArr}>
-        <h2>New Arrivals</h2>
-        <p>iPhone 18 Pro Max is here, from 256GB.</p>
-        <Link
-          href="/shop?sort=newest"
-          className={`${styles.pill} ${styles.pillDark}`}
-        >
-          Explore Now <ArrowRight size={16} aria-hidden />
-        </Link>
-        <span className={styles.tag}>NEW</span>
-        {newArrival && (
-          <Image src={newArrival.src} alt="" width={360} height={360} />
-        )}
-      </div>
+      {flash && (
+        <div className={styles.flash}>
+          <div className={styles.offerCopy}>
+            <span className={styles.offerKick}>
+              <FlashBolt /> Flash offers
+            </span>
+            <h2>
+              {flash.upTo > 0
+                ? `Up to ${flash.upTo}% off`
+                : "Top tech, lower prices"}
+            </h2>
+            <p>Real price drops on tested devices, today only.</p>
+            <Link
+              href="/shop?deals=1"
+              className={`${styles.btn} ${styles.btnLight}`}
+            >
+              Shop flash offers <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <FloorShot image={flash.image} fit={flash.fit} />
+        </div>
+      )}
+      {newArrival && (
+        <div className={styles.newArr}>
+          <div className={styles.offerCopy}>
+            <span className={styles.offerKick}>
+              <NewTag /> New arrival
+            </span>
+            <h2>{newArrival.title}</h2>
+            <p>From {formatGHS(newArrival.from)}, 256GB.</p>
+            <Link
+              href="/shop?sort=newest"
+              className={`${styles.btn} ${styles.btnInk}`}
+            >
+              Explore new arrivals <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <FloorShot image={newArrival.image} fit={newArrival.fit} />
+        </div>
+      )}
     </section>
   );
 }
@@ -240,8 +367,8 @@ export function UpgradeIdeas({ ideas }: { ideas: HomePageData["ideas"] }) {
                   key={img.src}
                   src={img.src}
                   alt=""
-                  width={240}
-                  height={240}
+                  width={360}
+                  height={360}
                 />
               ))}
             </span>
@@ -296,34 +423,56 @@ export function SwapPromo({ swap }: { swap: HomePageData["swap"] }) {
   );
 }
 
-/** Design 02 Exclusive Deals + newsletter pair. */
-export function DealsAndNewsletter() {
+/** Design 05 "One sign-up band": the newsletter as one wide band, with the three biggest
+    live price drops underneath so the promise of deals is backed by real ones. */
+export function DealsAndNewsletter({ deals }: { deals: ProductCardDTO[] }) {
   return (
-    <section className={`${styles.sec} ${styles.pair}`}>
-      <div className={styles.exclusive}>
-        <span className={styles.gift}>
-          <Gift size={40} strokeWidth={1.6} aria-hidden />
-        </span>
+    <section className={styles.sec}>
+      <div className={styles.signup}>
         <div>
-          <h2>Exclusive Deals for You!</h2>
-          <p>
-            Weekly drops on tested phones, posted first on{" "}
-            {STORE.instagramHandle}.
+          <p className={styles.signupKick}>Exclusive deals for you</p>
+          <h2>Hear about price drops first</h2>
+          <p>New stock, swap prices and member-only deals. No spam.</p>
+        </div>
+        <div>
+          <NewsletterForm
+            className={styles.newsForm}
+            buttonLabel="Sign up"
+            placeholder="Enter your email"
+            statusClassName={styles.newsStatus}
+          />
+          <p className={styles.follow}>
+            Or follow us:
+            <a href={STORE.socials.instagram} target="_blank" rel="noopener noreferrer">
+              <InstagramIcon size={15} /> {STORE.instagramHandle}
+            </a>
+            <a href={STORE.whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={15} aria-hidden /> WhatsApp
+            </a>
           </p>
-          <Link href="/shop?deals=1">
-            Shop Deals <ArrowRight size={16} aria-hidden />
-          </Link>
         </div>
       </div>
-      <div className={styles.news}>
-        <h2>Get the Latest Tech &amp; Deals</h2>
-        <p>New stock and swap prices in your inbox. No spam.</p>
-        <NewsletterForm
-          className={styles.newsForm}
-          placeholder="Enter your email"
-          statusClassName={styles.newsStatus}
-        />
-      </div>
+      {deals.length > 0 && (
+        <div className={styles.dealStrip}>
+          {deals.map((p) => (
+            <Link key={p.id} href={`/product/${p.slug}`} className={styles.dealChip}>
+              <Image src={p.image} alt="" width={54} height={54} />
+              <span>
+                <b>{p.title}</b>
+                <small>
+                  {p.originalPrice && <s>{formatGHS(p.originalPrice)}</s>} {formatGHS(p.price)}
+                </small>
+              </span>
+              {percentOff(p.price, p.originalPrice) && (
+                <em>-{percentOff(p.price, p.originalPrice)}%</em>
+              )}
+            </Link>
+          ))}
+          <Link href="/shop?deals=1" className={styles.allDeals}>
+            All deals <ArrowRight size={16} aria-hidden />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
