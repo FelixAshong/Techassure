@@ -38,10 +38,7 @@ export default async function HomePage() {
           href="/shop?deals=1"
           items={d.bestDeals}
         />
-        <OfferBanners
-          flash={d.banners.flash}
-          newArrival={d.banners.newArrival}
-        />
+        <OfferBanners {...d.banners} />
         <ProductRow
           title="Recommended for You"
           href="/shop?category=accessories"
@@ -60,7 +57,7 @@ export default async function HomePage() {
           }
         />
         <SwapPromo swap={d.swap} />
-        <DealsAndNewsletter />
+        <DealsAndNewsletter deals={d.bestDeals.slice(0, 3)} />
       </div>
     </>
   );
