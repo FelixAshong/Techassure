@@ -392,7 +392,11 @@
 
 /* the storage/colour the shown price is for (phones and laptops) */
 .spec {
+  overflow: hidden;
+  max-width: 100%;
   margin: 0 0 3px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #3a5470;
   font-size: 12px;
   font-weight: 600;
