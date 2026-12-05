@@ -216,7 +216,12 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
                         role="radio"
                         aria-checked={c === p.color}
                         className={`${styles.variantChip} ${c === p.color ? styles.variantChipActive : ""}`}
-                        onClick={() => p.setColor(c)}
+                        onClick={() => {
+                          p.setColor(c);
+                          // show that colour's photo when the gallery has one (e.g. ".../iphone-18-pro-max-glacier-blue-pair.png")
+                          const shot = gallery.findIndex((src) => src.includes(`-${c.toLowerCase().replace(/\s+/g, "-")}`));
+                          if (shot >= 0) setActiveImage(shot);
+                        }}
                       >
                         {c}
                       </button>
