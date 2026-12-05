@@ -455,8 +455,8 @@ export const CATALOG: CatalogEntry[] = [
     images: img("ipad-11-yellow"),
     colors: ["Yellow", "Blue", "Pink", "Silver"],
     variants: [
-      ["128GB Wi-Fi", 5700, undefined, 6], // flyer
-      ["256GB Wi-Fi", 7900, undefined, 3], // flyer
+      ["128GB · Wi-Fi only", 5700, undefined, 6], // flyer
+      ["256GB · Wi-Fi only", 7900, undefined, 3], // flyer
     ],
     specs: { Display: '11" Liquid Retina', Chip: "A16", Connectivity: "Wi-Fi 6" },
     tags: ["ipad", "tablet", "students"],
@@ -472,8 +472,8 @@ export const CATALOG: CatalogEntry[] = [
     images: img("ipad-10-blue"),
     colors: ["Blue", "Silver", "Pink"],
     variants: [
-      ["64GB Wi-Fi", 4900, undefined, 5], // flyer
-      ["256GB Wi-Fi", 6500, undefined, 2], // flyer
+      ["64GB · Wi-Fi only", 4900, undefined, 5], // flyer
+      ["256GB · Wi-Fi only", 6500, undefined, 2], // flyer
     ],
     specs: { Display: '10.9" Liquid Retina', Chip: "A14 Bionic", Port: "USB-C" },
     tags: ["ipad", "tablet", "students"],
@@ -486,7 +486,7 @@ export const CATALOG: CatalogEntry[] = [
     summary: "UK used, like new. Tandem OLED and M4 in the portable 11-inch size.",
     images: img("ipad-pro-11-black"),
     colors: ["Space Black"],
-    variants: [["256GB Wi-Fi", 8500, undefined, 1]],
+    variants: [["256GB · Wi-Fi only", 8500, undefined, 1]],
     specs: { Display: '11" Ultra Retina XDR OLED', Chip: "Apple M4" },
     tags: ["ipad", "tablet", "uk used"],
   },
@@ -498,7 +498,7 @@ export const CATALOG: CatalogEntry[] = [
     summary: "The 8.3-inch iPad mini with A17 Pro and Apple Pencil Pro support.",
     images: img("ipad-mini-blue"),
     colors: ["Blue", "Purple", "Starlight", "Space Gray"],
-    variants: [["128GB Wi-Fi", 7200, undefined, 2]],
+    variants: [["128GB · Wi-Fi only", 7200, undefined, 2]],
     specs: { Display: '8.3" Liquid Retina', Chip: "A17 Pro" },
     tags: ["ipad", "tablet"],
   },
@@ -596,7 +596,7 @@ export const CATALOG: CatalogEntry[] = [
     variants: [
       ["256GB · eSIM", 17999, 19500, 5], // flyer
       ["256GB · Physical SIM", 18900, 21000, 4], // flyer
-      ["256GB · eSIM, network locked", 12000, 14500, 3], // flyer
+      ["256GB · eSIM Locked", 12000, 14500, 3], // flyer
     ],
     specs: { Storage: "256GB", SIM: "eSIM, physical SIM or locked eSIM", Warranty: "1 year" },
     tags: ["iphone", "eSIM", "flagship", "mega sales"],
@@ -657,7 +657,7 @@ export const CATALOG: CatalogEntry[] = [
     images: img("ipad-pro-13-m5-spaceblack"),
     colors: ["Space Black", "Silver"],
     variants: [
-      ["256GB · Wi-Fi", 15000, undefined, 2], // flyer
+      ["256GB · Wi-Fi only", 15000, undefined, 2], // flyer
       ["256GB · Wi-Fi + Cellular", 16500, undefined, 2], // flyer
     ],
     specs: { Display: '13" Ultra Retina XDR', Chip: "Apple M5", Warranty: "1 year" },
@@ -673,8 +673,8 @@ export const CATALOG: CatalogEntry[] = [
     images: img("ipad-air-13-blue", "ipad-air-13-purple"),
     colors: ["Blue", "Purple", "Starlight", "Space Grey"],
     variants: [
-      ["128GB · Wi-Fi", 10500, undefined, 3], // flyer
-      ["256GB · Wi-Fi", 12800, undefined, 2], // flyer
+      ["128GB · Wi-Fi only", 10500, undefined, 3], // flyer
+      ["256GB · Wi-Fi only", 12800, undefined, 2], // flyer
     ],
     specs: { Display: '13" Liquid Retina', Chip: "Apple M4", Warranty: "1 year" },
     tags: ["ipad", "tablet", "students"],
