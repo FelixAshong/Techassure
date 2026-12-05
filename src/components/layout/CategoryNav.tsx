@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  AirVent,
   ArrowRight,
   BatteryMedium,
   ChevronDown,
@@ -15,6 +16,7 @@ import {
   RefreshCcw,
   Smartphone,
   Tablet,
+  Tv,
   Watch,
   X,
 } from "lucide-react";
@@ -28,8 +30,10 @@ const NAV = [
   { label: "Laptops", href: "/shop?category=laptops", Icon: Laptop },
   { label: "iPads", href: "/shop?category=tablets", Icon: Tablet },
   { label: "Watches", href: "/shop?category=wearables", Icon: Watch },
-  { label: "Audio", href: "/shop?category=audio", Icon: Headphones },
+  { label: "Sounds", href: "/shop?category=audio", Icon: Headphones },
   { label: "Gaming", href: "/shop?category=gaming", Icon: Gamepad2 },
+  { label: "TVs", href: "/shop?category=televisions", Icon: Tv },
+  { label: "Air con", href: "/shop?category=air-conditioners", Icon: AirVent },
   { label: "Accessories", href: "/shop?category=accessories", Icon: Plug },
   { label: "UK used", href: "/shop?condition=uk-used", Icon: BatteryMedium },
   { label: "Swap & Sell", href: "/swap", Icon: RefreshCcw },
