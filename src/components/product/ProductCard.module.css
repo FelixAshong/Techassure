@@ -257,31 +257,49 @@
   letter-spacing: 0.01em;
 }
 
-/* ── tile (home page) — styled after techassure's Instagram price flyers:
-   sky-blue panel, capitalised model name, struck-out old price above a bold price. */
+/* ── tile (home page): flyer card, design 07 — styled after techassure's Instagram
+   price flyers: sky-blue panel, model name in capitals between two rules,
+   struck-out old price above a big bold price. */
 .tile {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   align-content: start;
-  gap: 4px;
   min-width: 0;
+  padding: 14px 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #c6e5f8, #a9d7f3);
+  text-align: center;
+}
+
+.tileTag {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--ocean);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tileTag[data-deal] {
+  background: var(--ink);
 }
 
 .tileImg {
   position: relative;
   display: block;
-  aspect-ratio: 1;
-  margin-bottom: 8px;
-  border-radius: 12px;
-  background: var(--flyer);
-  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.05;
 }
 
 .tileImg img {
   object-fit: contain;
-  padding: 9% 9% 15%;
-  filter: drop-shadow(0 10px 12px rgba(4, 25, 44, 0.18));
+  padding: 4% 6% 8%;
+  filter: drop-shadow(0 12px 12px rgba(4, 25, 44, 0.2));
   transition: transform 0.3s ease;
 }
 
@@ -291,8 +309,8 @@
 
 .tileWarranty {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
+  left: 0;
+  bottom: 4px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -302,13 +320,12 @@
   color: #ffffff;
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
-/* The shop's "1 Year Warranty" shield badge, on new devices. */
+/* The shop's "1 Year Warranty" shield badge. */
 .tile .tileImg .tileWarrantyBadge {
   position: absolute;
-  inset: auto auto 8px 8px;
+  inset: auto auto 4px 0;
   width: 18.7%;
   max-width: 45px;
   height: auto;
@@ -318,23 +335,10 @@
   transform: none;
 }
 
-.tileOff {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  z-index: 1;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--deal);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-}
-
 .tileFav {
   position: absolute;
-  right: 8px;
-  top: 8px;
+  right: 10px;
+  top: 10px;
   z-index: 1;
   width: 30px;
   height: 30px;
@@ -349,17 +353,20 @@
   color: var(--deal);
 }
 
-.tileCond {
-  font-size: 12px;
-  color: var(--mute);
-}
-
+/* Name between two thin rules, as on the flyers. */
 .tileName {
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 7px 2px;
+  border-block: 1px solid rgba(13, 19, 36, 0.45);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  min-height: calc(2.6em + 16px);
+  display: grid;
+  place-items: center;
 }
 
 .tileName a:hover {
@@ -367,48 +374,41 @@
 }
 
 .tilePrice {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.tilePrice span {
-  min-width: 0;
   display: grid;
+  line-height: 1.05;
 }
 
-.tilePrice s {
-  color: var(--mute);
+.tilePrice s,
+.tilePrice small {
+  color: #3a5470;
   font-size: 12px;
 }
 
 .tilePrice b {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }
 
 .tileAdd {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ocean);
-  transition: background 0.2s ease, color 0.2s ease;
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease;
 }
 
 .tileAdd:hover:not(:disabled) {
   background: var(--ocean);
-  border-color: var(--ocean);
-  color: #ffffff;
 }
 
 .tileAdd:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
 }
