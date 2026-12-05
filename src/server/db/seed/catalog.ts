@@ -840,4 +840,30 @@ export const CATALOG: CatalogEntry[] = [
     featured: true,
     ageDays: 3,
   },
+  {
+    name: "Samsung 55\" Crystal UHD U8000F 4K Smart TV",
+    brand: "Samsung",
+    category: "televisions",
+    condition: "new",
+    summary: "55-inch 4K Crystal UHD smart TV with Tizen OS, slim metal design and built-in apps.",
+    images: img("samsung-crystal-uhd-55"),
+    colors: ["Black"],
+    variants: [["55-inch · 2025 model", 7499, undefined, 4]], // estimate
+    specs: { Screen: "55\" Crystal UHD", Resolution: "4K (3840 × 2160)", "Smart TV": "Tizen OS", Warranty: "1 year" },
+    tags: ["samsung", "tv", "television", "4k", "smart tv"],
+    ageDays: 2,
+  },
+  {
+    name: "Samsung 1.5HP Inverter Split Air Conditioner",
+    brand: "Samsung",
+    category: "air-conditioners",
+    condition: "new",
+    summary: "Wall-mount 1.5HP split AC with digital inverter for fast, energy-saving cooling.",
+    images: img("samsung-ac-1-5hp"),
+    colors: ["White"],
+    variants: [["1.5HP · Cooling only", 6999, undefined, 4]], // estimate
+    specs: { Capacity: "1.5HP", Type: "Wall-mount split, inverter", Mode: "Cooling only", Warranty: "1 year" },
+    tags: ["samsung", "ac", "air conditioner", "aircon", "split"],
+    ageDays: 2,
+  },
 ];
