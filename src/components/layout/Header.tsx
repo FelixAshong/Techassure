@@ -1,109 +1,91 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Phone, Search } from "lucide-react";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  SnapchatIcon,
-  TikTokIcon,
-} from "@/components/icons/SocialIcons";
+import { Heart, MapPin, Phone, Search, Truck, Zap } from "lucide-react";
+import { formatGHS } from "@/lib/money";
+import { STORE } from "@/lib/store-info";
+import { navCategories } from "@/server/services/navigation";
+import { getSettings } from "@/server/services/settings";
 import { CartPopup } from "./CartPopup";
 import { CategoryMegaMenu } from "./CategoryMegaMenu";
-import { HeaderNavLinks } from "./HeaderNavLinks";
-import { PromoBanner } from "./PromoBanner";
 import { SignInPopup } from "./SignInPopup";
 import styles from "./Header.module.css";
 
-const socials = [
-  { name: "Snapchat", href: "#", Icon: SnapchatIcon },
-  { name: "Instagram", href: "#", Icon: InstagramIcon },
-  { name: "TikTok", href: "#", Icon: TikTokIcon },
-  { name: "Facebook", href: "#", Icon: FacebookIcon },
+const NAV = [
+  { label: "iPhone", href: "/shop?category=phones&brand=Apple" },
+  { label: "Samsung", href: "/shop?category=phones&brand=Samsung" },
+  { label: "Laptops", href: "/shop?category=laptops" },
+  { label: "iPads", href: "/shop?category=tablets" },
+  { label: "Audio", href: "/shop?category=audio" },
+  { label: "Accessories", href: "/shop?category=accessories" },
+  { label: "UK used", href: "/shop?condition=uk-used" },
+  { label: "Swap & Sell", href: "/swap" },
 ] as const;
 
-export function Header() {
+/** Storefront header: utility bar, logo + search + account actions, category nav. */
+export async function Header() {
+  const [categories, settings] = await Promise.all([navCategories(), getSettings()]);
   return (
     <header className={styles.header}>
-      <PromoBanner />
-
-      <div className={styles.topBar}>
-        <div className={`container ${styles.topInner}`}>
-          <p>Phones, laptops &amp; accessories — we swap, buy &amp; sell.</p>
-          <div className={styles.topRight}>
-            <div className={styles.follow}>
-              <span>Follow us:</span>
-              <div className={styles.socials}>
-                {socials.map(({ name, href, Icon }) => (
-                  <a key={name} href={href} aria-label={name} className={styles.socialLink}>
-                    <Icon size={15} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+      <div className={styles.util}>
+        <div className={`container ${styles.utilInner}`}>
+          <p className={styles.utilLeft}>
+            <span>
+              <Truck size={14} aria-hidden /> Free Accra delivery over {formatGHS(settings.delivery.freeThreshold)}
+            </span>
+            <span>7-day fault returns</span>
+            <span>We swap, buy &amp; sell</span>
+          </p>
+          <p className={styles.utilRight}>
+            <a href={`tel:${STORE.phoneE164}`}>
+              <Phone size={14} aria-hidden /> {STORE.phoneDisplay}
+            </a>
+            <Link href="/track-order">
+              <MapPin size={14} aria-hidden /> Track order
+            </Link>
+          </p>
         </div>
       </div>
 
-      <div className={styles.mainNav}>
+      <div className={styles.main}>
         <div className={`container ${styles.mainInner}`}>
           <Link href="/" className={styles.logo} aria-label="techassure home">
-            <Image
-              src="/images/logo-wordmark-light.png"
-              alt="techassure"
-              width={200}
-              height={47}
-              priority
-              className={styles.logoWordmark}
-            />
-            <Image
-              src="/icons/icon-192.png"
-              alt="techassure"
-              width={40}
-              height={40}
-              priority
-              className={styles.logoIcon}
-            />
+            <Image src="/images/logo-wordmark-light.png" alt="techassure" width={145} height={34} priority />
           </Link>
 
-          <form
-            className={styles.search}
-            role="search"
-            action="/shop"
-            method="get"
-          >
-            <input
-              type="search"
-              name="q"
-              placeholder="Search for anything..."
-              aria-label="Search"
-            />
-            <button type="submit" aria-label="Submit search">
+          <form className={styles.search} role="search" action="/shop" method="get">
+            <Search size={18} className={styles.searchIcon} aria-hidden />
+            <input type="search" name="q" placeholder="Search for phones, laptops, accessories…" aria-label="Search products" />
+            <button type="submit" aria-label="Search">
               <Search size={20} />
             </button>
           </form>
 
           <div className={styles.actions}>
-            <CartPopup />
-            <Link href="/wishlist" aria-label="Wishlist">
-              <Heart size={28} strokeWidth={1.5} />
-            </Link>
             <SignInPopup />
+            <Link href="/wishlist" className={styles.action}>
+              <Heart size={26} strokeWidth={1.6} aria-hidden />
+              <span className={styles.actionLabel}>Wishlist</span>
+            </Link>
+            <CartPopup />
           </div>
         </div>
       </div>
 
-      <div className={styles.bottomNav}>
-        <div className={`container ${styles.bottomInner}`}>
-          <div className={styles.bottomLeft}>
-            <CategoryMegaMenu />
-            <HeaderNavLinks />
+      <nav className={styles.nav} aria-label="Shop">
+        <div className={`container ${styles.navInner}`}>
+          <CategoryMegaMenu categories={categories} />
+          <div className={styles.links}>
+            {NAV.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+            <Link href="/shop?deals=1" className={styles.deals}>
+              <Zap size={16} aria-hidden /> Deals
+            </Link>
           </div>
-          <a href="tel:+233572273425" className={styles.phone}>
-            <Phone size={22} strokeWidth={1.5} />
-            057 227 3425
-          </a>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
