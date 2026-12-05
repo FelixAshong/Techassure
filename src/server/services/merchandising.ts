@@ -21,6 +21,7 @@ const SPOTLIGHT = {
       accent: "Pro, in every way.",
       text: "256GB in eSIM, physical-SIM or network-locked versions. Sealed, with 1-year warranty, at UPSA and KNUST.",
       cta: "Order Now",
+      bleed: true,
     },
     {
       slug: "macbook-pro-14-m6",
@@ -76,6 +77,8 @@ export type HeroSlide = {
   key: string;
   /** Wide product photo (laptops): shown larger so it doesn't look small. */
   wide?: boolean;
+  /** Show only the top half of the product, cut off by the bottom of the slide (as on the flyers). */
+  bleed?: boolean;
   kicker: string;
   title: string;
   accent: string;
