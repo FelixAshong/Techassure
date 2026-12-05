@@ -39,7 +39,8 @@ function matches(p: Product, q: ProductQuery): boolean {
   if (q.min !== undefined && price < q.min) return false;
   if (q.max !== undefined && price > q.max) return false;
   if (q.q) {
-    const hay = `${p.name} ${p.brand} ${p.tags.join(" ")} ${p.category}`.toLowerCase();
+    // Variant labels make storage searchable ("256GB"), which the header menu links to.
+    const hay = `${p.name} ${p.brand} ${p.tags.join(" ")} ${p.category} ${p.variants.map((v) => v.label).join(" ")}`.toLowerCase();
     if (!q.q.toLowerCase().split(/\s+/).filter(Boolean).every((t) => hay.includes(t))) return false;
   }
   return true;
