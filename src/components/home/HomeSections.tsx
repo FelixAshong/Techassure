@@ -384,16 +384,8 @@ export function SwapPromo({ swap }: { swap: HomePageData["swap"] }) {
           Get my swap value <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
-      <div className={styles.fan} aria-hidden>
-        {swap.fan.map((img, i) => (
-          <Image
-            key={img.src + i}
-            src={img.src}
-            alt=""
-            width={260}
-            height={260}
-          />
-        ))}
+      <div className={styles.swapArt} aria-hidden>
+        <Image src={swap.photo.src} alt={swap.photo.alt} width={1165} height={436} sizes="(max-width: 900px) 92vw, 560px" />
       </div>
       <p className={styles.script} aria-hidden>
         Better

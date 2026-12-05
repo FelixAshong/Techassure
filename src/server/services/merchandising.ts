@@ -79,6 +79,8 @@ const SPOTLIGHT = {
   ukUsedPhoto: "/images/products/iphone-uk-used-hero.png",
   /** Phone on the "Swap & upgrade" banner: product slug and which of its photos (Ultramarine). */
   swapImage: { slug: "iphone-16", photo: 2 },
+  /** Apple line-up (MacBook, iPad, iPhones, AirPods, Watch) on the "Swap & save" banner. */
+  swapPhoto: "/images/products/apple-family-hero.png",
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
   swapExample: { model: "iPhone 13", storage: "128GB" },
   brandLogos: ["apple", "samsung", "lenovo", "jbl", "canon", "hp", "lg", "bose", "sony", "dell", "playstation", "xbox", "intel"],
@@ -117,7 +119,6 @@ export async function homePageData(settings: StoreSettings) {
     const p = product(slug);
     return p ? { src: p.images[i] ?? p.images[0], alt: p.name } : undefined;
   };
-  const images = (list: readonly (readonly [string, number?])[]) => list.flatMap(([s, i]) => image(s, i) ?? []);
 
   const swapUpTo = estimateTradeIn({ ...SPOTLIGHT.swapExample, grade: "good", issues: [] })?.max ?? 0;
   const slides: HeroSlide[] = SPOTLIGHT.heroSlides.flatMap((cfg) => {
@@ -243,7 +244,7 @@ export async function homePageData(settings: StoreSettings) {
       ukUsedImage: { src: SPOTLIGHT.ukUsedPhoto, alt: "" },
     },
     dealsOfTheDay,
-    swap: { upTo: swapUpTo, model: SPOTLIGHT.swapExample.model, fan: images([["iphone-16e"], ["iphone-17", 1], ["iphone-17-pro"], ["iphone-16-pro-max"]]) },
+    swap: { upTo: swapUpTo, model: SPOTLIGHT.swapExample.model, photo: { src: SPOTLIGHT.swapPhoto, alt: "" } },
   };
 }
 

@@ -860,36 +860,17 @@
   opacity: 0.85;
 }
 
-.fan {
-  position: relative;
-  height: 230px;
+/* Apple line-up photo standing on the banner's bottom edge. */
+.swapArt {
+  align-self: end;
+  padding: 28px 0 0;
 }
 
-.fan img {
-  position: absolute;
-  bottom: -20px;
-  width: 34%;
+.swapArt img {
+  display: block;
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.45));
-}
-
-.fan img:nth-child(1) {
-  left: 6%;
-  transform: rotate(-18deg);
-}
-.fan img:nth-child(2) {
-  left: 24%;
-  transform: rotate(-6deg);
-  z-index: 2;
-}
-.fan img:nth-child(3) {
-  left: 42%;
-  transform: rotate(6deg);
-  z-index: 3;
-}
-.fan img:nth-child(4) {
-  left: 60%;
-  transform: rotate(18deg);
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
 }
 
 .script {
@@ -927,8 +908,8 @@
     display: none;
   }
 
-  .fan {
-    height: 190px;
+  .swapArt {
+    padding: 0 24px;
   }
 
   .spotCopy,
@@ -1067,8 +1048,8 @@
     padding: 28px 24px 0;
   }
 
-  .fan {
-    height: 40vw;
+  .swapArt {
+    padding: 8px 16px 0;
   }
 
   /* Five ideas in two columns: the last one runs full width instead of sitting alone. */
