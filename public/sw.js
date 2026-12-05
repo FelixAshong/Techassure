@@ -1,4 +1,4 @@
-const CACHE_NAME = "techassure-v2";
+const CACHE_NAME = "techassure-v3";
 const PRECACHE = ["/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -24,6 +24,10 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Only this site's own files: extension (chrome-extension://) and third-party
+  // requests can't be stored in the Cache API, so leave them to the browser.
+  if (url.origin !== self.location.origin) return;
+
   // Let Next.js / HMR / RSC traffic pass through untouched
   if (
     url.pathname.startsWith("/_next/") ||
@@ -33,29 +37,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Always prefer network for navigations so pages stay fresh
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => response)
-        .catch(() => caches.match("/") || caches.match(request)),
-    );
-    return;
-  }
-
-  // Cache-first only for static assets
+  // Network first so pages and updated images are always fresh; the cache is
+  // only the offline fallback.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    }),
+    fetch(request)
+      .then((response) => {
+        if (request.mode !== "navigate" && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (request.mode === "navigate") return (await caches.match("/")) ?? Response.error();
+        return Response.error();
+      }),
   );
 });
