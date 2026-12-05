@@ -124,7 +124,10 @@ export async function categoryMenus(): Promise<Record<string, CategoryMenu>> {
       { label: "On sale", href: join(m.href, "deals=1"), note: String(onSale) },
     ].filter((c) => c.note !== "0" && !(m.label === "UK used" && c.label !== "On sale"));
 
-    const sizes = [...new Set(list.flatMap((p) => p.variants.flatMap((v) => v.label.match(new RegExp(SIZE, "g")) ?? [])))].sort((a, b) => bytes(a) - bytes(b));
+    // Labels like "12GB / 256GB" also carry RAM; storage starts at 64GB.
+    const sizes = [...new Set(list.flatMap((p) => p.variants.flatMap((v) => v.label.match(new RegExp(SIZE, "g")) ?? [])))]
+      .filter((s) => bytes(s) >= 64)
+      .sort((a, b) => bytes(a) - bytes(b));
     const refine: CategoryMenu["refine"] =
       m.storage && sizes.length > 1
         ? { title: "By storage", pills: true, links: sizes.map((s) => ({ label: s, href: join(m.href, `q=${s}`) })) }
