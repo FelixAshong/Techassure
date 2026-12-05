@@ -16,7 +16,7 @@ import {
   Minus,
   Plus,
   RefreshCcw,
-  ShoppingCart,
+  ShoppingBag,
   Star,
   Truck,
 } from "lucide-react";
@@ -237,8 +237,8 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
                 </button>
               </div>
               <button type="button" className={styles.addCart} onClick={p.add} disabled={!p.inStock}>
-                {p.inStock ? "Add to cart" : "Sold out"}
-                <ShoppingCart size={22} />
+                {p.inStock ? "Add to bag" : "Sold out"}
+                <ShoppingBag size={22} />
               </button>
               <button type="button" className={styles.buyNow} onClick={p.buyNow} disabled={!p.inStock}>
                 Buy now
