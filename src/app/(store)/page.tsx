@@ -39,9 +39,9 @@ export default async function HomePage() {
         <ProductRow title="New Arrivals" href="/shop?sort=newest" items={d.rows.newArrivals} />
         <ProductRow title="Used" href="/shop?condition=uk-used" items={d.rows.ukUsed} />
         <OfferBanners {...d.banners} />
-        <ProductRow title="TVs & Air Conditioners" href="/shop?category=televisions" items={d.rows.tvsAndAcs} />
-        <ProductRow title="Laptops" href="/shop?category=laptops" items={d.rows.laptops} />
-        <ProductRow title="Popular Accessories & Audio" href="/shop?category=accessories" items={d.rows.accessories} />
+        <ProductRow title="TVs & Air Conditioners" href="/shop" items={d.rows.tvsAndAcs} />
+        <ProductRow title="Laptops & Computers" href="/shop?category=laptops" items={d.rows.laptops} />
+        <ProductRow title="Accessories & Audio" href="/shop" items={d.rows.accessories} />
         <UpgradeIdeas ideas={d.ideas} />
         <SwapPromo swap={d.swap} />
       </div>
