@@ -73,6 +73,13 @@ const steps: Record<number, (db: AnyDb) => AnyDb> = {
     });
     return { ...db, version: 6, products: [...products, ...added] };
   },
+  // v6 → v7: every product now carries a 1-year warranty (UK used was 3 months, accessories 6).
+  6: (db) => {
+    const products = (db.products ?? []).map((p) => ({ ...p, warrantyMonths: 12 }));
+    // Older test fixtures carry products without text fields, so leave missing values alone.
+    const summary = <T extends string | undefined>(s: T) => (s?.replace("3-month warranty", "1-year warranty") ?? s) as T;
+    return { ...db, version: 7, products: products.map((p) => ({ ...p, summary: summary(p.summary), description: summary(p.description) })) };
+  },
 };
 
 /** Models the v4 catalogue replaced (e.g. MacBook Pro M4 → M5 Pro / M6). */
@@ -81,5 +88,5 @@ const SUPERSEDED = ["macbook-pro-14-m4", "macbook-pro-16-m4-pro", "ipad-pro-13-m
 export function migrate(db: AnyDb): Database | null {
   let current = db;
   while (steps[current.version]) current = steps[current.version](current);
-  return current.version === 6 ? (current as Database) : null;
+  return current.version === 7 ? (current as Database) : null;
 }
