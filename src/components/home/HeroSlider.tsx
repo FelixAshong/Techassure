@@ -74,6 +74,7 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
               key={s.key}
               className={styles.slide}
               data-active={i === active || undefined}
+              data-wide={s.wide || undefined}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}: ${s.key}`}
               aria-hidden={i !== active}
@@ -107,10 +108,10 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
           {count > 1 && (
             <>
               <button type="button" className={`${styles.arrow} ${styles.prev}`} onClick={() => go(active - 1)} aria-label="Previous slide">
-                <ChevronLeft size={18} />
+                <ChevronLeft size={28} strokeWidth={2.5} />
               </button>
               <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(active + 1)} aria-label="Next slide">
-                <ChevronRight size={18} />
+                <ChevronRight size={28} strokeWidth={2.5} />
               </button>
               <div className={styles.dots} role="group" aria-label="Choose a slide">
                 {slides.map((s, i) => (
