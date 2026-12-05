@@ -278,6 +278,10 @@
   .brandRow {
     animation: none;
   }
+
+  .dealTrack > article {
+    transition: none;
+  }
 }
 
 /* flash + new arrivals */
@@ -408,15 +412,8 @@
   border-radius: 18px;
   overflow: hidden;
   color: #ffffff;
-  background: radial-gradient(120% 90% at 50% 20%, #3a3d48, #16171c 70%);
-}
-
-.idea:nth-child(2) {
-  background: radial-gradient(120% 90% at 50% 20%, #4a2a6a, #17121f 70%);
-}
-
-.idea:nth-child(4) {
-  background: radial-gradient(120% 90% at 50% 20%, #1c3e66, #0e1520 70%);
+  /* The blue of the shop's Instagram flyers: teal glow fading to deep navy-violet. */
+  background: radial-gradient(120% 95% at 50% 30%, #1ba6cc 0%, #1670ad 38%, #233f8a 66%, #2a2a6e 100%);
 }
 
 .ideaArt {
@@ -595,6 +592,7 @@
   min-height: 320px;
 }
 
+/* The blue slash behind the products. */
 .spotArt::before {
   content: "";
   position: absolute;
@@ -603,29 +601,42 @@
   clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.spotArt img {
+/* Products grouped as in design 05: a square stage on the right; headphones behind on the
+   left, the deal phone tall in front, AirPods over its lower-right corner. Sized by height
+   so the group keeps its shape at any width. */
+.spotStage {
   position: absolute;
-  height: auto;
-  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.35));
+  top: 0;
+  bottom: 0;
+  right: 3%;
+  aspect-ratio: 1;
+}
+
+.spotStage img {
+  position: absolute;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.25));
 }
 
 .spotH {
-  width: 46%;
-  left: 2%;
-  top: 16%;
-  transform: rotate(-12deg);
+  left: -4%;
+  top: 18%;
+  height: 56%;
 }
 
 .spotP {
-  width: 46%;
-  left: 38%;
+  z-index: 1;
+  left: 18%;
   top: 8%;
+  height: 72%;
 }
 
 .spotE {
-  width: 26%;
-  left: 30%;
-  bottom: 6%;
+  z-index: 2;
+  left: 52%;
+  bottom: 8%;
+  height: 30%;
 }
 
 .sticker {
@@ -653,6 +664,148 @@
   margin: 6px auto 0;
   border-radius: 2px;
   background: var(--ocean);
+}
+
+/* deal of the day slider: slides share one grid cell so the section keeps the tallest height */
+.dealTrack {
+  display: grid;
+}
+
+.dealTrack > article {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+
+.dealTrack > article[data-active] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dealNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.dealNav > button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.dealDots {
+  display: flex;
+  gap: 8px;
+}
+
+.dealDots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c9ced8;
+  transition: width 0.25s ease;
+}
+
+.dealDots button[aria-current="true"] {
+  width: 26px;
+  background: var(--ocean);
+}
+
+/* big price slide (design 05): huge price on the left, products on plain grey on the right */
+.bp {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.bp .spotCopy {
+  padding: 48px 0 44px 56px;
+}
+
+.bp .spotArt::before {
+  display: none;
+}
+
+/* The products sit in front of the price, so its last digit tucks behind them. */
+.bp .spotCopy {
+  z-index: 1;
+}
+
+.bp .spotArt {
+  z-index: 2;
+}
+
+.bp .spotStage {
+  right: 10%;
+}
+
+.bp .bpEnds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #e5484d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock b {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.clock i {
+  padding: 0 2px;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.bp .bpHuge {
+  margin: 10px 0 6px;
+  color: var(--ocean);
+  font-size: clamp(56px, 10.4vw, 150px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.bp .bpWas {
+  color: var(--mute);
+  font-size: 17px;
+}
+
+.bp .bpWas b {
+  color: var(--ink);
+}
+
+.spot h2.bpName {
+  margin: 18px 0 0;
+  font-size: 28px;
 }
 
 /* swap & save (design 01) */
@@ -861,8 +1014,21 @@
     height: 190px;
   }
 
-  .spotCopy {
+  .spotCopy,
+  .bp .spotCopy {
     padding: 32px 26px;
+  }
+
+  .spotArt {
+    order: -1;
+    min-height: 300px;
+  }
+
+  .spotStage,
+  .bp .spotStage {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .flash img,
@@ -936,7 +1102,20 @@
   }
 
   .spotArt {
-    min-height: 260px;
+    min-height: 270px;
+  }
+
+  .bp .spotCopy {
+    padding: 20px 18px 24px;
+  }
+
+  .clock b {
+    padding: 5px 8px;
+    font-size: 16px;
+  }
+
+  .spot h2.bpName {
+    font-size: 22px;
   }
 
   .sticker {
