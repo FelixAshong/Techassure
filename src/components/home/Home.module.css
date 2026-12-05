@@ -174,7 +174,7 @@
   padding: 12px;
   object-fit: contain;
   border-radius: 12px;
-  background: linear-gradient(180deg, #eef7fe 0%, #d6ebf9 100%);
+  background: var(--flyer);
   filter: drop-shadow(0 8px 10px rgba(8, 40, 80, 0.12));
   transition: transform 0.3s ease;
 }
