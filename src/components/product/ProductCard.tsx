@@ -124,7 +124,9 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         </button>
         <Link href={href} className={styles.tileImg} aria-label={product.title}>
           <Image src={product.image} alt="" fill sizes="(max-width: 640px) 45vw, 200px" />
-          {product.warrantyMonths ? (
+          {product.warrantyMonths === 12 ? (
+            <Image src="/images/badges/warranty-1-year.png" alt="1 year warranty" width={480} height={300} className={styles.tileWarrantyBadge} />
+          ) : product.warrantyMonths ? (
             <span className={styles.tileWarranty}>
               <ShieldCheck size={12} aria-hidden />
               {product.warrantyMonths % 12 === 0 ? `${product.warrantyMonths / 12} yr` : `${product.warrantyMonths} mo`} warranty
