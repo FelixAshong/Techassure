@@ -34,14 +34,16 @@ const SPOTLIGHT = {
       wide: true,
     },
     {
-      slug: "samsung-galaxy-z-fold7",
-      key: "Galaxy Z Fold7",
-      kicker: "Mega sale",
-      title: "Galaxy Z Fold7.",
-      accent: "Unfold more.",
-      text: "Samsung's thinnest Fold yet, with an 8-inch inner screen, 200MP camera and Galaxy AI.",
-      cta: "Grab the Deal",
-      rise: true,
+      slug: "samsung-galaxy-s26-ultra",
+      key: "Galaxy S26 Ultra",
+      kicker: "Just in",
+      title: "Galaxy S26 Ultra.",
+      accent: "Ultra in every way.",
+      text: "Samsung's flagship with the built-in S Pen and Galaxy AI. Sealed, with 1-year warranty.",
+      cta: "Shop Galaxy S26",
+      corner: true,
+      /** Hero-only photo, already cropped at its right and bottom edges. */
+      photo: "/images/products/galaxy-s26-ultra-hero.png",
     },
     {
       slug: "playstation-5-slim",
@@ -52,6 +54,8 @@ const SPOTLIGHT = {
       text: "1TB in Disc or Digital edition, with the DualSense wireless controller in the box.",
       cta: "Shop PS5",
       rise: true,
+      /** Hero-only photo; the product page keeps its own photos. */
+      photo: "/images/products/ps5-hero.png",
     },
   ],
   ideas: [
@@ -70,6 +74,8 @@ const SPOTLIGHT = {
     { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
   ],
   ukUsedImages: ["iphone-13", "iphone-15-pro"],
+  /** Phone on the "Swap & upgrade" banner: product slug and which of its photos (Ultramarine). */
+  swapImage: { slug: "iphone-16", photo: 2 },
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
   swapExample: { model: "iPhone 13", storage: "128GB" },
   brandLogos: ["apple", "samsung", "lenovo", "jbl", "canon", "hp", "lg", "bose", "sony", "dell", "playstation", "xbox", "intel"],
@@ -83,6 +89,8 @@ export type HeroSlide = {
   bleed?: boolean;
   /** Shown larger, standing on the bottom edge of the slide with its base cut off. */
   rise?: boolean;
+  /** Photo already cropped at its right and bottom edges: pinned to the slide's bottom-right corner. */
+  corner?: boolean;
   kicker: string;
   title: string;
   accent: string;
@@ -127,7 +135,7 @@ export async function homePageData(settings: StoreSettings) {
         href: `/product/${p.slug}`,
         price,
         was,
-        image: { src: p.images[0], alt: p.name },
+        image: { src: "photo" in cfg ? cfg.photo : p.images[0], alt: p.name },
         off,
       },
     ];
@@ -196,7 +204,7 @@ export async function homePageData(settings: StoreSettings) {
     ideas,
     offers: {
       swap: settings.announcement.enabled ? settings.announcement : undefined,
-      swapImage: image(SPOTLIGHT.ukUsedImages[0]),
+      swapImage: image(SPOTLIGHT.swapImage.slug, SPOTLIGHT.swapImage.photo),
       ukUsedFrom: ukUsedPhones.length ? Math.min(...ukUsedPhones.map((c) => c.price)) : undefined,
       ukUsedImage: image(SPOTLIGHT.ukUsedImages[1]),
     },
