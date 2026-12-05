@@ -451,12 +451,12 @@ export const CATALOG: CatalogEntry[] = [
     brand: "Apple",
     category: "tablets",
     condition: "new",
-    summary: "Wi-Fi only. 11-inch Liquid Retina display and A16 chip — mid-year promotion.",
+    summary: "Wi-Fi only, all colours. 11-inch Liquid Retina display and A16 chip — reduction sale.",
     images: img("ipad-11-yellow"),
     colors: ["Yellow", "Blue", "Pink", "Silver"],
     variants: [
-      ["128GB · Wi-Fi only", 5700, undefined, 6], // flyer
-      ["256GB · Wi-Fi only", 7900, undefined, 3], // flyer
+      ["128GB · Wi-Fi only", 5200, 5700, 6], // Threads "reduction sale" (was the earlier flyer price)
+      ["256GB · Wi-Fi only", 6200, 7900, 3], // Threads "reduction sale" (was the earlier flyer price)
     ],
     specs: { Display: '11" Liquid Retina', Chip: "A16", Connectivity: "Wi-Fi 6" },
     tags: ["ipad", "tablet", "students"],
@@ -557,28 +557,6 @@ export const CATALOG: CatalogEntry[] = [
     variants: [["20W", 350, undefined, 25]],
     specs: { Output: "20W USB-C PD" },
     tags: ["charger", "iphone"],
-  },
-  {
-    name: "Apple MagSafe Charger",
-    brand: "Apple",
-    category: "accessories",
-    condition: "new",
-    summary: "Snap-on wireless charging for iPhone 12 and later, up to 25W on iPhone 16/17.",
-    images: img("magsafe-charger"),
-    variants: [["1m", 650, undefined, 12]],
-    specs: { Compatibility: "iPhone 12 and later, AirPods" },
-    tags: ["charger", "magsafe", "iphone"],
-  },
-  {
-    name: "Apple Pencil (USB-C)",
-    brand: "Apple",
-    category: "accessories",
-    condition: "new",
-    summary: "Precise, low-latency writing and drawing for iPad 10th/11th gen, Air and Pro.",
-    images: img("apple-pencil-usbc"),
-    variants: [["USB-C", 1350, undefined, 6]],
-    specs: { Compatibility: "iPad with USB-C" },
-    tags: ["ipad", "pencil", "students"],
   },
 
   // ── From @techassureltd flyers, Nov–Dec 2026 (prices as posted) ─────
@@ -769,22 +747,6 @@ export const CATALOG: CatalogEntry[] = [
     ageDays: 5,
   },
   {
-    name: "Apple Watch Series 12",
-    brand: "Apple",
-    category: "wearables",
-    condition: "new",
-    summary: "The latest Apple Watch, in 42mm or 46mm.",
-    images: img("apple-watch-series-12"),
-    colors: ["Jet Black", "Rose Gold", "Silver"],
-    variants: [
-      ["42mm", 5700, undefined, 4], // flyer
-      ["46mm", 6700, undefined, 3], // flyer
-    ],
-    specs: { Sizes: "42mm, 46mm", Warranty: "1 year" },
-    tags: ["apple watch", "smartwatch"],
-    ageDays: 7,
-  },
-  {
     name: "Beats Solo Pro",
     brand: "Beats",
     category: "audio",
@@ -853,17 +815,599 @@ export const CATALOG: CatalogEntry[] = [
     tags: ["samsung", "tv", "television", "4k", "smart tv"],
     ageDays: 2,
   },
+
+  // ── Range expansion, Dec 2026 ───────────────────────────────────────
+  // Sources: techassure's own Threads posts where marked `// techassure`; otherwise the
+  // listed price at Jumia Ghana (`// jumia`) or Jiji (`// jiji`) on 2026-12-05, or an
+  // `// est` estimate (US price × ~14.4 GH₵ plus margin). Staff should confirm in the admin.
+  // IMAGES: new items use generated "photo coming soon" tiles until official photos are added.
+
+  // Gaming
   {
-    name: "Samsung 1.5HP Inverter Split Air Conditioner",
-    brand: "Samsung",
+    name: "PlayStation 5 Standard (Used)",
+    brand: "Sony",
+    category: "gaming",
+    condition: "uk-used",
+    summary: "Neatly used PS5 Standard (disc edition) with one DualSense controller. Tested and ready to play.",
+    description: "Neatly used PlayStation 5 Standard with one controller, cables included.\n\nEvery console is tested before sale: disc drive, ports, Wi-Fi, controller and fan noise.",
+    images: img("ps5-standard-used"),
+    colors: ["White"],
+    variants: [["825GB · 1 controller", 6000, undefined, 2]], // techassure
+    specs: { Storage: "825GB SSD", Controller: "1 × DualSense", Edition: "Disc", Warranty: "1 year" },
+    tags: ["playstation", "ps5", "console", "used"],
+    featured: true,
+    ageDays: 4,
+  },
+  {
+    name: "PlayStation 5 Pro",
+    brand: "Sony",
+    category: "gaming",
+    condition: "new",
+    summary: "The most powerful PS5 — 2TB SSD, upgraded GPU and PSSR upscaling for sharper 4K at high frame rates.",
+    images: img("ps5-pro"),
+    colors: ["White"],
+    variants: [["2TB · Digital edition", 15500, undefined, 2]], // jiji
+    specs: { Storage: "2TB SSD", Memory: "16GB GDDR6", Upscaling: "PSSR", Output: "Up to 8K" },
+    tags: ["playstation", "ps5", "console"],
+  },
+  {
+    name: "DualSense Wireless Controller",
+    brand: "Sony",
+    category: "gaming",
+    condition: "new",
+    summary: "Official PS5 controller with haptic feedback, adaptive triggers and built-in mic.",
+    images: img("dualsense-controller"),
+    colors: ["White", "Midnight Black", "Cosmic Red", "Galactic Purple"],
+    variants: [["Standard", 1800, undefined, 10]], // jumia
+    specs: { Compatibility: "PS5, PC", Battery: "Rechargeable, USB-C", Features: "Haptics, adaptive triggers" },
+    tags: ["playstation", "ps5", "controller"],
+  },
+  {
+    name: "DualSense Edge Wireless Controller",
+    brand: "Sony",
+    category: "gaming",
+    condition: "new",
+    summary: "Pro PS5 controller with swappable stick modules, back buttons and custom profiles.",
+    images: img("dualsense-edge"),
+    colors: ["White"],
+    variants: [["With carry case", 2600, undefined, 3]], // jiji
+    specs: { Compatibility: "PS5, PC", Extras: "Back buttons, trigger stops", Case: "Included" },
+    tags: ["playstation", "ps5", "controller"],
+  },
+  {
+    name: "Xbox Series X",
+    brand: "Microsoft",
+    category: "gaming",
+    condition: "new",
+    summary: "4K gaming at up to 120 fps with a 1TB SSD, Quick Resume and Game Pass.",
+    images: img("xbox-series-x"),
+    colors: ["Black"],
+    variants: [["1TB · Disc edition", 7999, undefined, 2]], // est (Jiji asks 5,500–6,000, mostly used)
+    specs: { Storage: "1TB SSD", Resolution: "4K, up to 120 fps", Drive: "4K Blu-ray" },
+    tags: ["xbox", "console"],
+  },
+  {
+    name: "Nintendo Switch 2",
+    brand: "Nintendo",
+    category: "gaming",
+    condition: "new",
+    summary: "Bigger 7.9-inch 1080p screen, magnetic Joy-Con 2 and 4K on the TV. Play at home or on the go.",
+    images: img("nintendo-switch-2"),
+    colors: ["Black"],
+    variants: [["256GB", 7999, undefined, 2]], // est
+    specs: { Screen: '7.9" 1080p, 120Hz', Storage: "256GB", "TV output": "Up to 4K" },
+    tags: ["nintendo", "switch", "console"],
+  },
+  {
+    name: "EA Sports FC 27 (PS5)",
+    brand: "EA Sports",
+    category: "gaming",
+    condition: "new",
+    summary: "The new season of football — Ultimate Team, Career Mode and Clubs. PS5 disc.",
+    images: img("ea-fc-27-ps5"),
+    variants: [["PS5 disc", 750, undefined, 8]], // est (other PS5 titles list at ~700)
+    specs: { Platform: "PS5", Format: "Disc", Players: "1–4 local, online" },
+    tags: ["playstation", "ps5", "game", "football", "fifa"],
+  },
+  {
+    name: "Grand Theft Auto VI (PS5)",
+    brand: "Rockstar Games",
+    category: "gaming",
+    condition: "new",
+    summary: "Rockstar's return to Vice City with Lucia and Jason — the biggest open world yet. PS5 disc.",
+    images: img("gta-6-ps5"),
+    variants: [["PS5 disc", 1100, undefined, 6]], // est (US$69.99 × ~14.4 plus margin)
+    specs: { Platform: "PS5", Format: "Disc", Genre: "Open-world action", Rating: "Mature 17+" },
+    tags: ["playstation", "ps5", "game", "gta", "rockstar"],
+    featured: true,
+  },
+
+  // Televisions
+  {
+    name: "LG UA85 4K UHD Smart TV",
+    brand: "LG",
+    category: "televisions",
+    condition: "new",
+    summary: "2025 LG 4K smart TV with webOS 25, AI picture and sound, Magic Remote ready.",
+    images: img("lg-ua85-tv"),
+    colors: ["Black"],
+    variants: [
+      ["50-inch", 6500, undefined, 3], // jumia
+      ["55-inch", 7299, undefined, 3], // jumia
+      ["65-inch", 9750, undefined, 2], // jumia
+    ],
+    specs: { Resolution: "4K (3840 × 2160)", "Smart TV": "webOS 25", Processor: "α5 AI Gen8", Warranty: "1 year" },
+    tags: ["lg", "tv", "television", "4k", "smart tv"],
+  },
+  {
+    name: "TCL S5K QLED Smart TV",
+    brand: "TCL",
+    category: "televisions",
+    condition: "new",
+    summary: "Affordable QLED with Google TV, HDR and Dolby Audio — great for rooms and hostels.",
+    images: img("tcl-s5k-tv"),
+    colors: ["Black"],
+    variants: [
+      ["43-inch · Full HD", 3299, undefined, 4], // jumia
+      ["50-inch · 4K", 4433, undefined, 3], // jumia
+    ],
+    specs: { Panel: "QLED", "Smart TV": "Google TV", Audio: "Dolby Audio", Warranty: "1 year" },
+    tags: ["tcl", "tv", "television", "qled", "smart tv"],
+  },
+  {
+    name: "TCL 65\" P755 4K Google TV",
+    brand: "TCL",
+    category: "televisions",
+    condition: "new",
+    summary: "65-inch 4K HDR Google TV with Dolby Vision, Dolby Atmos and a metal bezel-less design.",
+    images: img("tcl-p755-tv"),
+    colors: ["Black"],
+    variants: [["65-inch", 8250, undefined, 2]], // jumia
+    specs: { Resolution: "4K HDR", "Smart TV": "Google TV", HDR: "Dolby Vision", Audio: "Dolby Atmos" },
+    tags: ["tcl", "tv", "television", "4k", "smart tv"],
+  },
+  {
+    name: "Hisense A6 4K UHD Smart TV",
+    brand: "Hisense",
+    category: "televisions",
+    condition: "new",
+    summary: "4K Smart TV with VIDAA OS, Dolby Vision and DTS Virtual:X sound.",
+    images: img("hisense-a6-tv"),
+    colors: ["Black"],
+    variants: [
+      ["50-inch", 4500, undefined, 3], // est (in line with TCL)
+      ["55-inch", 5500, undefined, 3], // est
+    ],
+    specs: { Resolution: "4K (3840 × 2160)", "Smart TV": "VIDAA", HDR: "Dolby Vision", Warranty: "1 year" },
+    tags: ["hisense", "tv", "television", "4k", "smart tv"],
+  },
+  {
+    name: "LG 65\" QNED86A evo 4K Smart TV",
+    brand: "LG",
+    category: "televisions",
+    condition: "new",
+    summary: "Mini LED-class QNED colour, 120Hz and α8 AI processor for movies and gaming.",
+    images: img("lg-qned86-tv"),
+    colors: ["Black"],
+    variants: [["65-inch", 18555, undefined, 1]], // jumia
+    specs: { Panel: "QNED evo", "Refresh rate": "120Hz", Processor: "α8 AI", "Smart TV": "webOS 25" },
+    tags: ["lg", "tv", "television", "qned", "4k"],
+  },
+  {
+    name: "LG 65\" OLED evo C6 4K Smart TV",
+    brand: "LG",
+    category: "televisions",
+    condition: "new",
+    summary: "Self-lit OLED pixels for perfect blacks, 144Hz gaming and Dolby Vision.",
+    images: img("lg-oled-c6-tv"),
+    colors: ["Black"],
+    variants: [["65-inch", 38064, undefined, 1]], // jumia
+    specs: { Panel: "OLED evo", "Refresh rate": "Up to 144Hz", HDR: "Dolby Vision", Gaming: "G-Sync, FreeSync" },
+    tags: ["lg", "tv", "television", "oled", "4k"],
+  },
+
+  // Air conditioners
+  {
+    name: "Midea Unicool Inverter Split Air Conditioner",
+    brand: "Midea",
     category: "air-conditioners",
     condition: "new",
-    summary: "Wall-mount 1.5HP split AC with digital inverter for fast, energy-saving cooling.",
-    images: img("samsung-ac-1-5hp"),
+    summary: "Inverter split AC with R32 gas — cools fast and uses less power.",
+    images: img("midea-split-ac"),
     colors: ["White"],
-    variants: [["1.5HP · Cooling only", 6999, undefined, 4]], // estimate
-    specs: { Capacity: "1.5HP", Type: "Wall-mount split, inverter", Mode: "Cooling only", Warranty: "1 year" },
-    tags: ["samsung", "ac", "air conditioner", "aircon", "split"],
-    ageDays: 2,
+    variants: [
+      ["1.5HP · Inverter", 4499, undefined, 4], // jumia
+      ["2HP · Inverter", 7313, undefined, 2], // jumia (R410a model)
+    ],
+    specs: { Type: "Wall-mount split, inverter", Refrigerant: "R32", Warranty: "1 year" },
+    tags: ["midea", "ac", "air conditioner", "aircon", "split", "inverter"],
+  },
+  {
+    name: "Hisense Split Air Conditioner",
+    brand: "Hisense",
+    category: "air-conditioners",
+    condition: "new",
+    summary: "Wall-mount split AC with turbo cooling and sleep mode, from 1.5HP to 2.5HP.",
+    images: img("hisense-split-ac"),
+    colors: ["White"],
+    variants: [
+      ["1.5HP · Cooling only", 3999, undefined, 4], // est (Jiji listings 2,850–4,000)
+      ["2HP · Cooling only", 5999, undefined, 3], // jiji
+      ["2.5HP · Cooling only", 7999, undefined, 2], // jiji
+    ],
+    specs: { Type: "Wall-mount split", Mode: "Cooling only", Features: "Turbo, sleep mode", Warranty: "1 year" },
+    tags: ["hisense", "ac", "air conditioner", "aircon", "split"],
+  },
+  {
+    name: "TCL 1.5HP Inverter Split Air Conditioner",
+    brand: "TCL",
+    category: "air-conditioners",
+    condition: "new",
+    summary: "Inverter split AC with turbo cooling, self-clean and a quiet indoor unit.",
+    images: img("tcl-split-ac"),
+    colors: ["White"],
+    variants: [["1.5HP · Inverter", 4800, undefined, 3]], // est
+    specs: { Capacity: "1.5HP", Type: "Wall-mount split, inverter", Features: "Self-clean, turbo", Warranty: "1 year" },
+    tags: ["tcl", "ac", "air conditioner", "aircon", "split", "inverter"],
+  },
+
+  // Sounds
+  {
+    name: "JBL Flip 6",
+    brand: "JBL",
+    category: "audio",
+    condition: "new",
+    summary: "Portable Bluetooth speaker with bold JBL Pro Sound, IP67 and 12-hour battery.",
+    images: img("jbl-flip-6"),
+    colors: ["Black"],
+    variants: [["Bluetooth speaker", 1900, undefined, 6]], // est
+    specs: { Battery: "Up to 12 hrs", "Water resistance": "IP67", Extra: "PartyBoost" },
+    tags: ["jbl", "speaker", "bluetooth"],
+  },
+  {
+    name: "JBL Charge 5",
+    brand: "JBL",
+    category: "audio",
+    condition: "new",
+    summary: "Powerful portable speaker that also charges your phone — IP67 and 20-hour battery.",
+    images: img("jbl-charge-5"),
+    colors: ["Black"],
+    variants: [["Bluetooth speaker", 2600, undefined, 5]], // est
+    specs: { Battery: "Up to 20 hrs", "Water resistance": "IP67", Powerbank: "USB-A out" },
+    tags: ["jbl", "speaker", "bluetooth"],
+  },
+  {
+    name: "JBL Boombox 3",
+    brand: "JBL",
+    category: "audio",
+    condition: "new",
+    summary: "Massive JBL sound and deep bass for outdoor parties — IP67 and 24-hour battery.",
+    images: img("jbl-boombox-3"),
+    colors: ["Black"],
+    variants: [["Bluetooth speaker", 6500, undefined, 3]], // est
+    specs: { Battery: "Up to 24 hrs", "Water resistance": "IP67", Powerbank: "USB-C out" },
+    tags: ["jbl", "speaker", "bluetooth", "party"],
+  },
+  {
+    name: "JBL PartyBox Encore",
+    brand: "JBL",
+    category: "audio",
+    condition: "new",
+    summary: "Party speaker with light show and two wireless karaoke mics in the box.",
+    images: img("jbl-partybox-encore"),
+    colors: ["Black"],
+    variants: [["With 2 wireless mics", 5500, undefined, 3]], // est
+    specs: { Power: "100W", Battery: "Up to 10 hrs", Microphones: "2 × wireless", Lights: "Dynamic light show" },
+    tags: ["jbl", "speaker", "party", "karaoke"],
+  },
+  {
+    name: "Beats Pill",
+    brand: "Beats",
+    category: "audio",
+    condition: "new",
+    summary: "The iconic Beats Pill, rebuilt — louder sound, IP67, USB-C audio and 24-hour battery.",
+    images: img("beats-pill"),
+    colors: ["Matte Black"],
+    variants: [["Bluetooth speaker", 2400, undefined, 4]], // est
+    specs: { Battery: "Up to 24 hrs", "Water resistance": "IP67", Connectivity: "Bluetooth, USB-C audio" },
+    tags: ["beats", "speaker", "bluetooth"],
+  },
+  {
+    name: "Beats Studio Pro",
+    brand: "Beats",
+    category: "audio",
+    condition: "new",
+    summary: "Over-ear headphones with ANC, personalised spatial audio and USB-C lossless audio.",
+    images: img("beats-studio-pro"),
+    colors: ["Black", "Navy", "Sandstone", "Deep Brown"],
+    variants: [["Wireless ANC", 4500, undefined, 3]], // est
+    specs: { "Noise cancelling": "ANC + Transparency", Battery: "Up to 40 hrs", Audio: "Spatial, USB-C lossless" },
+    tags: ["beats", "headphones"],
+  },
+
+  // Smartwatches
+  {
+    name: "Apple Watch SE 3",
+    brand: "Apple",
+    category: "wearables",
+    condition: "new",
+    summary: "The essential Apple Watch — always-on display, sleep score and crash detection.",
+    images: img("apple-watch-se-3"),
+    colors: ["Midnight", "Starlight"],
+    variants: [
+      ["40mm · GPS", 3700, undefined, 4], // est
+      ["44mm · GPS", 4100, undefined, 3], // est
+    ],
+    specs: { Chip: "S10", Display: "Always-on Retina", Health: "Sleep score, crash detection" },
+    tags: ["apple watch", "smartwatch"],
+  },
+  {
+    name: "Samsung Galaxy Watch8",
+    brand: "Samsung",
+    category: "wearables",
+    condition: "new",
+    summary: "Slim cushion design with AMOLED display, antioxidant index and Gemini on your wrist.",
+    images: img("galaxy-watch8"),
+    colors: ["Graphite", "Silver"],
+    variants: [
+      ["40mm · Bluetooth", 3888, undefined, 4], // jumia
+      ["44mm · Bluetooth", 4300, undefined, 3], // est
+    ],
+    specs: { Display: "Super AMOLED", OS: "Wear OS 6", Health: "BioActive sensor" },
+    tags: ["samsung", "galaxy watch", "smartwatch"],
+  },
+  {
+    name: "Samsung Galaxy Watch Ultra",
+    brand: "Samsung",
+    category: "wearables",
+    condition: "new",
+    summary: "47mm titanium adventure watch with LTE, 10ATM water resistance and up to 100-hour battery.",
+    images: img("galaxy-watch-ultra"),
+    colors: ["Titanium Gray", "Titanium Silver", "Titanium White"], // photo: Titanium Gray with orange band
+    variants: [["47mm · LTE", 6800, undefined, 2]], // jumia
+    specs: { Case: "47mm titanium", Connectivity: "LTE", "Water resistance": "10ATM, IP68" },
+    tags: ["samsung", "galaxy watch", "smartwatch"],
+  },
+
+  // Accessories
+  {
+    name: "Apple AirTag",
+    brand: "Apple",
+    category: "accessories",
+    condition: "new",
+    summary: "Keep track of keys, bags and luggage in the Find My app.",
+    images: img("apple-airtag"),
+    colors: ["White"],
+    variants: [
+      ["1 pack", 550, undefined, 10], // est
+      ["4 pack", 1900, undefined, 4], // est
+    ],
+    specs: { Tracking: "Find My, Precision Finding", Battery: "CR2032, about 1 year" },
+    tags: ["airtag", "iphone"],
+  },
+  {
+    name: "Apple USB-C Woven Charge Cable",
+    brand: "Apple",
+    category: "accessories",
+    condition: "new",
+    summary: "Genuine Apple braided USB-C cable for iPhone 15 and later, iPad and Mac.",
+    images: img("apple-usbc-cable"),
+    colors: ["White"],
+    variants: [["1m · 60W", 300, undefined, 25]], // est
+    specs: { Connector: "USB-C to USB-C", Build: "Woven" },
+    tags: ["cable", "iphone", "usb-c"],
+  },
+  {
+    name: "Apple Magic Keyboard for iPad",
+    brand: "Apple",
+    category: "accessories",
+    condition: "new",
+    summary: "Floating-design keyboard with trackpad for iPad Pro and iPad Air — turns your iPad into a laptop.",
+    images: img("apple-magic-keyboard-ipad"),
+    colors: ["Black"],
+    variants: [
+      ['11"', 4200, undefined, 3], // est
+      ['13"', 4900, undefined, 2], // est
+    ],
+    specs: { Compatibility: "iPad Pro and iPad Air (check your model with us)", Trackpad: "Built-in", Connection: "Smart Connector, USB-C pass-through" },
+    tags: ["ipad", "keyboard", "students"],
+  },
+  {
+    name: "21D Full Glue Tempered Glass Screen Protector",
+    brand: "Generic",
+    category: "accessories",
+    condition: "new",
+    summary: "Edge-to-edge 21D tempered glass with full glue coverage — fitted for your phone model in store.",
+    images: img("tempered-glass-21d"),
+    variants: [["iPhone or Samsung (any model)", 50, undefined, 100]], // est
+    specs: { Hardness: "11H", Coverage: "Full glue, edge to edge", Fitting: "Free fitting at our shops" },
+    tags: ["screen protector", "glass", "iphone", "samsung"],
+  },
+  {
+    name: "Silicone Phone Case",
+    brand: "Generic",
+    category: "accessories",
+    condition: "new",
+    summary: "Soft-touch silicone case with camera protection in 14 colours — for iPhone and Samsung models.",
+    images: img("silicone-phone-case"),
+    colors: ["Yellow", "Sand", "Peach", "Lilac", "Mint", "Red", "Pink", "Teal", "White", "Black", "Navy", "Wine", "Forest Green", "Purple"],
+    variants: [["iPhone or Samsung (any model)", 80, undefined, 100]], // est
+    specs: { Material: "Liquid silicone, microfibre lining", Protection: "Raised camera and screen edges" },
+    tags: ["case", "cover", "iphone", "samsung"],
+  },
+
+  // Tablets
+  {
+    name: "Samsung Galaxy Tab A11",
+    brand: "Samsung",
+    category: "tablets",
+    condition: "new",
+    summary: "Compact 8.7-inch tablet for reading, video calls and kids — great value.",
+    images: img("galaxy-tab-a11"),
+    colors: ["Gray", "Silver"],
+    variants: [["4GB / 64GB · Wi-Fi only", 1850, undefined, 6]], // jumia
+    specs: { Display: '8.7"', Memory: "4GB RAM", Storage: "64GB, microSD" },
+    tags: ["samsung", "tablet", "students"],
+  },
+  {
+    name: "Samsung Galaxy Tab A9+",
+    brand: "Samsung",
+    category: "tablets",
+    condition: "new",
+    summary: "11-inch 90Hz display with quad speakers — lectures, Netflix and note-taking.",
+    images: img("galaxy-tab-a9-plus"),
+    colors: ["Graphite", "Silver"],
+    variants: [["8GB / 128GB · Wi-Fi only", 2900, undefined, 5]], // est
+    specs: { Display: '11" 90Hz', Audio: "Quad speakers, Dolby Atmos", Storage: "128GB, microSD" },
+    tags: ["samsung", "tablet", "students"],
+  },
+  {
+    name: "Samsung Galaxy Tab S10 FE+",
+    brand: "Samsung",
+    category: "tablets",
+    condition: "new",
+    summary: "Big 13.1-inch screen with S Pen in the box, IP68 and Galaxy AI.",
+    images: img("galaxy-tab-s10-fe-plus"),
+    colors: ["Gray", "Silver", "Blue"],
+    variants: [["12GB / 256GB · Wi-Fi only", 9999, undefined, 3]], // jumia
+    specs: { Display: '13.1" 90Hz', "S Pen": "Included", "Water resistance": "IP68" },
+    tags: ["samsung", "tablet"],
+  },
+  {
+    name: "Samsung Galaxy Tab S10+",
+    brand: "Samsung",
+    category: "tablets",
+    condition: "new",
+    summary: "12.4-inch Dynamic AMOLED 2X, S Pen included and 5G for work anywhere.",
+    images: img("galaxy-tab-s10-plus"),
+    colors: ["Moonstone Gray", "Platinum Silver"],
+    variants: [["12GB / 256GB · 5G", 19900, undefined, 2]], // jumia
+    specs: { Display: '12.4" Dynamic AMOLED 2X, 120Hz', "S Pen": "Included", Connectivity: "5G" },
+    tags: ["samsung", "tablet", "5g"],
+  },
+
+  // Laptops
+  {
+    name: "MacBook Air 13\" M5",
+    brand: "Apple",
+    category: "laptops",
+    condition: "new",
+    summary: "The newest MacBook Air with M5 — fanless, all-day battery and Apple Intelligence.",
+    images: img("macbook-air-13-m5"),
+    colors: ["Sky Blue", "Midnight", "Starlight", "Silver"],
+    variants: [["M5 · 16GB / 512GB", 19999, undefined, 3]], // jumia
+    specs: { Chip: "Apple M5", Display: '13.6" Liquid Retina', Battery: "Up to 18 hrs" },
+    tags: ["macbook", "mac", "laptop"],
+  },
+  {
+    name: "MacBook Neo 13\"",
+    brand: "Apple",
+    category: "laptops",
+    condition: "new",
+    summary: "Apple's most affordable MacBook, powered by A18 Pro — ideal for students.",
+    images: img("macbook-neo-13"),
+    colors: ["Silver", "Blush", "Citrus", "Indigo"],
+    variants: [["A18 Pro · 8GB / 256GB", 10999, undefined, 4]], // jumia
+    specs: { Chip: "A18 Pro", Display: '13" Liquid Retina', Memory: "8GB" },
+    tags: ["macbook", "mac", "laptop", "students"],
+  },
+  {
+    name: "HP Pavilion 14",
+    brand: "HP",
+    category: "laptops",
+    condition: "new",
+    summary: "Slim 14-inch everyday laptop with 12th-gen Core i5 and fast SSD.",
+    images: img("hp-pavilion-14"),
+    colors: ["Silver"],
+    variants: [["Core i5-1235G7 · 8GB / 512GB", 9499, undefined, 3]], // jumia
+    specs: { CPU: "Intel Core i5-1235G7", Display: '14" Full HD', Storage: "512GB SSD" },
+    tags: ["hp", "laptop", "students"],
+  },
+  {
+    name: "HP 15s",
+    brand: "HP",
+    category: "laptops",
+    condition: "new",
+    summary: "15.6-inch Full HD laptop with Core i5 — a solid all-rounder for school and work.",
+    images: img("hp-15s"),
+    colors: ["Silver"],
+    variants: [["Core i5-1235U · 8GB / 512GB", 8993, undefined, 4]], // jumia
+    specs: { CPU: "Intel Core i5 (12th gen)", Display: '15.6" Full HD', Storage: "512GB SSD" },
+    tags: ["hp", "laptop", "students"],
+  },
+  {
+    name: "HP OmniBook 5 AI",
+    brand: "HP",
+    category: "laptops",
+    condition: "new",
+    summary: "Copilot+ ready laptop with Core Ultra 7, 16GB RAM and 1TB SSD.",
+    images: img("hp-omnibook-5"),
+    colors: ["Silver"],
+    variants: [["Core Ultra 7 255U · 16GB / 1TB", 13700, undefined, 2]], // jumia
+    specs: { CPU: "Intel Core Ultra 7 255U", Memory: "16GB", Storage: "1TB SSD" },
+    tags: ["hp", "laptop", "ai"],
+  },
+  {
+    name: "HP EliteBook 840 G6",
+    brand: "HP",
+    category: "laptops",
+    condition: "uk-used",
+    summary: "UK used business laptop — tough aluminium build, Core i5 and SSD at a low price.",
+    description: "Clean UK used HP EliteBook 840 G6. Keyboard, screen, battery, ports and Wi-Fi all tested before sale. Charger included.",
+    images: img("hp-elitebook-840"),
+    colors: ["Silver"],
+    variants: [["Core i5 (8th gen) · 8GB / 256GB", 4199, undefined, 5]], // jumia
+    specs: { CPU: "Intel Core i5 (8th gen)", Display: '14" Full HD', Storage: "256GB SSD" },
+    tags: ["hp", "laptop", "uk used", "students"],
+  },
+  {
+    name: "Lenovo IdeaPad Slim 3i",
+    brand: "Lenovo",
+    category: "laptops",
+    condition: "new",
+    summary: "Light, affordable 15.6-inch laptop for assignments, browsing and streaming.",
+    images: img("lenovo-ideapad-slim-3"),
+    colors: ["Arctic Grey"],
+    variants: [["Core i3-N305 · 8GB / 256GB", 6900, undefined, 4]], // jumia
+    specs: { CPU: "Intel Core i3-N305", Display: '15.6" Full HD', Storage: "256GB SSD" },
+    tags: ["lenovo", "laptop", "students"],
+  },
+  {
+    name: "Lenovo ThinkPad E14 Gen 7",
+    brand: "Lenovo",
+    category: "laptops",
+    condition: "new",
+    summary: "Business ThinkPad with Core Ultra 7, 16GB RAM and the legendary keyboard.",
+    images: img("lenovo-thinkpad-e14"),
+    colors: ["Black"],
+    variants: [["Core Ultra 7 255U · 16GB / 512GB", 18525, undefined, 2]], // jumia
+    specs: { CPU: "Intel Core Ultra 7 255U", Display: '14" WUXGA', Storage: "512GB SSD" },
+    tags: ["lenovo", "thinkpad", "laptop"],
+  },
+  {
+    name: "Lenovo ThinkPad L14 Gen 1",
+    brand: "Lenovo",
+    category: "laptops",
+    condition: "uk-used",
+    summary: "UK used ThinkPad with Core i5 and SSD — reliable and budget-friendly.",
+    description: "Clean UK used Lenovo ThinkPad L14. Keyboard, screen, battery, ports and Wi-Fi all tested before sale. Charger included.",
+    images: img("lenovo-thinkpad-l14"),
+    colors: ["Black"],
+    variants: [["Core i5 (10th gen) · 8GB / 256GB", 4450, undefined, 4]], // jumia
+    specs: { CPU: "Intel Core i5 (10th gen)", Display: '14" Full HD', Storage: "256GB SSD" },
+    tags: ["lenovo", "thinkpad", "laptop", "uk used", "students"],
+  },
+  {
+    name: "Dell Latitude 7290",
+    brand: "Dell",
+    category: "laptops",
+    condition: "uk-used",
+    summary: "UK used 12.5-inch Dell business laptop — small, light and cheap to own.",
+    description: "Clean UK used Dell Latitude 7290. Keyboard, screen, battery, ports and Wi-Fi all tested before sale. Charger included.",
+    images: img("dell-latitude-7290"),
+    colors: ["Black"],
+    variants: [["Core i5 (8th gen) · 8GB / 256GB", 3650, undefined, 5]], // jumia
+    specs: { CPU: "Intel Core i5 (8th gen)", Display: '12.5"', Storage: "256GB SSD" },
+    tags: ["dell", "laptop", "uk used", "students"],
   },
 ];
