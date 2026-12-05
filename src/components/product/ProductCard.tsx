@@ -32,11 +32,18 @@ function Stars({ rating, reviews, size = 14 }: { rating: number; reviews?: numbe
   );
 }
 
-/** Phones and laptops are priced by storage and colour, so their cards name the option the
-    shown price is for; shoppers change it on the product page. */
+/** Phones, laptops and iPads are priced by storage and colour, so their cards name the option
+    the shown price is for; shoppers change it on the product page. */
+const PRICED_BY_OPTION = new Set<ProductCardDTO["category"]>(["phones", "laptops", "tablets"]);
+
 function priceSpec(p: ProductCardDTO): string | undefined {
-  if (p.category !== "phones" && p.category !== "laptops") return undefined;
-  return [p.defaultVariantLabel, p.defaultColor].filter(Boolean).join(" · ") || undefined;
+  if (!PRICED_BY_OPTION.has(p.category)) return undefined;
+  // core counts ("15-core CPU, 16-core GPU") make the line too long for a card; the product page has them
+  const option = p.defaultVariantLabel
+    .split(" · ")
+    .filter((part) => !/-core/i.test(part))
+    .join(" · ");
+  return [option, p.defaultColor].filter(Boolean).join(" · ") || undefined;
 }
 
 export function ProductCard({ product, variant = "grid" }: Props) {
