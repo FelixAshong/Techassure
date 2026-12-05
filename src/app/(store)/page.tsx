@@ -25,8 +25,11 @@ export default async function HomePage() {
   const d = await homePageData(settings);
   return (
     <>
-      <HeroSlider slides={d.slides} offers={d.offers} />
-      <TrustBar freeThreshold={settings.delivery.freeThreshold} />
+      {/* On desktop the hero and trust bar fill the first screen together. */}
+      <div className={styles.fold}>
+        <HeroSlider slides={d.slides} offers={d.offers} />
+        <TrustBar freeThreshold={settings.delivery.freeThreshold} />
+      </div>
       <div className={`container ${styles.body}`}>
         <CategoryCards items={d.categories} />
         <TrendingTabs tabs={d.trending} />
