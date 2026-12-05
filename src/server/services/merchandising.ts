@@ -163,19 +163,28 @@ export async function homePageData(settings: StoreSettings) {
     return { title: idea.title, href: idea.href, count, images: idea.slugs.flatMap((s) => image(s) ?? []) };
   });
 
-  const dealsOfTheDay = SPOTLIGHT.dealsOfTheDay.flatMap((d) => {
-    const p = product(d.slug);
-    if (!p) return [];
-    return [
-      {
-        look: d.look,
-        product: toCard(p),
-        summary: p.summary ?? "",
-        extras: d.extras.flatMap((s) => image(s) ?? []),
-        photo: "photo" in d ? d.photo : undefined,
-      },
-    ];
-  });
+  // Each photo's measured empty space underneath (`foot`) lets the slide stand it on the card's edge.
+  const footOf = async (src: string) => (await imageFit(src)).foot;
+  const dealsOfTheDay = await Promise.all(
+    SPOTLIGHT.dealsOfTheDay.flatMap((d) => {
+      const p = product(d.slug);
+      if (!p) return [];
+      // the deal shows the product's main photo, not its card-only photo
+      const card = { ...toCard(p), image: p.images[0] };
+      return [
+        (async () => ({
+          look: d.look,
+          product: card,
+          productFoot: await footOf(card.image),
+          summary: p.summary ?? "",
+          extras: await Promise.all(
+            d.extras.flatMap((s) => image(s) ?? []).map(async (img) => ({ ...img, foot: await footOf(img.src) })),
+          ),
+          photo: "photo" in d ? d.photo : undefined,
+        }))(),
+      ];
+    }),
+  );
   const dealIds = new Set(dealsOfTheDay.map((d) => d.product.id));
   // Flash offers + New Arrivals pair (design 02 "Floor & Reflection"). The flash headline is the
   // biggest real discount outside Deal of the Day; `fit` stands each photo on the floor line at one size.
