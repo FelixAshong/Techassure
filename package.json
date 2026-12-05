@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Mock database cleared \u2014 it reseeds on next request.')\"",
+    "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Mock database cleared — it reseeds on next request.')\"",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
@@ -19,6 +19,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "server-only": "^0.0.1",
+    "sharp": "^0.34.5",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
