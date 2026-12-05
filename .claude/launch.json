@@ -34,6 +34,18 @@
         "design/header-concepts"
       ],
       "port": 4101
+    },
+    {
+      "name": "menus",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4102",
+        "--directory",
+        "design/megamenu-concepts"
+      ],
+      "port": 4102
     }
   ]
 }
