@@ -50,18 +50,6 @@ const SPOTLIGHT = {
       cta: "Shop PS5",
     },
   ],
-  categories: [
-    { title: "iPhones", text: "New & UK used, eSIM ready", slug: "iphone-17", href: "/shop?category=phones&brand=Apple" },
-    { title: "Gaming", text: "PS5 consoles & games", slug: "playstation-5-slim", href: "/shop?category=gaming" },
-    { title: "Laptops", text: "MacBook & Dell", slug: "macbook-air-13-m4", href: "/shop?category=laptops" },
-    { title: "iPads", text: "For study & drawing", slug: "ipad-11th-gen-a16", href: "/shop?category=tablets" },
-    { title: "Watches", text: "Apple Watch Series & Ultra", slug: "apple-watch-series-12", href: "/shop?category=wearables" },
-    { title: "Sounds", text: "Speakers, AirPods & headphones", slug: "harman-kardon-onyx-studio-9", href: "/shop?category=audio" },
-    { title: "Samsung", text: "Galaxy S, A & Z series", slug: "samsung-galaxy-s25-ultra", href: "/shop?category=phones&brand=Samsung" },
-    { title: "Televisions", text: "Samsung 4K smart TVs", slug: "samsung-55-crystal-uhd-u8000f-4k-smart-tv", href: "/shop?category=televisions" },
-    { title: "Air Conditioners", text: "Inverter split ACs", slug: "samsung-15hp-inverter-split-air-conditioner", href: "/shop?category=air-conditioners" },
-    { title: "Accessories", text: "Chargers, cases & Pencil", slug: "apple-magsafe-charger", href: "/shop?category=accessories" },
-  ],
   ideas: [
     { title: "Campus Setup", slugs: ["macbook-air-13-m4", "airpods-4"], href: "/shop?category=laptops", count: { category: "laptops" } },
     { title: "Creator Kit", slugs: ["iphone-17-pro-max", "apple-magsafe-charger"], href: "/shop?q=pro", count: { q: "pro" } },
@@ -96,8 +84,6 @@ export type HeroSlide = {
   /** Largest discount across the product's variants, 0 when nothing is on sale. */
   off: number;
 };
-
-export type HomeTile = { title: string; text: string; image: string; href: string };
 
 /** Picks a different set every day so "Deals of the Day" changes without staff input. */
 function dailyPicks<T>(items: T[], n: number, day = Math.floor(Date.now() / 86_400_000)): T[] {
@@ -135,11 +121,6 @@ export async function homePageData(settings: StoreSettings) {
     ];
   });
 
-  const categories: HomeTile[] = SPOTLIGHT.categories.flatMap((c) => {
-    const img = image(c.slug);
-    return img ? [{ title: c.title, text: c.text, image: img.src, href: c.href }] : [];
-  });
-
   const cards = live.map(toCard);
   const ukUsed = cards.filter((c) => c.condition === "uk-used");
   const deals = cards
@@ -165,7 +146,6 @@ export async function homePageData(settings: StoreSettings) {
 
   return {
     slides,
-    categories,
     trending: [
       { label: "New Products", items: collections.newArrivals },
       { label: "Best Selling", items: collections.bestSellers },
