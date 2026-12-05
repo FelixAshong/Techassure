@@ -46,6 +46,18 @@
         "design/megamenu-concepts"
       ],
       "port": 4102
+    },
+    {
+      "name": "heroes",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4103",
+        "--directory",
+        "design/hero-concepts"
+      ],
+      "port": 4103
     }
   ]
 }
