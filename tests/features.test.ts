@@ -105,7 +105,7 @@ describe("migrations", () => {
   it("upgrades a v1 database without losing data", () => {
     const v1 = { version: 1, products: [], users: [], swaps: [], coupons: [], subscribers: [], audit: [], counters: { order: 1, swap: 1 }, orders: [{ id: "o1" }] };
     const v2 = migrate(v1 as never)!;
-    expect(v2.version).toBe(5);
+    expect(v2.version).toBe(6);
     expect(v2.orders[0]).toMatchObject({ id: "o1", channel: "online" });
     expect(v2.settings.delivery.fees.default).toBeGreaterThan(0);
     expect(v2.reviews).toEqual([]);
