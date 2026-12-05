@@ -53,7 +53,7 @@ export function toProduct(e: CatalogEntry, i: number, now: number): Product {
     featured: e.featured ?? false,
     rating: e.rating ?? 0,
     reviewCount: e.reviews ?? 0,
-    warrantyMonths: e.warrantyMonths ?? (e.condition === "new" ? 12 : 3),
+    warrantyMonths: e.warrantyMonths ?? 12, // every device and accessory: 1 year
     createdAt: created,
     updatedAt: created,
   };
