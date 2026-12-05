@@ -1,4 +1,6 @@
-/* Hero design 02 "Slider + Side Promos": light product slider, with Swap & Sell and UK used tiles beside it. */
+/* Hero design 02 "Slider + Side Promos": product slider in the deep blue of techassure's
+   product flyers (indigo corners, navy, a teal glow behind the product), with Swap & Sell
+   and UK used tiles beside it. Colours measured from the MacBook Pro M5 flyer. */
 .hero {
   display: grid;
   gap: 16px;
@@ -15,10 +17,8 @@
   display: grid;
   overflow: hidden;
   border-radius: 20px;
-  color: var(--ink);
-  background:
-    radial-gradient(60% 90% at 75% 50%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(115deg, #f1f8fe 0%, #d4e9f8 100%);
+  color: #ffffff;
+  background: radial-gradient(130% 120% at 62% 50%, #1c5a8a 0%, #253c74 45%, #342059 100%);
 }
 
 .slide {
@@ -49,7 +49,7 @@
 }
 
 .kicker {
-  color: var(--ocean);
+  color: #22c2d0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -67,12 +67,12 @@
 .title em {
   display: block;
   font-style: normal;
-  color: var(--ocean);
+  color: #22c2d0;
 }
 
 .price {
   margin-bottom: 20px;
-  color: var(--mute);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 15px;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .price b {
-  color: var(--ink);
+  color: #ffffff;
   font-size: 22px;
   font-weight: 800;
 }
@@ -92,23 +92,33 @@
   gap: 10px;
   padding: 13px 22px;
   border-radius: 12px;
-  background: var(--ocean);
-  color: #ffffff;
+  background: #22c2d0;
+  color: #04192c;
   font-size: 15px;
   font-weight: 700;
-  box-shadow: 0 12px 24px -12px rgba(14, 127, 192, 0.7);
+  box-shadow: 0 12px 24px -12px rgba(19, 175, 195, 0.8);
   transition: background 0.2s ease;
 }
 
 .cta:hover {
-  background: #0b6aa3;
+  background: #4fd3de;
 }
 
 /* The photo fills its half of the slide, so it grows with the hero's height. */
 .product {
   position: relative;
   align-self: stretch;
-  margin: -24px -28px -36px -8px;
+  margin: -24px -6px -36px -8px;
+}
+
+/* teal glow behind the product, as on the flyers */
+.product::before {
+  content: "";
+  position: absolute;
+  inset: -4% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(34, 194, 208, 0.75), rgba(26, 104, 144, 0.55) 50%, rgba(26, 104, 144, 0) 100%);
+  filter: blur(12px);
 }
 
 .product img {
@@ -117,7 +127,17 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.22));
+  filter: drop-shadow(0 26px 24px rgba(4, 10, 30, 0.45));
+}
+
+/* Laptops are wide and short: give them more of the slide and scale them up. */
+.slide[data-wide] {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.slide[data-wide] .product img {
+  transform: scale(1.1);
+  transform-origin: 50% 55%;
 }
 
 .off {
@@ -134,29 +154,31 @@
 
 .arrow {
   position: absolute;
-  top: calc(50% - 20px);
+  top: calc(50% - 22px);
   z-index: 2;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 34px;
+  height: 44px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  background: #ffffff;
-  color: var(--ink);
-  box-shadow: 0 6px 16px -8px rgba(4, 25, 44, 0.45);
-  transition: color 0.2s ease;
+  background: transparent;
+  color: #ffffff;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .arrow:hover {
-  color: var(--ocean);
+  background: rgba(255, 255, 255, 0.12);
+  color: #22c2d0;
 }
 
 .prev {
-  left: 12px;
+  left: 6px;
 }
 
 .next {
-  right: 12px;
+  right: 6px;
 }
 
 .dots {
@@ -181,7 +203,7 @@
   width: 9px;
   height: 9px;
   border-radius: 9px;
-  background: rgba(13, 19, 36, 0.2);
+  background: rgba(255, 255, 255, 0.35);
   transition:
     width 0.3s ease,
     background 0.3s ease;
@@ -189,7 +211,7 @@
 
 .dots button[aria-current="true"]::before {
   width: 28px;
-  background: var(--ocean);
+  background: #22c2d0;
 }
 
 /* side promo tiles */
@@ -275,11 +297,11 @@
 
 @media (max-width: 1100px) {
   .slide {
-    padding-inline: 40px;
+    padding-inline: 46px;
   }
 
   .dots {
-    left: 40px;
+    left: 46px;
   }
 
   .tile b {
@@ -310,7 +332,8 @@
     gap: 12px;
   }
 
-  .slide {
+  .slide,
+  .slide[data-wide] {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     min-height: 0;
