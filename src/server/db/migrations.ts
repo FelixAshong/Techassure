@@ -1,0 +1,42 @@
+import { DEFAULT_SETTINGS } from "@/lib/store-info";
+import { slugify } from "./ids";
+import type { Database } from "./store";
+
+/**
+ * Forward-only, non-destructive migrations for the mock database. Each step
+ * upgrades one version so existing data (orders, edited products) survives.
+ * Returns null when the file is from an unknown/newer version.
+ */
+type AnyDb = Partial<Database> & { version: number };
+
+const steps: Record<number, (db: AnyDb) => AnyDb> = {
+  // v1 → v2: reviews, contact inbox, notification outbox, settings, reset tokens.
+  1: (db) => ({
+    ...db,
+    version: 2,
+    reviews: [],
+    messages: [],
+    outbox: [],
+    resetTokens: [],
+    settings: structuredClone(DEFAULT_SETTINGS),
+    orders: (db.orders ?? []).map((o) => ({ channel: "online" as const, ...o })),
+  }),
+  // v2 → v3: names with "+" (e.g. "Galaxy S25+") used to slugify to the same slug,
+  // product id and variant ids as the plain model. Give them their own.
+  2: (db) => ({
+    ...db,
+    version: 3,
+    products: (db.products ?? []).map((p) => {
+      const slug = slugify(p.name);
+      if (slug === p.slug || !p.name.includes("+")) return p;
+      const rename = (id: string) => id.replace(p.slug, slug);
+      return { ...p, slug, id: rename(p.id), variants: p.variants.map((v) => ({ ...v, id: rename(v.id) })) };
+    }),
+  }),
+};
+
+export function migrate(db: AnyDb): Database | null {
+  let current = db;
+  while (steps[current.version]) current = steps[current.version](current);
+  return current.version === 3 ? (current as Database) : null;
+}
