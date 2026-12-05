@@ -73,8 +73,8 @@ const SPOTLIGHT = {
     { slug: "samsung-galaxy-z-fold7", look: "split", extras: ["beats-solo-pro", "airpods-pro-3"] },
     { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
   ],
-  /** Photo on the "Tested UK used" banner; cropped at its right and bottom edges. */
-  ukUsedPhoto: "/images/products/iphone-uk-used-hero.png",
+  /** Phone on the "Tested UK used" banner. */
+  ukUsedImage: "iphone-15-pro",
   /** Phone on the "Swap & upgrade" banner: product slug and which of its photos (Ultramarine). */
   swapImage: { slug: "iphone-16", photo: 2 },
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
@@ -207,7 +207,7 @@ export async function homePageData(settings: StoreSettings) {
       swap: settings.announcement.enabled ? settings.announcement : undefined,
       swapImage: image(SPOTLIGHT.swapImage.slug, SPOTLIGHT.swapImage.photo),
       ukUsedFrom: ukUsedPhones.length ? Math.min(...ukUsedPhones.map((c) => c.price)) : undefined,
-      ukUsedImage: { src: SPOTLIGHT.ukUsedPhoto, alt: "" },
+      ukUsedImage: image(SPOTLIGHT.ukUsedImage),
     },
     dealsOfTheDay,
     dayDeals: dailyPicks(

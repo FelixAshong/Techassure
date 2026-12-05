@@ -341,15 +341,6 @@
   color: var(--ocean);
 }
 
-/* this photo is already cropped at its right and bottom edges: pin it to the corner */
-.used img {
-  right: 0;
-  bottom: 0;
-  height: 100%;
-  max-width: 72%;
-  object-position: right bottom;
-}
-
 @media (max-width: 1100px) {
   .slide {
     padding-inline: 46px;
@@ -494,12 +485,6 @@
     bottom: -8%;
     height: 60%;
     max-width: 80%;
-  }
-
-  .used img {
-    right: 0;
-    bottom: 0;
-    height: 66%;
   }
 }
 
