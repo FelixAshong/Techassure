@@ -155,44 +155,6 @@ export function UpgradeIdeas({ ideas }: { ideas: HomePageData["ideas"] }) {
   );
 }
 
-/**
- * Swap & Sell and UK used cards. The swap card's text comes from
- * Admin → Settings → Home promo card, so staff can change it.
- */
-export function OfferCards({ offers }: { offers: HomePageData["offers"] }) {
-  const swap = offers.swap;
-  return (
-    <section className={`${styles.sec} ${styles.offers}`}>
-      {swap && (
-        <Link href={swap.href} className={`${styles.offer} ${styles.offerA}`}>
-          <span>
-            <small>
-              {swap.title} {swap.highlight}
-            </small>
-            <b>{swap.text}</b>
-            <em>
-              {swap.ctaLabel} <ArrowRight size={14} aria-hidden />
-            </em>
-          </span>
-          {offers.swapImage && <Image src={offers.swapImage.src} alt="" width={260} height={260} />}
-        </Link>
-      )}
-      {offers.ukUsedFrom && (
-        <Link href="/shop?condition=uk-used" className={`${styles.offer} ${styles.offerB}`}>
-          <span>
-            <small>Tested UK used</small>
-            <b>iPhones from {formatGHS(offers.ukUsedFrom)}</b>
-            <em>
-              Shop UK used <ArrowRight size={14} aria-hidden />
-            </em>
-          </span>
-          {offers.ukUsedImage && <Image src={offers.ukUsedImage.src} alt="" width={260} height={260} />}
-        </Link>
-      )}
-    </section>
-  );
-}
-
 /** Design 01 "Swap & save" banner. The amount is the /swap estimator's figure. */
 export function SwapPromo({ swap }: { swap: HomePageData["swap"] }) {
   if (!swap.upTo) return null;
