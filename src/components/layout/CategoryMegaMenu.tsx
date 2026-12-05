@@ -3,18 +3,22 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
-import { navCategories } from "@/data/navCategories";
+import { ArrowRight, ChevronDown, ChevronRight, Menu } from "lucide-react";
+import { formatGHS as formatPrice } from "@/lib/money";
 import styles from "./CategoryMegaMenu.module.css";
 
-function formatPrice(n: number) {
-  return `GH₵${n.toLocaleString("en-GH", {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
 
-export function CategoryMegaMenu() {
+export type NavCategory = {
+  id: string;
+  name: string;
+  href: string;
+  featuredTitle: string;
+  brands: string[];
+  featured: { id: string; slug: string; title: string; image: string; price: number; originalPrice?: number }[];
+  promo?: { title: string; description: string; priceLabel: string; image: string; href: string };
+};
+
+export function CategoryMegaMenu({ categories: navCategories }: { categories: NavCategory[] }) {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState(navCategories[0]?.id ?? "");
   const [activeBrand, setActiveBrand] = useState(
@@ -92,7 +96,8 @@ export function CategoryMegaMenu() {
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
-        All Category
+        <Menu size={18} aria-hidden />
+        All Categories
         <ChevronDown
           size={16}
           className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`}
@@ -126,7 +131,7 @@ export function CategoryMegaMenu() {
               {active.brands.map((brand) => (
                 <Link
                   key={brand}
-                  href={active.href}
+                  href={`${active.href}&brand=${encodeURIComponent(brand)}`}
                   className={`${styles.brandItem} ${brand === activeBrand ? styles.brandItemActive : ""}`}
                   onMouseEnter={() => setActiveBrand(brand)}
                   onFocus={() => setActiveBrand(brand)}
@@ -139,7 +144,7 @@ export function CategoryMegaMenu() {
             <div className={styles.featured}>
               <p className={styles.featuredTitle}>{active.featuredTitle}</p>
               {active.featured.map((product) => (
-                <Link key={product.id} href={active.href} className={styles.product}>
+                <Link key={product.id} href={`/product/${product.slug}`} className={styles.product}>
                   <div className={styles.productImage}>
                     <Image src={product.image} alt="" fill sizes="80px" />
                   </div>
@@ -158,6 +163,7 @@ export function CategoryMegaMenu() {
               ))}
             </div>
 
+            {active.promo && (
             <div className={styles.promo}>
               <div className={styles.promoCopy}>
                 <div className={styles.promoImage}>
@@ -177,6 +183,7 @@ export function CategoryMegaMenu() {
                 <ArrowRight size={20} aria-hidden />
               </Link>
             </div>
+            )}
           </div>
         </div>
       )}
