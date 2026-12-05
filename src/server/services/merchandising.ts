@@ -29,6 +29,7 @@ const SPOTLIGHT = {
       accent: "Power that lasts.",
       text: "12-core CPU, 1TB SSD and a 14-inch Liquid Retina XDR display. Up to 32GB memory.",
       cta: "Shop MacBook Pro",
+      wide: true,
     },
     {
       slug: "samsung-galaxy-z-fold7",
@@ -75,6 +76,8 @@ const SPOTLIGHT = {
 
 export type HeroSlide = {
   key: string;
+  /** Wide product photo (laptops): shown larger so it doesn't look small. */
+  wide?: boolean;
   kicker: string;
   title: string;
   accent: string;
