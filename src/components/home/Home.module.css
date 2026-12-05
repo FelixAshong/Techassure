@@ -855,10 +855,13 @@
   height: 86%;
 }
 
+/* headphones in front, low on the left, under the price so neither hides the other */
 .bp .spotH {
-  left: -10%;
-  top: 16%;
-  height: 64%;
+  z-index: 2;
+  left: -16%;
+  top: auto;
+  bottom: 4%;
+  height: 48%;
 }
 
 .bp .spotE {
@@ -1362,6 +1365,11 @@
 
   .bp .spotCopy {
     padding: 20px 18px 24px;
+  }
+
+  /* keep the headphones inside the card on phones */
+  .bp .spotH {
+    left: -2%;
   }
 
   /* The big price shrinks with the screen so "GH₵12,000" fits a 320px phone. */
