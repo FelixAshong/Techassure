@@ -74,3 +74,16 @@ export function XIcon({ size = 16, className }: IconProps) {
     </svg>
   );
 }
+
+/** WhatsApp-style chat mark: a filled speech bubble with a handset cut out. */
+export function WhatsAppIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM9.1 7.2c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.9 2.5 2.5.2.1.4.1.5 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.3.6-.1.9-.9 1.6-1.8 1.7-2.9.3-6.6-3.1-6.8-6-.1-1 .5-1.9 1.4-2.1z"
+      />
+    </svg>
+  );
+}
