@@ -1,0 +1,32 @@
+.region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 40px));
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #12141f;
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(18, 20, 31, 0.25);
+  animation: slide 0.22s ease-out;
+}
+.success svg:first-child { color: #34d399; }
+.error svg:first-child { color: #fb7185; }
+.info svg:first-child { color: #93c5fd; }
+.body { display: grid; flex: 1; min-width: 0; font-size: 14px; }
+.body span { color: rgba(255, 255, 255, 0.7); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.action { color: #c4b5fd; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.close { border: 0; background: none; color: rgba(255, 255, 255, 0.6); cursor: pointer; display: grid; }
+@keyframes slide {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
