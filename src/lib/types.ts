@@ -50,6 +50,8 @@ export type Product = {
   summary: string;
   description: string;
   images: string[];
+  /** Photo for product cards only (lists, grids); everywhere else uses `images[0]`. */
+  cardImage?: string;
   colors: string[];
   variants: ProductVariant[];
   specs: Record<string, string>;
