@@ -25,10 +25,10 @@
   grid-area: 1 / 1;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: 16px;
-  min-height: 440px;
+  min-height: 400px;
   padding: 32px 56px 48px;
   opacity: 0;
   visibility: hidden;
@@ -58,7 +58,7 @@
 
 .title {
   margin: 10px 0 14px;
-  font-size: clamp(28px, 2.9vw, 42px);
+  font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -97,33 +97,27 @@
   font-size: 15px;
   font-weight: 700;
   box-shadow: 0 12px 24px -12px rgba(14, 127, 192, 0.7);
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .cta:hover {
   background: #0b6aa3;
-  transform: translateY(-1px);
 }
 
+/* The photo fills its half of the slide, so it grows with the hero's height. */
 .product {
-  display: grid;
-  place-items: center;
+  position: relative;
+  align-self: stretch;
+  margin: -24px -28px -36px -8px;
 }
 
 .product img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  max-height: 360px;
+  height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.22));
-  transform: translateY(20px) scale(0.97);
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.slide[data-active] .product img {
-  transform: none;
 }
 
 .off {
@@ -215,6 +209,13 @@
   border-radius: 20px;
 }
 
+/* words stay above the photo where they overlap */
+.tile small,
+.tile em {
+  position: relative;
+  z-index: 1;
+}
+
 .tile small {
   font-size: 12px;
   font-weight: 700;
@@ -241,18 +242,17 @@
   font-weight: 700;
 }
 
+/* sized by the tile's height so the phone stays big as the hero grows */
 .tile img {
   position: absolute;
-  right: -4%;
-  bottom: -10%;
-  width: 46%;
-  height: auto;
+  right: -3%;
+  bottom: -6%;
+  width: auto;
+  max-width: 56%;
+  height: 92%;
+  object-fit: contain;
+  object-position: right bottom;
   filter: drop-shadow(0 14px 14px rgba(4, 25, 44, 0.3));
-  transition: transform 0.25s ease;
-}
-
-.tile:hover img {
-  transform: translateY(-4px);
 }
 
 .swap {
@@ -288,8 +288,7 @@
   }
 
   .tile img {
-    width: 40%;
-    bottom: -14%;
+    max-width: 50%;
   }
 }
 
@@ -320,10 +319,8 @@
 
   .product {
     order: -1;
-  }
-
-  .product img {
-    max-height: 210px;
+    height: 220px;
+    margin: 0;
   }
 
   .title {
@@ -360,8 +357,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .slide,
-  .product img,
-  .tile img,
   .dots button::before {
     transition: none;
   }
