@@ -1,25 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Caveat, DM_Sans } from "next/font/google";
 import { QuickViewProvider } from "@/components/product/QuickViewProvider";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
+import { Toaster } from "@/components/ui/Toaster";
+import { StoreHydrator } from "@/features/hydration";
+import { STORE } from "@/lib/store-info";
 import "./globals.css";
 
-const outfit = Outfit({
+const sans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+/** Hand-lettered accents (hero note, "Better Faster Smarter"), as on the shop's flyers. */
+const script = Caveat({
+  subsets: ["latin"],
+  variable: "--font-script",
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "techassure — Phones, Laptops & Accessories",
-  description:
-    "Phones, laptops and accessories. We swap, buy & sell. Call 0572273425. Located at Sel Filling Station, UPSA.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: { default: "techassure — Phones, Laptops & Accessories in Accra", template: "%s · techassure" },
+  description: `${STORE.tagline} Brand new & UK used iPhones, Samsung, MacBooks and accessories. Call ${STORE.phoneDisplay}. ${STORE.address}, ${STORE.city}.`,
   applicationName: "techassure",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "techassure",
-  },
+  openGraph: { type: "website", siteName: "techassure", locale: "en_GH" },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "techassure" },
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -30,18 +37,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7b2ff7",
+  themeColor: "#0e7fc0",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GH" className={outfit.variable}>
+    <html lang="en-GH" className={`${sans.variable} ${script.variable}`}>
       <body>
         <QuickViewProvider>{children}</QuickViewProvider>
+        <Toaster />
+        <StoreHydrator />
         <RegisterSW />
       </body>
     </html>
