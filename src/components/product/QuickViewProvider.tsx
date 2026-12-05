@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Product } from "@/data/products";
+import type { ProductCardDTO as Product } from "@/lib/types";
 import { ProductQuickView } from "./ProductQuickView";
 
 type QuickViewContextValue = {
