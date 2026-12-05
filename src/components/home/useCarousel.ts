@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Shared slider behaviour for the home page carousels: autoplay that pauses on hover, focus
- * and reduced motion, arrow keys, and swipe. Spread `rootProps` on the carousel element.
+ * Shared slider behaviour for the home page carousels: autoplay that pauses on hover, focus,
+ * reduced motion and phones, arrow keys, and swipe. Spread `rootProps` on the carousel element.
  */
 export function useCarousel(count: number, intervalMs = 6000) {
   const [active, setActive] = useState(0);
@@ -16,7 +16,9 @@ export function useCarousel(count: number, intervalMs = 6000) {
   const go = useCallback((n: number) => setActive(((n % count) + count) % count), [count]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // No autoplay with reduced motion, nor on phones (NN/g and Baymard advise against auto-advancing
+    // carousels on small screens): there the slides change only when swiped or a dot is tapped.
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)");
     const sync = () => setReduced(mq.matches);
     sync();
     mq.addEventListener("change", sync);
