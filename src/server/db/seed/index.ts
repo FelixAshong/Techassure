@@ -25,7 +25,7 @@ function rng(seed = 20260504) {
 
 const DAY = 86_400_000;
 
-function toProduct(e: CatalogEntry, i: number, now: number): Product {
+export function toProduct(e: CatalogEntry, i: number, now: number): Product {
   const slug = slugify(e.name);
   const created = new Date(now - (e.ageDays ?? 30 + i * 3) * DAY).toISOString();
   return {
@@ -197,7 +197,7 @@ export async function buildSeed(): Promise<Database> {
   });
 
   return {
-    version: 3,
+    version: 5,
     products,
     orders,
     users,
