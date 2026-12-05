@@ -432,72 +432,6 @@
   right: 14px;
 }
 
-/* swap & sell + UK used cards */
-.offers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.offer {
-  position: relative;
-  display: flex;
-  min-height: 170px;
-  padding: 24px;
-  border-radius: 18px;
-  overflow: hidden;
-}
-
-.offerA {
-  background: var(--ocean-tint);
-}
-
-.offerB {
-  background: var(--soft);
-}
-
-.offer span {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  max-width: 62%;
-}
-
-.offer small {
-  color: var(--ocean);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.offer b {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.offer em {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.offer img {
-  position: absolute;
-  right: 2%;
-  bottom: -10%;
-  width: 34%;
-  height: auto;
-  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.2));
-}
-
 /* deal of the day (design 02 hero) */
 .spot {
   position: relative;
@@ -930,8 +864,7 @@
     bottom: -6px;
   }
 
-  .strip ul,
-  .offers {
+  .strip ul {
     grid-template-columns: 1fr;
   }
 
