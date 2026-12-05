@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, GitCompareArrows, Heart, ShieldCheck, ShoppingCart, Star } from "lucide-react";
+import { Eye, GitCompareArrows, Heart, ShieldCheck, ShoppingBag, Star } from "lucide-react";
 import { useProductActions } from "@/features/product-actions";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
 import { CONDITIONS, type ProductCardDTO } from "@/lib/types";
@@ -93,7 +93,7 @@ export function ProductCard({ product, variant = "grid" }: Props) {
             onClick={() => actions.addToCart()}
             disabled={!product.inStock}
           >
-            <ShoppingCart size={18} /> {product.inStock ? "Add to cart" : "Sold out"}
+            <ShoppingBag size={18} /> {product.inStock ? "Add to bag" : "Sold out"}
           </button>
           <button
             type="button"
@@ -110,9 +110,13 @@ export function ProductCard({ product, variant = "grid" }: Props) {
 
   if (variant === "tile") {
     const off = percentOff(product.price, product.originalPrice);
+    // Flyer card (design 07): a mini techassure price flyer.
+    const tag = off ? "Mega sales" : product.condition === "new" ? "New" : CONDITIONS[product.condition];
     return (
       <article className={styles.tile}>
-        {off ? <span className={styles.tileOff}>-{off}%</span> : null}
+        <span className={styles.tileTag} data-deal={off ? "" : undefined}>
+          {tag}
+        </span>
         <button
           type="button"
           className={styles.tileFav}
@@ -123,7 +127,7 @@ export function ProductCard({ product, variant = "grid" }: Props) {
           <Heart size={16} fill={actions.inWishlist ? "currentColor" : "none"} />
         </button>
         <Link href={href} className={styles.tileImg} aria-label={product.title}>
-          <Image src={product.image} alt="" fill sizes="(max-width: 640px) 45vw, 200px" />
+          <Image src={product.image} alt="" fill sizes="(max-width: 640px) 60vw, 260px" />
           {product.warrantyMonths === 12 ? (
             <Image src="/images/badges/warranty-1-year.png" alt="1 year warranty" width={480} height={300} className={styles.tileWarrantyBadge} />
           ) : product.warrantyMonths ? (
@@ -133,25 +137,16 @@ export function ProductCard({ product, variant = "grid" }: Props) {
             </span>
           ) : null}
         </Link>
-        <p className={styles.tileCond}>{CONDITIONS[product.condition]}</p>
         <h3 className={styles.tileName}>
           <Link href={href}>{product.title}</Link>
         </h3>
-        <div className={styles.tilePrice}>
-          <span>
-            {product.originalPrice && <s>{formatPrice(product.originalPrice)}</s>}
-            <b>{formatPrice(product.price)}</b>
-          </span>
-          <button
-            type="button"
-            className={styles.tileAdd}
-            aria-label={`Add ${product.title} to cart`}
-            onClick={() => actions.addToCart()}
-            disabled={!product.inStock}
-          >
-            <ShoppingCart size={16} />
-          </button>
-        </div>
+        <p className={styles.tilePrice}>
+          {product.originalPrice ? <s>{formatPrice(product.originalPrice)}</s> : <small>From</small>}
+          <b>{formatPrice(product.price)}</b>
+        </p>
+        <button type="button" className={styles.tileAdd} onClick={() => actions.addToCart()} disabled={!product.inStock}>
+          <ShoppingBag size={16} aria-hidden /> {product.inStock ? "Add to bag" : "Sold out"}
+        </button>
       </article>
     );
   }
@@ -195,8 +190,8 @@ export function ProductCard({ product, variant = "grid" }: Props) {
           >
             <Heart size={20} fill={actions.inWishlist ? "currentColor" : "none"} />
           </button>
-          <button type="button" aria-label="Add to cart" onClick={() => actions.addToCart()} disabled={!product.inStock}>
-            <ShoppingCart size={20} />
+          <button type="button" aria-label="Add to bag" onClick={() => actions.addToCart()} disabled={!product.inStock}>
+            <ShoppingBag size={20} />
           </button>
           <button type="button" aria-label="Compare" aria-pressed={actions.inCompare} onClick={actions.toggleCompare}>
             <GitCompareArrows size={20} />
