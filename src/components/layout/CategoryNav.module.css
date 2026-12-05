@@ -174,7 +174,7 @@
   min-height: 240px;
   padding: 22px;
   border-radius: 18px;
-  background: linear-gradient(180deg, #c6e5f8, #b4dcf5);
+  background: var(--flyer);
   color: var(--ink);
 }
 
