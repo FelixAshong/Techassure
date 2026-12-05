@@ -305,6 +305,19 @@
   letter-spacing: 0.02em;
 }
 
+/* The shop's "1 Year Warranty" shield badge, on new devices. */
+.tile .tileImg .tileWarrantyBadge {
+  position: absolute;
+  inset: auto auto 8px 8px;
+  width: 18.7%;
+  max-width: 45px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(4, 25, 44, 0.25));
+  padding: 0;
+  transform: none;
+}
+
 .tileOff {
   position: absolute;
   left: 8px;
