@@ -72,6 +72,8 @@ const SPOTLIGHT = {
   dealsOfTheDay: [
     { slug: "samsung-galaxy-z-fold7", look: "split", extras: ["beats-solo-pro", "airpods-pro-3"] },
     { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
+    // "lineup": the split look with one group photo in place of the product and accessories.
+    { slug: "macbook-pro-14-m6", look: "lineup", extras: [], photo: "/images/products/apple-family-hero.png" },
   ],
   /** Photo on the "Tested UK used" banner; the phones are cut off at its bottom edge. */
   ukUsedPhoto: "/images/products/iphone-uk-used-hero.png",
@@ -164,7 +166,15 @@ export async function homePageData(settings: StoreSettings) {
   const dealsOfTheDay = SPOTLIGHT.dealsOfTheDay.flatMap((d) => {
     const p = product(d.slug);
     if (!p) return [];
-    return [{ look: d.look, product: toCard(p), summary: p.summary ?? "", extras: d.extras.flatMap((s) => image(s) ?? []) }];
+    return [
+      {
+        look: d.look,
+        product: toCard(p),
+        summary: p.summary ?? "",
+        extras: d.extras.flatMap((s) => image(s) ?? []),
+        photo: "photo" in d ? d.photo : undefined,
+      },
+    ];
   });
   const dealIds = new Set(dealsOfTheDay.map((d) => d.product.id));
   // Flash offers + New Arrivals pair (design 02 "Floor & Reflection"). The flash headline is the
