@@ -822,20 +822,16 @@
   background: var(--ocean);
 }
 
-/* lineup deal: one wide group photo on the blue slash, overhanging its left edge */
+/* lineup deal: one wide group photo standing on the bottom edge of the card */
 .spotLineup {
   position: absolute;
   z-index: 1;
-  right: 3%;
-  top: 50%;
-  width: 96%;
+  right: 2.5%;
+  bottom: 0;
+  width: 114%;
+  max-width: none;
   height: auto;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.3));
-}
-
-.spotArt[data-look="lineup"] .spotLineup {
-  top: 56%;
+  filter: drop-shadow(0 -6px 22px rgba(4, 25, 44, 0.25));
 }
 
 /* big price slide (design 05): huge price on the left, products on plain grey on the right */
@@ -1255,6 +1251,12 @@
     min-height: 300px;
   }
 
+  /* stacked: the photo spans the art's width, centred */
+  .spotLineup {
+    right: 5%;
+    width: 90%;
+  }
+
   .spotStage,
   .bp .spotStage {
     right: auto;
@@ -1381,6 +1383,11 @@
 
   .bp .spotCopy {
     padding: 20px 18px 24px;
+  }
+
+  .spotLineup {
+    right: 2%;
+    width: 102%;
   }
 
   /* keep the headphones inside the card on phones */
