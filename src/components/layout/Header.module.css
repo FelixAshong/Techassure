@@ -147,45 +147,6 @@
   color: var(--ocean);
 }
 
-/* category menu with icons (10) */
-.nav {
-  background: #f6f8fb;
-  border-block: 1px solid var(--line);
-}
-
-.navRow {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 48px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.navRow::-webkit-scrollbar {
-  display: none;
-}
-
-.navRow a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-
-.navRow a svg {
-  color: var(--ocean);
-}
-
-.navRow a:hover {
-  color: var(--ocean);
-}
-
 @media (max-width: 760px) {
   .strip span {
     display: none;
@@ -224,16 +185,5 @@
 
   .action span {
     display: none;
-  }
-
-  .navRow {
-    gap: 18px;
-    height: 46px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navRow a {
-    transition: none;
   }
 }
