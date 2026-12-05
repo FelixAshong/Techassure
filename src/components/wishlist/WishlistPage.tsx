@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Home, ShoppingCart, X } from "lucide-react";
+import { ChevronRight, Home, ShoppingBag, X } from "lucide-react";
 import { useHydrated } from "@/features/hydration";
 import { useProductActions } from "@/features/product-actions";
 import { useWishlist } from "@/features/wishlist/store";
@@ -46,7 +46,7 @@ export function WishlistPage() {
               <p>Your wishlist is empty.</p>
               <Link href="/shop" className={styles.addBtn}>
                 Browse products
-                <ShoppingCart size={20} strokeWidth={2} aria-hidden />
+                <ShoppingBag size={20} strokeWidth={2} aria-hidden />
               </Link>
             </div>
           ) : (
@@ -89,8 +89,8 @@ function WishlistRow({ item }: { item: ProductCardDTO }) {
           disabled={!item.inStock}
           onClick={() => actions.addToCart()}
         >
-          Add to cart
-          <ShoppingCart size={20} strokeWidth={2} aria-hidden />
+          Add to bag
+          <ShoppingBag size={20} strokeWidth={2} aria-hidden />
         </button>
         <button
           type="button"
