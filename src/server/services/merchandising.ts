@@ -1,6 +1,5 @@
 import "server-only";
 import { formatGHS, percentOff } from "@/lib/money";
-import { STORE } from "@/lib/store-info";
 import { estimateTradeIn } from "@/lib/trade-in";
 import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
@@ -11,12 +10,45 @@ import { brandList, homeCollections, queryProducts, toCard } from "./catalog";
  * spotlight; a missing or sold-out product is skipped (or replaced by a live one).
  */
 const SPOTLIGHT = {
-  /** [slug, image index] — the first image is used unless an index is given. */
-  slides: {
-    upgrade: [["macbook-pro-14-m4"], ["airpods-4"], ["iphone-17-pro"], ["ipad-mini-a17-pro"]],
-    iphone: [["iphone-17-pro"], ["iphone-17", 1], ["iphone-17-pro-max"]],
-    galaxy: [["samsung-galaxy-s25"], ["samsung-galaxy-s25-fe"], ["samsung-galaxy-s25-ultra"]],
-  } as Record<string, [string, number?][]>,
+  /** One product per slide. The badge and price come from the product's live variants. */
+  heroSlides: [
+    {
+      slug: "iphone-18-pro-max",
+      key: "iPhone 18 Pro Max",
+      kicker: "New arrival",
+      title: "iPhone 18 Pro Max.",
+      accent: "Pro, in every way.",
+      text: "256GB in eSIM, physical-SIM or network-locked versions. Sealed, with 1-year warranty, at UPSA and KNUST.",
+      cta: "Order Now",
+    },
+    {
+      slug: "macbook-pro-14-m6",
+      key: "MacBook Pro M6",
+      kicker: "Just landed",
+      title: "MacBook Pro M6.",
+      accent: "Power that lasts.",
+      text: "12-core CPU, 1TB SSD and a 14-inch Liquid Retina XDR display. Up to 32GB memory.",
+      cta: "Shop MacBook Pro",
+    },
+    {
+      slug: "samsung-galaxy-z-fold7",
+      key: "Galaxy Z Fold7",
+      kicker: "Mega sale",
+      title: "Galaxy Z Fold7.",
+      accent: "Unfold more.",
+      text: "Samsung's thinnest Fold yet, with an 8-inch inner screen, 200MP camera and Galaxy AI.",
+      cta: "Grab the Deal",
+    },
+    {
+      slug: "playstation-5-slim",
+      key: "PlayStation 5 Slim",
+      kicker: "Gaming",
+      title: "PlayStation 5 Slim.",
+      accent: "Game night, sorted.",
+      text: "1TB in Disc or Digital edition, with the DualSense wireless controller in the box.",
+      cta: "Shop PS5",
+    },
+  ],
   categories: [
     { title: "iPhone", text: "New & UK used, eSIM ready", slug: "iphone-17", href: "/shop?category=phones&brand=Apple" },
     { title: "Samsung", text: "Galaxy S & A series", slug: "samsung-galaxy-s25-ultra", href: "/shop?category=phones&brand=Samsung" },
@@ -27,14 +59,14 @@ const SPOTLIGHT = {
   ideas: [
     { title: "Campus Setup", slugs: ["macbook-air-13-m4", "airpods-4"], href: "/shop?category=laptops", count: { category: "laptops" } },
     { title: "Creator Kit", slugs: ["iphone-17-pro-max", "apple-magsafe-charger"], href: "/shop?q=pro", count: { q: "pro" } },
-    { title: "Study on iPad", slugs: ["ipad-11th-gen-a16", "apple-pencil-usb-c"], href: "/shop?category=tablets", count: { category: "tablets" } },
-    { title: "Audio Corner", slugs: ["airpods-max-usb-c", "airpods-pro-3"], href: "/shop?category=audio", count: { category: "audio" } },
+    { title: "Study on iPad", slugs: ["ipad-air-13-m4", "apple-pencil-usb-c"], href: "/shop?category=tablets", count: { category: "tablets" } },
+    { title: "Audio Corner", slugs: ["harman-kardon-onyx-studio-9", "beats-solo-pro"], href: "/shop?category=audio", count: { category: "audio" } },
     { title: "Under GH₵5,000", slugs: ["iphone-13", "samsung-galaxy-a36-5g"], href: "/shop?sort=price-asc", count: { max: 4999 } },
   ] as const,
   flashImage: "airpods-max-usb-c",
-  newArrivalImage: "iphone-17-pro-max",
-  dealOfTheDay: "iphone-16-pro-max",
-  dealExtras: ["airpods-max-usb-c", "airpods-pro-3"],
+  newArrivalImage: "iphone-18-pro-max",
+  dealOfTheDay: "samsung-galaxy-z-fold7",
+  dealExtras: ["beats-solo-pro", "airpods-pro-3"],
   ukUsedImages: ["iphone-13", "iphone-15-pro"],
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
   swapExample: { model: "iPhone 13", storage: "128GB" },
@@ -49,9 +81,11 @@ export type HeroSlide = {
   text: string;
   cta: string;
   href: string;
-  note: string;
-  layout: "spread" | "trio";
-  images: { src: string; alt: string }[];
+  /** Lowest in-stock price. */
+  price: number;
+  image: { src: string; alt: string };
+  /** Round sticker: "Up to 17% off", or "From GH₵8,000" when nothing is discounted. */
+  badge: { top: string; big: string; bottom?: string };
 };
 
 export type HomeTile = { title: string; text: string; image: string; href: string };
@@ -73,53 +107,23 @@ export async function homePageData(settings: StoreSettings) {
     return p ? { src: p.images[i] ?? p.images[0], alt: p.name } : undefined;
   };
   const images = (list: readonly (readonly [string, number?])[]) => list.flatMap(([s, i]) => image(s, i) ?? []);
-  const from = (slug: string) => {
-    const p = product(slug);
-    return p ? toCard(p).price : undefined;
-  };
 
   const swapUpTo = estimateTradeIn({ ...SPOTLIGHT.swapExample, grade: "good", issues: [] })?.max ?? 0;
-  const ip17pm = from("iphone-17-pro-max");
-  const s25u = from("samsung-galaxy-s25-ultra");
-
-  const slides: HeroSlide[] = [
-    {
-      key: "Smarter upgrade",
-      kicker: "Next gen tech",
-      title: "A Smarter Upgrade",
-      accent: "Starts Here",
-      text: `New & tested UK used phones, MacBooks and iPads in ${STORE.branches.map((b) => b.city).join(" and ")}.`,
-      cta: "Shop the Latest",
-      href: "/shop?sort=newest",
-      note: "Bring your old phone, top up the rest",
-      layout: "spread" as const,
-      images: images(SPOTLIGHT.slides.upgrade),
-    },
-    {
-      key: "iPhone 17 Pro Max",
-      kicker: "New arrival",
-      title: "iPhone 17 Pro Max",
-      accent: ip17pm ? `From ${formatGHS(ip17pm)}` : "In stock now",
-      text: "A19 Pro chip, 48MP triple camera, eSIM unlocked. In stock at UPSA and KNUST.",
-      cta: "Order Now",
-      href: "/product/iphone-17-pro-max",
-      note: `Swap your iPhone 13, save up to ${formatGHS(swapUpTo)}`,
-      layout: "trio" as const,
-      images: images(SPOTLIGHT.slides.iphone),
-    },
-    {
-      key: "Galaxy S25 Ultra",
-      kicker: "Galaxy AI is here",
-      title: "Galaxy S25 Ultra",
-      accent: "Built-in S Pen",
-      text: `200MP camera and 12GB RAM. Brand new with warranty${s25u ? `, from ${formatGHS(s25u)}` : ""}.`,
-      cta: "Shop Samsung",
-      href: "/shop?category=phones&brand=Samsung",
-      note: "Pay with MoMo or card",
-      layout: "trio" as const,
-      images: images(SPOTLIGHT.slides.galaxy),
-    },
-  ].filter((s) => s.images.length >= 2);
+  const slides: HeroSlide[] = SPOTLIGHT.heroSlides.flatMap((cfg) => {
+    const p = product(cfg.slug);
+    if (!p) return [];
+    const price = toCard(p).price;
+    const off = Math.max(0, ...p.variants.map((v) => percentOff(v.price, v.compareAtPrice) ?? 0));
+    return [
+      {
+        ...cfg,
+        href: `/product/${p.slug}`,
+        price,
+        image: { src: p.images[0], alt: p.name },
+        badge: off ? { top: "Up to", big: `${off}%`, bottom: "off" } : { top: "From", big: formatGHS(price) },
+      },
+    ];
+  });
 
   const categories: HomeTile[] = SPOTLIGHT.categories.flatMap((c) => {
     const img = image(c.slug);
