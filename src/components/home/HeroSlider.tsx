@@ -35,6 +35,7 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
               data-wide={s.wide || undefined}
               data-bleed={s.bleed || undefined}
               data-rise={s.rise || undefined}
+              data-corner={s.corner || undefined}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}: ${s.key}`}
               aria-hidden={i !== active}
