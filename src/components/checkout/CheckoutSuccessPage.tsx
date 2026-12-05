@@ -1,8 +1,19 @@
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Home } from "lucide-react";
+import { formatGHS } from "@/lib/money";
+import type { Order } from "@/lib/types";
+import { STORE } from "@/lib/store-info";
 import styles from "./CheckoutSuccessPage.module.css";
 
-export function CheckoutSuccessPage() {
+const PAYMENT_COPY: Record<Order["payment"]["method"], string> = {
+  momo: "Mobile Money",
+  card: "Card",
+  cod: "Pay on delivery / pickup",
+  bank: "Bank transfer",
+};
+
+export function CheckoutSuccessPage({ order }: { order: Order }) {
+  const paid = order.payment.status === "paid";
   return (
     <div className={styles.page}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -31,17 +42,23 @@ export function CheckoutSuccessPage() {
 
           <h1>Your order is successfully placed</h1>
           <p>
-            Thanks for shopping with techassure. We’ll confirm by phone and
-            arrange delivery or pickup at Sel Filling Station, UPSA.
+            Order <strong>{order.number}</strong> · {formatGHS(order.total)} ·{" "}
+            {PAYMENT_COPY[order.payment.method]} {paid ? "(paid)" : "(payment pending)"}
+          </p>
+          <p>
+            {order.delivery.method === "pickup"
+              ? `Pick up at ${STORE.address}. We'll call ${order.customer.phone} when it's ready.`
+              : `We'll call ${order.customer.phone} to arrange delivery to ${order.delivery.city ?? order.delivery.region}.`}
+            {order.payment.method === "bank" && " Bank details have been sent by SMS — use your order number as the reference."}
           </p>
 
           <div className={styles.actions}>
-            <Link href="/" className={styles.primary}>
-              Go to Dashboard
+            <Link href="/shop" className={styles.primary}>
+              Continue shopping
               <ArrowRight size={20} strokeWidth={2} aria-hidden />
             </Link>
-            <Link href="/track-order" className={styles.secondary}>
-              View Order
+            <Link href={`/track-order?order=${order.number}`} className={styles.secondary}>
+              Track order
             </Link>
           </div>
         </div>
