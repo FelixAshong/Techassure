@@ -8,7 +8,8 @@
         "run",
         "start"
       ],
-      "port": 3000
+      "port": 3000,
+      "autoPort": false
     },
     {
       "name": "concepts",
@@ -21,6 +22,18 @@
         "design/homepage-concepts"
       ],
       "port": 4100
+    },
+    {
+      "name": "headers",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4101",
+        "--directory",
+        "design/header-concepts"
+      ],
+      "port": 4101
     }
   ]
 }
