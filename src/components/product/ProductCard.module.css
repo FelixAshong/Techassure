@@ -274,7 +274,7 @@
   aspect-ratio: 1;
   margin-bottom: 8px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #e4f3fd 0%, #c9e6f8 100%);
+  background: var(--flyer);
   overflow: hidden;
 }
 
