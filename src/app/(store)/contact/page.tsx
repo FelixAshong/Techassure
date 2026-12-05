@@ -30,7 +30,14 @@ export default function ContactPage() {
             <MapPin size={22} color="var(--purple)" aria-hidden />
             <strong>Visit</strong>
             <span>
-              {STORE.address}, {STORE.city}
+              {STORE.branches.map((b) => (
+                <span key={b.city} style={{ display: "block" }}>
+                  {b.city}: {b.place}
+                </span>
+              ))}
+              <a href={STORE.mapsUrl} target="_blank" rel="noopener noreferrer">
+                Find &ldquo;{STORE.mapsSearch}&rdquo; on Google Maps
+              </a>
             </span>
           </div>
           <div className={s.tile}>

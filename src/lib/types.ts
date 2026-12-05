@@ -6,7 +6,7 @@
 
 export const CATEGORIES = [
   { slug: "phones", name: "Smartphones", short: "Phones" },
-  { slug: "laptops", name: "Laptops & MacBooks", short: "Laptops" },
+  { slug: "laptops", name: "Laptops & Computers", short: "Laptops" },
   { slug: "tablets", name: "iPads & Tablets", short: "Tablets" },
   { slug: "audio", name: "Audio", short: "Audio" },
   { slug: "wearables", name: "Smartwatches", short: "Watches" },
@@ -82,6 +82,8 @@ export type ProductCardDTO = {
   defaultVariantId: string;
   defaultVariantLabel: string;
   defaultColor?: string;
+  /** Shown as a "1 yr warranty" badge, like the shop's flyers. */
+  warrantyMonths?: number;
 };
 
 export type Role = "customer" | "staff" | "admin";

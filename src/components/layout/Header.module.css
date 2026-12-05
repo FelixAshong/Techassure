@@ -1,96 +1,105 @@
+/* Header: 08 promo strip, 09 logo row (white), 10 category menu with icons. */
 .header {
   position: relative;
   z-index: 50;
   background: #ffffff;
 }
 
-/* utility bar */
-.util {
-  background: var(--night);
-  color: #c9d2ea;
-  font-size: 12px;
-}
-
-.utilInner {
+/* promo strip (08) */
+.strip {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 14px;
   min-height: 36px;
-  flex-wrap: wrap;
-}
-
-.utilLeft,
-.utilRight {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.utilLeft span,
-.utilRight a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.utilLeft span + span::before,
-.utilRight a + a::before {
-  content: "|";
-  margin: 0 10px;
-  opacity: 0.4;
-}
-
-.utilRight a:hover {
+  padding: 4px 16px;
+  background: var(--ink);
   color: #ffffff;
+  font-size: 12.5px;
 }
 
-/* logo, search, actions */
+.strip b {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.strip a {
+  color: #7fd8ff;
+  font-weight: 700;
+}
+
+.strip a:hover {
+  text-decoration: underline;
+}
+
+/* logo row (09) */
 .main {
-  border-bottom: 1px solid var(--line);
-}
-
-.mainInner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 36px;
-  height: 82px;
+  gap: 30px;
+  height: 78px;
+}
+
+.logo {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
 }
 
 .logo img {
+  display: block;
   height: 34px;
   width: auto;
+}
+
+/* "LIFE AHEAD, GET ASSURED!!" under the logo, as on the shop's flyers */
+.slogan {
+  padding-left: 2px;
+  color: var(--ink);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .search {
   display: flex;
   align-items: center;
+  gap: 10px;
   width: 100%;
-  max-width: 620px;
+  max-width: 640px;
   justify-self: center;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #ffffff;
-  transition: border-color 0.2s ease;
+  height: 48px;
+  padding: 0 6px 0 18px;
+  border-radius: 14px;
+  background: #f2f4f7;
+  border: 1.5px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .search:focus-within {
+  background: #ffffff;
   border-color: var(--ocean);
 }
 
 .searchIcon {
-  margin-left: 16px;
-  color: var(--mute);
   flex: none;
+  color: var(--mute);
 }
 
 .search input {
   flex: 1;
   min-width: 0;
-  padding: 0 12px;
-  height: 46px;
+  height: 100%;
   font-size: 14px;
   outline: none;
 }
@@ -100,119 +109,131 @@
 }
 
 .search button {
-  width: 52px;
-  height: 46px;
-  display: grid;
-  place-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
   background: var(--ocean);
   color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search button:hover {
+  background: #0b6aa3;
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .action {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   color: var(--ink);
-  font-size: 14px;
+}
+
+.action span {
+  color: var(--mute);
+  font-size: 11px;
   font-weight: 500;
 }
 
-.action:hover {
+.action:hover,
+.action:hover span {
   color: var(--ocean);
 }
 
-/* category nav */
+/* category menu with icons (10) */
 .nav {
-  border-bottom: 1px solid var(--line);
+  background: #f6f8fb;
+  border-block: 1px solid var(--line);
 }
 
-.navInner {
+.navRow {
   display: flex;
   align-items: center;
-  gap: 30px;
-  height: 52px;
-  font-size: 14px;
-  font-weight: 500;
+  gap: 24px;
+  height: 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.links {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 30px;
+.navRow::-webkit-scrollbar {
+  display: none;
 }
 
-.links a {
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.links a:hover {
-  color: var(--ocean);
-}
-
-.links a.deals {
-  margin-left: auto;
+.navRow a {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--deal);
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 13.5px;
   font-weight: 600;
+  transition: color 0.2s ease;
 }
 
-@media (max-width: 1100px) {
-  .mainInner {
-    gap: 20px;
-  }
+.navRow a svg {
+  color: var(--ocean);
+}
 
-  .actionLabel {
-    display: none;
-  }
-
-  .navInner {
-    gap: 22px;
-  }
-
-  .links {
-    gap: 22px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    height: 100%;
-  }
+.navRow a:hover {
+  color: var(--ocean);
 }
 
 @media (max-width: 760px) {
-  .utilRight,
-  .utilLeft span + span {
+  .strip span {
     display: none;
   }
 
-  .mainInner {
+  .main {
     grid-template-columns: auto auto;
     justify-content: space-between;
     height: auto;
+    gap: 12px;
     padding-block: 12px;
-    row-gap: 12px;
   }
 
   .logo img {
     height: 28px;
   }
 
-  .actions {
-    gap: 18px;
+  .slogan {
+    font-size: 8px;
   }
 
   .search {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: none;
+    height: 44px;
+  }
+
+  .search button {
+    display: none;
+  }
+
+  .actions {
+    gap: 18px;
+  }
+
+  .action span {
+    display: none;
+  }
+
+  .navRow {
+    gap: 18px;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navRow a {
+    transition: none;
   }
 }

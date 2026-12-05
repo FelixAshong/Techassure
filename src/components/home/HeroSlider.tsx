@@ -3,15 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, RefreshCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, RefreshCcw, ShieldCheck, Truck } from "lucide-react";
+import { formatGHS } from "@/lib/money";
 import type { HeroSlide } from "@/server/services/merchandising";
 import styles from "./HeroSlider.module.css";
 
 const INTERVAL_MS = 6000;
-/** Stage position for each product image, in the order the slide lists them. */
-const POSITIONS = { spread: ["lap", "pad", "ph", "pods"], trio: ["l", "r", "c"] } as const;
 
-/** Full-width product slider with a tab rail along the bottom (home page, design 02). */
+/** Light full-width slider: one large product per slide on a podium, with a tab rail (home page). */
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -42,7 +41,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       ref={rootRef}
       className={styles.hero}
       aria-roledescription="carousel"
-      aria-label="Featured offers"
+      aria-label="Featured products"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -54,6 +53,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         if (e.key === "ArrowRight") go(active + 1);
       }}
       data-paused={paused || reduced || undefined}
+      style={{ "--count": count, "--interval": `${INTERVAL_MS}ms` } as React.CSSProperties}
     >
       <div className={styles.slides}>
         {slides.map((s, i) => (
@@ -79,47 +79,52 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   </h2>
                 )}
                 <p className={styles.text}>{s.text}</p>
-                <Link href={s.href} className={styles.cta}>
-                  {s.cta} <ArrowRight size={18} aria-hidden />
-                </Link>
-                <ul className={styles.pills}>
+                <p className={styles.price}>
+                  From <b>{formatGHS(s.price)}</b>
+                </p>
+                <div className={styles.ctas}>
+                  <Link href={s.href} className={styles.cta}>
+                    {s.cta} <ArrowRight size={18} aria-hidden />
+                  </Link>
+                  <Link href="/swap" className={`${styles.cta} ${styles.ctaLine}`}>
+                    <RefreshCcw size={16} aria-hidden /> Swap &amp; save
+                  </Link>
+                </div>
+                <ul className={styles.trust}>
                   <li>
-                    <i>
-                      <ShieldCheck size={15} aria-hidden />
-                    </i>
-                    Tested devices
+                    <ShieldCheck size={18} aria-hidden />
+                    <span>
+                      <b>100% genuine</b>Tested &amp; warrantied
+                    </span>
                   </li>
                   <li>
-                    <i>
-                      <Check size={15} aria-hidden />
-                    </i>
-                    Genuine brands
-                  </li>
-                  <li>
-                    <i>
-                      <RefreshCcw size={15} aria-hidden />
-                    </i>
-                    Swap your old phone
+                    <Truck size={18} aria-hidden />
+                    <span>
+                      <b>Fast delivery</b>Across Ghana
+                    </span>
                   </li>
                 </ul>
               </div>
+
               <div className={styles.stage}>
-                {s.images.map((img, k) => (
+                <span className={styles.glow} aria-hidden />
+                <span className={styles.podium} aria-hidden />
+                <Link href={s.href} className={styles.product} tabIndex={-1}>
                   <Image
-                    key={img.src + k}
-                    src={img.src}
-                    alt={k === s.images.length - 1 || s.layout === "spread" ? img.alt : ""}
-                    width={640}
-                    height={640}
-                    sizes="(max-width: 1100px) 50vw, 420px"
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    width={900}
+                    height={900}
+                    sizes="(max-width: 1100px) 80vw, 560px"
                     priority={i === 0}
-                    className={styles[POSITIONS[s.layout][k] ?? "c"]}
                   />
-                ))}
+                </Link>
+                <span className={styles.badge}>
+                  <small>{s.badge.top}</small>
+                  <b data-long={s.badge.big.length > 5 || undefined}>{s.badge.big}</b>
+                  {s.badge.bottom && <small>{s.badge.bottom}</small>}
+                </span>
               </div>
-              <span className={styles.note} aria-hidden>
-                {s.note} ↙
-              </span>
             </div>
           </article>
         ))}
@@ -137,14 +142,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           </div>
           <div className={styles.rail} role="group" aria-label="Choose a slide">
             {slides.map((s, i) => (
-              <button
-                key={s.key}
-                type="button"
-                onClick={() => go(i)}
-                aria-current={i === active}
-                aria-label={`Show slide ${i + 1}: ${s.key}`}
-                style={{ "--interval": `${INTERVAL_MS}ms` } as React.CSSProperties}
-              >
+              <button key={s.key} type="button" onClick={() => go(i)} aria-current={i === active} aria-label={`Show slide ${i + 1}: ${s.key}`}>
                 <b>0{i + 1}</b>
                 <span>
                   {s.key}

@@ -1,89 +1,83 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, MapPin, Phone, Search, Truck, Zap } from "lucide-react";
-import { formatGHS } from "@/lib/money";
+import {
+  BatteryMedium,
+  Gamepad2,
+  Headphones,
+  Laptop,
+  MapPin,
+  Plug,
+  RefreshCcw,
+  Search,
+  Smartphone,
+  Tablet,
+  Watch,
+} from "lucide-react";
 import { STORE } from "@/lib/store-info";
-import { navCategories } from "@/server/services/navigation";
-import { getSettings } from "@/server/services/settings";
 import { CartPopup } from "./CartPopup";
-import { CategoryMegaMenu } from "./CategoryMegaMenu";
 import { SignInPopup } from "./SignInPopup";
 import styles from "./Header.module.css";
 
+/** Category menu with icons (header design 10 "Branch Desk"). */
 const NAV = [
-  { label: "iPhone", href: "/shop?category=phones&brand=Apple" },
-  { label: "Samsung", href: "/shop?category=phones&brand=Samsung" },
-  { label: "Laptops", href: "/shop?category=laptops" },
-  { label: "iPads", href: "/shop?category=tablets" },
-  { label: "Audio", href: "/shop?category=audio" },
-  { label: "Accessories", href: "/shop?category=accessories" },
-  { label: "UK used", href: "/shop?condition=uk-used" },
-  { label: "Swap & Sell", href: "/swap" },
+  { label: "iPhone", href: "/shop?category=phones&brand=Apple", Icon: Smartphone },
+  { label: "Samsung", href: "/shop?category=phones&brand=Samsung", Icon: Smartphone },
+  { label: "Laptops", href: "/shop?category=laptops", Icon: Laptop },
+  { label: "iPads", href: "/shop?category=tablets", Icon: Tablet },
+  { label: "Watches", href: "/shop?category=wearables", Icon: Watch },
+  { label: "Audio", href: "/shop?category=audio", Icon: Headphones },
+  { label: "Gaming", href: "/shop?category=gaming", Icon: Gamepad2 },
+  { label: "Accessories", href: "/shop?category=accessories", Icon: Plug },
+  { label: "UK used", href: "/shop?condition=uk-used", Icon: BatteryMedium },
+  { label: "Swap & Sell", href: "/swap", Icon: RefreshCcw },
 ] as const;
 
-/** Storefront header: utility bar, logo + search + account actions, category nav. */
-export async function Header() {
-  const [categories, settings] = await Promise.all([navCategories(), getSettings()]);
+/**
+ * Storefront header, chosen by the client:
+ * - promo strip from header design 08 "Flyer Sky";
+ * - logo row (logo, wide search, Track / Account / Cart) from header design 09;
+ * - category menu with icons from header design 10.
+ */
+export function Header() {
   return (
     <header className={styles.header}>
-      <div className={styles.util}>
-        <div className={`container ${styles.utilInner}`}>
-          <p className={styles.utilLeft}>
-            <span>
-              <Truck size={14} aria-hidden /> Free Accra delivery over {formatGHS(settings.delivery.freeThreshold)}
-            </span>
-            <span>7-day fault returns</span>
-            <span>We swap, buy &amp; sell</span>
-          </p>
-          <p className={styles.utilRight}>
-            <a href={`tel:${STORE.phoneE164}`}>
-              <Phone size={14} aria-hidden /> {STORE.phoneDisplay}
-            </a>
-            <Link href="/track-order">
-              <MapPin size={14} aria-hidden /> Track order
-            </Link>
-          </p>
-        </div>
+      <div className={styles.strip}>
+        <b>MEGA SALES</b>
+        <span>Real price drops on phones, laptops &amp; audio · 1-year warranty on new devices</span>
+        <Link href="/shop?deals=1">Shop deals ›</Link>
       </div>
 
-      <div className={styles.main}>
-        <div className={`container ${styles.mainInner}`}>
+      <div className={styles.logoRow}>
+        <div className={`container ${styles.main}`}>
           <Link href="/" className={styles.logo} aria-label="techassure home">
             <Image src="/images/logo-wordmark-light.png" alt="techassure" width={145} height={34} priority />
+            <span className={styles.slogan}>{STORE.slogan}</span>
           </Link>
 
           <form className={styles.search} role="search" action="/shop" method="get">
             <Search size={18} className={styles.searchIcon} aria-hidden />
-            <input type="search" name="q" placeholder="Search for phones, laptops, accessories…" aria-label="Search products" />
-            <button type="submit" aria-label="Search">
-              <Search size={20} />
-            </button>
+            <input type="search" name="q" placeholder="Search 70+ phones, laptops & accessories" aria-label="Search products" />
+            <button type="submit">Search</button>
           </form>
 
           <div className={styles.actions}>
-            <SignInPopup />
-            <Link href="/wishlist" className={styles.action}>
-              <Heart size={26} strokeWidth={1.6} aria-hidden />
-              <span className={styles.actionLabel}>Wishlist</span>
+            <Link href="/track-order" className={styles.action}>
+              <MapPin size={22} strokeWidth={1.8} aria-hidden />
+              <span>Track</span>
             </Link>
-            <CartPopup />
+            <SignInPopup stacked />
+            <CartPopup stacked />
           </div>
         </div>
       </div>
 
       <nav className={styles.nav} aria-label="Shop">
-        <div className={`container ${styles.navInner}`}>
-          <CategoryMegaMenu categories={categories} />
-          <div className={styles.links}>
-            {NAV.map((l) => (
-              <Link key={l.href} href={l.href}>
-                {l.label}
-              </Link>
-            ))}
-            <Link href="/shop?deals=1" className={styles.deals}>
-              <Zap size={16} aria-hidden /> Deals
+        <div className={`container ${styles.navRow}`}>
+          {NAV.map(({ label, href, Icon }) => (
+            <Link key={href} href={href}>
+              <Icon size={17} aria-hidden /> {label}
             </Link>
-          </div>
+          ))}
         </div>
       </nav>
     </header>

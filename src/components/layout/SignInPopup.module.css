@@ -28,8 +28,31 @@
   color: var(--ocean);
 }
 
+/* icon with a small label underneath (header logo row) */
+.stacked {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stackLabel {
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.stacked:hover .stackLabel {
+  color: var(--ocean);
+}
+
+@media (max-width: 760px) {
+  .stackLabel {
+    display: none;
+  }
+}
+
+
 @media (max-width: 1100px) {
-  .label {
+  .triggerLabel {
     display: none;
   }
 }

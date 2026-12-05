@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, GitCompareArrows, Heart, ShoppingCart, Star } from "lucide-react";
+import { Eye, GitCompareArrows, Heart, ShieldCheck, ShoppingCart, Star } from "lucide-react";
 import { useProductActions } from "@/features/product-actions";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
 import { CONDITIONS, type ProductCardDTO } from "@/lib/types";
@@ -124,6 +124,12 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         </button>
         <Link href={href} className={styles.tileImg} aria-label={product.title}>
           <Image src={product.image} alt="" fill sizes="(max-width: 640px) 45vw, 200px" />
+          {product.warrantyMonths ? (
+            <span className={styles.tileWarranty}>
+              <ShieldCheck size={12} aria-hidden />
+              {product.warrantyMonths % 12 === 0 ? `${product.warrantyMonths / 12} yr` : `${product.warrantyMonths} mo`} warranty
+            </span>
+          ) : null}
         </Link>
         <p className={styles.tileCond}>{CONDITIONS[product.condition]}</p>
         <h3 className={styles.tileName}>
@@ -131,8 +137,8 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         </h3>
         <div className={styles.tilePrice}>
           <span>
-            <b>{formatPrice(product.price)}</b>
             {product.originalPrice && <s>{formatPrice(product.originalPrice)}</s>}
+            <b>{formatPrice(product.price)}</b>
           </span>
           <button
             type="button"

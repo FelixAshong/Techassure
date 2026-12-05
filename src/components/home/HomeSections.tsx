@@ -55,7 +55,7 @@ export function CategoryCards({ items }: { items: HomeTile[] }) {
     <nav className={styles.cats} aria-label="Shop by category">
       {items.map((c) => (
         <Link key={c.title} href={c.href} className={styles.cat}>
-          <Image src={c.image} alt="" width={124} height={124} />
+          <Image src={c.image} alt="" width={320} height={320} />
           <span>
             <b>{c.title}</b>
             <small>{c.text}</small>
@@ -115,7 +115,7 @@ export function OfferBanners({ flash, newArrival }: { flash: Img; newArrival: Im
       </div>
       <div className={styles.newArr}>
         <h2>New Arrivals</h2>
-        <p>Be the first to get the iPhone 17 family.</p>
+        <p>iPhone 18 Pro Max is here, from 256GB.</p>
         <Link href="/shop?sort=newest" className={`${styles.pill} ${styles.pillDark}`}>
           Explore Now <ArrowRight size={16} aria-hidden />
         </Link>

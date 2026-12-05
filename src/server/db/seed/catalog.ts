@@ -6,7 +6,7 @@ import type { CategorySlug, Condition } from "@/lib/types";
  * PRICES: only the items marked `// flyer` use techassure's own published
  * prices (from the shop's promo flyers). Everything else is a market-based
  * estimate (iStoreGH / Jiji, late 2026) for staff to confirm in the admin.
- * IMAGES: official manufacturer product renders, stored in /public/images/catalog.
+ * IMAGES: official manufacturer product renders, stored in /public/images/products.
  * Ratings are intentionally 0 until real customer reviews exist.
  */
 
@@ -32,7 +32,7 @@ export type CatalogEntry = {
   ageDays?: number;
 };
 
-const img = (...names: string[]) => names.map((n) => `/images/catalog/${n}.png`);
+const img = (...names: string[]) => names.map((n) => `/images/products/${n}.png`);
 
 const UK_USED_NOTE =
   "UK used units are inspected and graded before sale: battery health 85%+, Face ID / Touch ID, cameras, speakers and network all tested. Comes with a charging cable.";
@@ -404,33 +404,6 @@ export const CATALOG: CatalogEntry[] = [
     tags: ["macbook", "laptop"],
   },
   {
-    name: 'MacBook Pro 14" M4',
-    brand: "Apple",
-    category: "laptops",
-    condition: "new",
-    summary: "Liquid Retina XDR, M4 / M4 Pro chips and up to 24 hours battery for serious work.",
-    images: img("macbook-pro-14-black"),
-    colors: ["Space Black", "Silver"],
-    variants: [
-      ["M4 · 16GB / 512GB", 29000, undefined, 2],
-      ["M4 Pro · 24GB / 512GB", 37000, undefined, 1],
-    ],
-    specs: { Display: '14.2" Liquid Retina XDR', Ports: "3× Thunderbolt, HDMI, SDXC, MagSafe" },
-    tags: ["macbook", "laptop", "pro"],
-  },
-  {
-    name: 'MacBook Pro 16" M4 Pro',
-    brand: "Apple",
-    category: "laptops",
-    condition: "new",
-    summary: "The ultimate creator laptop — 16.2-inch XDR display and M4 Pro.",
-    images: img("macbook-pro-16-silver"),
-    colors: ["Silver", "Space Black"],
-    variants: [["M4 Pro · 24GB / 512GB", 45000, undefined, 1]],
-    specs: { Display: '16.2" Liquid Retina XDR', Chip: "Apple M4 Pro" },
-    tags: ["macbook", "laptop", "pro"],
-  },
-  {
     name: "Dell XPS 14",
     brand: "Dell",
     category: "laptops",
@@ -502,18 +475,6 @@ export const CATALOG: CatalogEntry[] = [
     ],
     specs: { Display: '10.9" Liquid Retina', Chip: "A14 Bionic", Port: "USB-C" },
     tags: ["ipad", "tablet", "students"],
-  },
-  {
-    name: 'iPad Pro 13" M4',
-    brand: "Apple",
-    category: "tablets",
-    condition: "new",
-    summary: "Ultra Retina XDR tandem OLED and M4 — the thinnest Apple product ever.",
-    images: img("ipad-pro-13-silver"),
-    colors: ["Silver", "Space Black"],
-    variants: [["256GB Wi-Fi", 16500, undefined, 1]],
-    specs: { Display: '13" Ultra Retina XDR OLED', Chip: "Apple M4" },
-    tags: ["ipad", "tablet", "pro"],
   },
   {
     name: 'iPad Pro 11" M4',
@@ -619,5 +580,264 @@ export const CATALOG: CatalogEntry[] = [
     specs: { Compatibility: "iPad with USB-C" },
     tags: ["ipad", "pencil", "students"],
     warrantyMonths: 6,
+  },
+
+  // ── From @techassureltd flyers, Nov–Dec 2026 (prices as posted) ─────
+  {
+    name: "iPhone 18 Pro Max",
+    brand: "Apple",
+    category: "phones",
+    condition: "new",
+    summary: "The newest iPhone. 256GB in eSIM, physical-SIM or network-locked versions, sealed with 1-year warranty.",
+    description:
+      "Brand new iPhone 18 Pro Max, sealed in box with a 1-year warranty.\n\nChoose eSIM (unlocked), physical SIM, or the network-locked eSIM version at a lower price. Ask us which networks the locked model supports before you buy.",
+    images: img("iphone-18-pro-max", "iphone-18-pro-max-burgundy"),
+    colors: ["Burgundy", "Silver", "Glacier Blue", "Black"],
+    variants: [
+      ["256GB · eSIM", 17999, 19500, 5], // flyer
+      ["256GB · Physical SIM", 18900, 21000, 4], // flyer
+      ["256GB · eSIM, network locked", 12000, 14500, 3], // flyer
+    ],
+    specs: { Storage: "256GB", SIM: "eSIM, physical SIM or locked eSIM", Warranty: "1 year" },
+    tags: ["iphone", "eSIM", "flagship", "mega sales"],
+    featured: true,
+    ageDays: 2,
+  },
+  {
+    name: "iPhone 14",
+    brand: "Apple",
+    category: "phones",
+    condition: "uk-used",
+    summary: "UK used, 128GB. Tested and graded, with a 3-month warranty.",
+    description: UK_USED_NOTE,
+    images: img("iphone-14-midnight"),
+    colors: ["Midnight"],
+    variants: [["128GB", 4800, undefined, 4]], // flyer
+    specs: { Display: '6.1" Super Retina XDR', Chip: "A15 Bionic", Storage: "128GB" },
+    tags: ["iphone", "uk used", "budget"],
+    ageDays: 6,
+  },
+  {
+    name: "Samsung Galaxy Z Fold7",
+    brand: "Samsung",
+    category: "phones",
+    condition: "new",
+    summary: "Samsung's thinnest Fold. A big 8-inch inner screen, 200MP camera and Galaxy AI.",
+    images: img("galaxy-z-fold7", "galaxy-z-fold7-mint"),
+    colors: ["Jet Black", "Blue Shadow", "Silver Shadow", "Mint"],
+    variants: [
+      ["256GB", 13999, 16500, 3], // flyer (Mega Sales)
+      ["512GB", 16999, undefined, 2], // flyer (Black Friday)
+    ],
+    specs: { "Main screen": '8.0" Dynamic AMOLED 2X', Camera: "200MP wide", Warranty: "1 year" },
+    tags: ["samsung", "foldable", "galaxy ai", "mega sales"],
+    featured: true,
+    ageDays: 5,
+  },
+  {
+    name: "Samsung Galaxy S26 Ultra",
+    brand: "Samsung",
+    category: "phones",
+    condition: "new",
+    summary: "512GB Galaxy S26 Ultra with built-in S Pen, 200MP camera and Galaxy AI.",
+    images: img("galaxy-s26-ultra-black", "galaxy-s26-ultra-violet", "galaxy-s26-ultra-silver"),
+    colors: ["Black", "Violet", "Silver"],
+    variants: [["512GB", 13500, undefined, 3]], // flyer
+    specs: { Storage: "512GB", Camera: "200MP wide", "S Pen": "Built in", Warranty: "1 year" },
+    tags: ["samsung", "galaxy ai", "s pen", "mega sales"],
+    featured: true,
+    ageDays: 5,
+  },
+  {
+    name: 'iPad Pro 13" M5',
+    brand: "Apple",
+    category: "tablets",
+    condition: "new",
+    summary: "The M5 iPad Pro with Ultra Retina XDR tandem OLED. Wi-Fi or Wi-Fi + Cellular.",
+    images: img("ipad-pro-13-m5-spaceblack"),
+    colors: ["Space Black", "Silver"],
+    variants: [
+      ["256GB · Wi-Fi", 15000, undefined, 2], // flyer
+      ["256GB · Wi-Fi + Cellular", 16500, undefined, 2], // flyer
+    ],
+    specs: { Display: '13" Ultra Retina XDR', Chip: "Apple M5", Warranty: "1 year" },
+    tags: ["ipad", "tablet", "pro"],
+    ageDays: 4,
+  },
+  {
+    name: 'iPad Air 13" M4',
+    brand: "Apple",
+    category: "tablets",
+    condition: "new",
+    summary: "The big-screen iPad Air with the M4 chip. Great for study, notes and drawing.",
+    images: img("ipad-air-13-blue", "ipad-air-13-purple"),
+    colors: ["Blue", "Purple", "Starlight", "Space Grey"],
+    variants: [
+      ["128GB · Wi-Fi", 10500, undefined, 3], // flyer
+      ["256GB · Wi-Fi", 12800, undefined, 2], // flyer
+    ],
+    specs: { Display: '13" Liquid Retina', Chip: "Apple M4", Warranty: "1 year" },
+    tags: ["ipad", "tablet", "students"],
+    ageDays: 4,
+  },
+  {
+    name: "MacBook Pro M5 Pro",
+    brand: "Apple",
+    category: "laptops",
+    condition: "new",
+    summary: "M5 Pro MacBook Pro with Liquid Retina XDR. 14-inch with 2TB or 16-inch with 1TB.",
+    images: img("macbook-pro-m5-m6", "macbook-pro-16-silver"),
+    colors: ["Space Black", "Silver"],
+    variants: [
+      ['14" · 15-core CPU, 16-core GPU · 24GB / 2TB', 29000, undefined, 1], // flyer
+      ['16" · 18-core CPU, 20-core GPU · 24GB / 1TB', 32000, undefined, 1], // flyer
+    ],
+    specs: { Chip: "Apple M5 Pro", Memory: "24GB unified", Display: "Liquid Retina XDR", Warranty: "1 year" },
+    tags: ["macbook", "laptop", "pro"],
+    featured: true,
+    ageDays: 3,
+  },
+  {
+    name: 'MacBook Pro 14" M6',
+    brand: "Apple",
+    category: "laptops",
+    condition: "new",
+    summary: "The new M6 MacBook Pro: 12-core CPU, 12-core GPU, 1TB and a 14-inch Liquid Retina XDR display.",
+    images: img("macbook-pro-m5-m6", "macbook-pro-14-black"),
+    colors: ["Space Black", "Silver"],
+    variants: [
+      ["M6 · 16GB / 1TB", 25499, undefined, 2], // flyer
+      ["M6 · 24GB / 1TB", 28499, undefined, 2], // flyer
+      ["M6 · 32GB / 1TB", 32000, undefined, 1], // flyer
+    ],
+    specs: { Chip: "Apple M6, 12-core CPU, 12-core GPU", Storage: "1TB SSD", Display: '14" Liquid Retina XDR', Warranty: "1 year" },
+    tags: ["macbook", "laptop", "pro"],
+    featured: true,
+    ageDays: 1,
+  },
+  {
+    name: 'iMac 24" M4',
+    brand: "Apple",
+    category: "laptops",
+    condition: "new",
+    summary: "All-in-one 24-inch 4.5K iMac with M4, 16GB memory and 256GB storage.",
+    images: img("imac-m4-blue"),
+    colors: ["Blue", "Silver", "Green", "Pink", "Yellow", "Orange", "Purple"],
+    variants: [["M4 · 16GB / 256GB", 21800, undefined, 1]], // flyer (Black Friday)
+    specs: { Display: '24" 4.5K Retina', Chip: "Apple M4", Memory: "16GB", Warranty: "1 year" },
+    tags: ["imac", "desktop", "mac"],
+    ageDays: 8,
+  },
+  {
+    name: "Dell XPS 13",
+    brand: "Dell",
+    category: "laptops",
+    condition: "new",
+    summary: "Compact premium laptop with Intel Core i5, 8GB, 512GB SSD and a touch display.",
+    images: img("dell-xps-13"),
+    colors: ["Platinum"],
+    variants: [["Core i5 · 8GB / 512GB · Touch", 10500, 12500, 2]], // flyer (Mega Sales)
+    specs: { Processor: "Intel Core i5", Memory: "8GB", Storage: "512GB SSD", Display: '13.4" touch', Warranty: "1 year" },
+    tags: ["dell", "laptop", "students", "mega sales"],
+    ageDays: 5,
+  },
+  {
+    name: "Acer Nitro V 15",
+    brand: "Acer",
+    category: "laptops",
+    condition: "new",
+    summary: "Gaming laptop with Intel Core i5, RTX 4060 graphics, 16GB RAM and 512GB SSD.",
+    images: img("acer-nitro-v"),
+    colors: ["Obsidian Black"],
+    variants: [["Core i5 · RTX 4060 · 16GB / 512GB", 10499, 12500, 2]], // flyer (Mega Sales)
+    specs: { Processor: "Intel Core i5", Graphics: "NVIDIA GeForce RTX 4060", Memory: "16GB", Storage: "512GB SSD", Warranty: "1 year" },
+    tags: ["acer", "gaming", "laptop", "mega sales"],
+    ageDays: 5,
+  },
+  {
+    name: "Apple Watch Ultra 4",
+    brand: "Apple",
+    category: "wearables",
+    condition: "new",
+    summary: "The toughest Apple Watch: titanium case, the brightest display and multi-day battery.",
+    images: img("apple-watch-ultra-4"),
+    colors: ["Natural Titanium", "Black Titanium"],
+    variants: [["49mm · GPS + Cellular", 9000, 9800, 3]], // flyer (Mega Sales)
+    specs: { Case: "49mm titanium", Connectivity: "GPS + Cellular", Warranty: "1 year" },
+    tags: ["apple watch", "smartwatch", "mega sales"],
+    featured: true,
+    ageDays: 5,
+  },
+  {
+    name: "Apple Watch Series 12",
+    brand: "Apple",
+    category: "wearables",
+    condition: "new",
+    summary: "The latest Apple Watch, in 42mm or 46mm.",
+    images: img("apple-watch-series-12"),
+    colors: ["Jet Black", "Rose Gold", "Silver"],
+    variants: [
+      ["42mm", 5700, undefined, 4], // flyer
+      ["46mm", 6700, undefined, 3], // flyer
+    ],
+    specs: { Sizes: "42mm, 46mm", Warranty: "1 year" },
+    tags: ["apple watch", "smartwatch"],
+    ageDays: 7,
+  },
+  {
+    name: "Beats Solo Pro",
+    brand: "Beats",
+    category: "audio",
+    condition: "new",
+    summary: "Wireless on-ear headphones with active noise cancelling. Black, Ivory or Grey.",
+    images: img("beats-solo-pro-black", "beats-solo-pro-ivory", "beats-solo-pro-grey"),
+    colors: ["Black", "Ivory", "Grey"],
+    variants: [["Wireless ANC", 3499, undefined, 6]], // flyer (Black Friday)
+    specs: { Type: "On-ear, wireless", "Noise cancelling": "Active (ANC)", Warranty: "1 year" },
+    tags: ["beats", "headphones"],
+    ageDays: 8,
+  },
+  {
+    name: "Harman Kardon Onyx Studio 9",
+    brand: "Harman Kardon",
+    category: "audio",
+    condition: "new",
+    summary: "Iconic round Bluetooth speaker with room-filling sound. Black or Grey.",
+    images: img("harman-kardon-onyx-studio-9"),
+    colors: ["Black", "Grey"],
+    variants: [["Bluetooth speaker", 2499, undefined, 5]], // flyer (Black Friday)
+    specs: { Type: "Portable Bluetooth speaker", Warranty: "1 year" },
+    tags: ["speaker", "harman kardon"],
+    ageDays: 8,
+  },
+  {
+    name: "JBL Tune 520BT",
+    brand: "JBL",
+    category: "audio",
+    condition: "new",
+    summary: "Lightweight wireless on-ear headphones with JBL Pure Bass and up to 57 hours of battery.",
+    images: img("jbl-tune-520bt-blue"),
+    colors: ["Blue", "Black"],
+    variants: [["Wireless", 850, undefined, 8]], // estimate: shown on Instagram without a price
+    specs: { Type: "On-ear, wireless", Battery: "Up to 57 hrs", Warranty: "1 year" },
+    tags: ["jbl", "headphones", "students"],
+    ageDays: 10,
+  },
+  {
+    name: "PlayStation 5 Slim",
+    brand: "Sony",
+    category: "gaming",
+    condition: "new",
+    summary: "PS5 Slim with 1TB storage. Disc or Digital edition, with DualSense controller.",
+    images: img("ps5-slim-disc", "ps5-slim-digital"),
+    colors: ["White"],
+    variants: [
+      ["1TB · Disc edition", 8700, undefined, 3], // flyer (Black Friday)
+      ["1TB · Digital edition", 8000, undefined, 3], // flyer (Black Friday)
+    ],
+    specs: { Storage: "1TB SSD", Controller: "DualSense wireless", Warranty: "1 year" },
+    tags: ["playstation", "ps5", "console"],
+    featured: true,
+    ageDays: 3,
   },
 ];

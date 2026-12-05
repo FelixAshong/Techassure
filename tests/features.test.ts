@@ -105,7 +105,7 @@ describe("migrations", () => {
   it("upgrades a v1 database without losing data", () => {
     const v1 = { version: 1, products: [], users: [], swaps: [], coupons: [], subscribers: [], audit: [], counters: { order: 1, swap: 1 }, orders: [{ id: "o1" }] };
     const v2 = migrate(v1 as never)!;
-    expect(v2.version).toBe(3);
+    expect(v2.version).toBe(5);
     expect(v2.orders[0]).toMatchObject({ id: "o1", channel: "online" });
     expect(v2.settings.delivery.fees.default).toBeGreaterThan(0);
     expect(v2.reviews).toEqual([]);
@@ -124,6 +124,23 @@ describe("migrations", () => {
     expect(plus).toMatchObject({ slug: "samsung-galaxy-s25-plus", id: "p_samsung-galaxy-s25-plus" });
     expect(plus.variants[0].id).toBe("samsung-galaxy-s25-plus--12gb-256gb");
     expect(base).toMatchObject({ slug: "samsung-galaxy-s25", id: "p_samsung-galaxy-s25" });
+  });
+
+  it("adds the Instagram catalogue to an existing v3 database and archives replaced models", () => {
+    const old = { id: "p_macbook-pro-14-m4", slug: "macbook-pro-14-m4", name: 'MacBook Pro 14" M4', status: "active", variants: [] };
+    const kept = { id: "p_iphone-17-pro-max", slug: "iphone-17-pro-max", name: "iPhone 17 Pro Max", status: "active", variants: [], price: "edited" };
+    const v4 = migrate({ version: 3, products: [old, kept] } as never)!;
+    const bySlug = new Map(v4.products.map((p) => [p.slug, p]));
+    expect(bySlug.get("macbook-pro-14-m4")?.status).toBe("archived");
+    expect(bySlug.get("iphone-17-pro-max")).toMatchObject({ price: "edited" }); // existing edits untouched
+    expect(bySlug.get("iphone-18-pro-max")?.variants[0]).toMatchObject({ price: 17999, compareAtPrice: 19500 });
+    expect(bySlug.has("playstation-5-slim")).toBe(true);
+    expect(new Set(v4.products.map((p) => p.slug)).size).toBe(v4.products.length);
+  });
+
+  it("moves product photos to /images/products/", () => {
+    const v5 = migrate({ version: 4, products: [{ slug: "x", images: ["/images/catalog/a.png", "/images/flyers/b.png"] }] } as never)!;
+    expect(v5.products[0].images).toEqual(["/images/products/a.png", "/images/flyers/b.png"]);
   });
 
   it("seeds every product with a unique slug and id", async () => {

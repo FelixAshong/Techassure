@@ -1,5 +1,7 @@
 import { DEFAULT_SETTINGS } from "@/lib/store-info";
 import { slugify } from "./ids";
+import { CATALOG } from "./seed/catalog";
+import { toProduct } from "./seed";
 import type { Database } from "./store";
 
 /**
@@ -33,10 +35,39 @@ const steps: Record<number, (db: AnyDb) => AnyDb> = {
       return { ...p, slug, id: rename(p.id), variants: p.variants.map((v) => ({ ...v, id: rename(v.id) })) };
     }),
   }),
+  // v3 → v4: products from the shop's Instagram flyers (Nov–Dec 2026). New catalogue
+  // entries are added; models they replace are archived (kept for order history).
+  3: (db) => {
+    const products = db.products ?? [];
+    const have = new Set(products.map((p) => p.slug));
+    const now = Date.now();
+    const added = CATALOG.flatMap((e, i) => {
+      const p = toProduct(e, i, now);
+      return have.has(p.slug) ? [] : [p];
+    });
+    return {
+      ...db,
+      version: 4,
+      products: [
+        ...products.map((p) => (SUPERSEDED.includes(p.slug) && p.status === "active" ? { ...p, status: "archived" as const } : p)),
+        ...added,
+      ],
+    };
+  },
+  // v4 → v5: product photos were re-cut and moved to /images/products/, so browsers
+  // that cached the old (boxed) versions under /images/catalog/ fetch the new ones.
+  4: (db) => ({
+    ...db,
+    version: 5,
+    products: (db.products ?? []).map((p) => ({ ...p, images: (p.images ?? []).map((src) => src.replace(/^\/images\/catalog\//, "/images/products/")) })),
+  }),
 };
+
+/** Models the v4 catalogue replaced (e.g. MacBook Pro M4 → M5 Pro / M6). */
+const SUPERSEDED = ["macbook-pro-14-m4", "macbook-pro-16-m4-pro", "ipad-pro-13-m4"];
 
 export function migrate(db: AnyDb): Database | null {
   let current = db;
   while (steps[current.version]) current = steps[current.version](current);
-  return current.version === 3 ? (current as Database) : null;
+  return current.version === 5 ? (current as Database) : null;
 }

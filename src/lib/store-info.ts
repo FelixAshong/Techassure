@@ -4,6 +4,8 @@ import type { DeliveryConfig, StoreSettings } from "./types";
 export const STORE = {
   name: "techassure",
   tagline: "Phones, laptops & accessories — we swap, buy & sell.",
+  /** The slogan printed under the logo on the shop's flyers. */
+  slogan: "Life ahead, get assured!!",
   phoneDisplay: "057 227 3425",
   phoneE164: "+233572273425",
   whatsapp: "https://wa.me/233572273425",
@@ -14,15 +16,19 @@ export const STORE = {
   email: "Techassureltd@gmail.com",
   instagramHandle: "@techassureltd",
   branches: [
-    { city: "Accra", place: "Opposite Sel Filling Station, UPSA" },
-    { city: "Kumasi", place: "Ayeduase Gate, KNUST" },
+    { city: "Accra", place: "Opposite Sel Filling Station (UPSA, Accra)", note: "UPSA, Madina" },
+    { city: "Kumasi", place: "Ayeduase Gate (KNUST)", note: "Adjacent the new Victory Towers hostel" },
   ],
+  /** "Search techassure Ltd on Google Maps / Uber / Bolt / Yango" (from the shop's posts). */
+  mapsSearch: "techassure Ltd",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=techassure%20Ltd",
   /** Use "#" for accounts that don't exist yet; the footer hides them. */
   socials: {
     instagram: "https://www.instagram.com/techassureltd/",
     tiktok: "#",
     snapchat: "#",
-    facebook: "#",
+    facebook: "https://www.facebook.com/techassureltd",
+    x: "https://x.com/techassureltd",
   },
 } as const;
 
