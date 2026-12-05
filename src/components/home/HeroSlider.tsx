@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatGHS } from "@/lib/money";
 import type { HeroSlide, HomePageData } from "@/server/services/merchandising";
 import styles from "./HeroSlider.module.css";
+import { useCarousel } from "./useCarousel";
 
 const INTERVAL_MS = 6000;
 
@@ -16,28 +16,8 @@ const INTERVAL_MS = 6000;
  * The Swap & Sell text comes from Admin → Settings → Home promo card, so staff can change it.
  */
 export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: HomePageData["offers"] }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const touchX = useRef<number | null>(null);
   const count = slides.length;
-
-  const go = useCallback((n: number) => setActive(((n % count) + count) % count), [count]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reduced || count < 2) return;
-    const t = setTimeout(() => go(active + 1), INTERVAL_MS);
-    return () => clearTimeout(t);
-  }, [active, paused, reduced, count, go]);
+  const { active, go, rootProps } = useCarousel(count, INTERVAL_MS);
 
   const swap = offers.swap;
   const hasSide = Boolean(swap || offers.ukUsedFrom);
@@ -46,29 +26,7 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
   return (
     <section className={`container ${styles.hero}`} data-side={hasSide || undefined}>
       {count > 0 && (
-        <div
-          ref={rootRef}
-          className={styles.slider}
-          aria-roledescription="carousel"
-          aria-label="Featured products"
-          onPointerEnter={() => setPaused(true)}
-          onPointerLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={(e) => {
-            if (!rootRef.current?.contains(e.relatedTarget as Node)) setPaused(false);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") go(active - 1);
-            if (e.key === "ArrowRight") go(active + 1);
-          }}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchX.current;
-            if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-            touchX.current = null;
-          }}
-        >
+        <div {...rootProps} className={styles.slider} aria-roledescription="carousel" aria-label="Featured products">
           {slides.map((s, i) => (
             <article
               key={s.key}
