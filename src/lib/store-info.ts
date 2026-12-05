@@ -22,6 +22,18 @@ export const STORE = {
   /** "Search techassure Ltd on Google Maps / Uber / Bolt / Yango" (from the shop's posts). */
   mapsSearch: "techassure Ltd",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=techassure%20Ltd",
+  /** Mobile money account customers pay into (shown in the footer). */
+  payment: {
+    momoDisplay: "020 396 1054",
+    momoE164: "+233203961054",
+    accountName: "Michael Kumi Larbi",
+    /** Logos in /public/images/payments. */
+    networks: [
+      { name: "MTN MoMo", logo: "/images/payments/mtn-momo.webp" },
+      { name: "Telecel Cash", logo: "/images/payments/telecel-cash.webp" },
+      { name: "AT Money", logo: "/images/payments/at-money.webp" },
+    ],
+  },
   /** Use "#" for accounts that don't exist yet; the footer hides them. */
   socials: {
     instagram: "https://www.instagram.com/techassureltd/",
