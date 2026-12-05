@@ -356,7 +356,7 @@
   }
 
   .tile img {
-    max-width: 50%;
+    max-width: 70%;
   }
 }
 
@@ -392,14 +392,15 @@
     margin: 0;
   }
 
-  .slide[data-wide] .product,
+  /* upright products fill the card's width, base fading out at the bottom */
   .slide[data-rise] .product {
-    margin: 0;
+    height: 250px;
+    margin: -18px -20px 0;
+    overflow: hidden;
   }
 
   .slide[data-rise] .product img {
-    object-position: 50% 50%;
-    transform: none;
+    transform: translateY(16%) scale(1.06);
   }
 
   .slide[data-corner] .product {
@@ -418,11 +419,17 @@
     mask-image: linear-gradient(#000 70%, transparent 96%);
   }
 
+  /* the laptop spans the card's full width */
+  .slide[data-wide] .product {
+    margin: -18px -20px 0;
+  }
+
   .slide[data-wide] .product img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: scale(1.1);
+    inset: auto auto 0 50%;
+    width: 94%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, 18%);
   }
 
   /* Phones: the photo sits above the words, so crop it inside its own box instead. */
@@ -466,6 +473,18 @@
 
   .tile em {
     display: none;
+  }
+
+  /* phones: the photo sits under the words, in the bottom-right corner */
+  .tile {
+    min-height: 210px;
+  }
+
+  .tile img {
+    right: -10%;
+    bottom: -8%;
+    height: 60%;
+    max-width: 80%;
   }
 }
 
