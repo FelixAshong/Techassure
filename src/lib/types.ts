@@ -8,10 +8,12 @@ export const CATEGORIES = [
   { slug: "phones", name: "Smartphones", short: "Phones" },
   { slug: "laptops", name: "Laptops & Computers", short: "Laptops" },
   { slug: "tablets", name: "iPads & Tablets", short: "Tablets" },
-  { slug: "audio", name: "Audio", short: "Audio" },
+  { slug: "audio", name: "Sounds", short: "Sounds" },
   { slug: "wearables", name: "Smartwatches", short: "Watches" },
   { slug: "accessories", name: "Accessories", short: "Accessories" },
   { slug: "gaming", name: "Gaming", short: "Gaming" },
+  { slug: "televisions", name: "Televisions", short: "TVs" },
+  { slug: "air-conditioners", name: "Air Conditioners", short: "ACs" },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
