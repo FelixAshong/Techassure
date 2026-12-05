@@ -45,6 +45,8 @@
   --gray-900: #12141f;
 
   --container: 1400px;
+  /* Desktop header height: promo strip + logo row + category row (borders included). */
+  --header-h: 164px;
   --page-pad: clamp(20px, 2.5vw, 48px);
   --radius: 12px;
   --radius-md: 16px;
