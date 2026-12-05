@@ -845,7 +845,26 @@
 }
 
 .bp .spotStage {
-  right: 10%;
+  right: 0;
+}
+
+/* bigger products on the big-price deal */
+.bp .spotP {
+  left: 14%;
+  top: 4%;
+  height: 86%;
+}
+
+.bp .spotH {
+  left: -10%;
+  top: 16%;
+  height: 64%;
+}
+
+.bp .spotE {
+  left: 50%;
+  bottom: 2%;
+  height: 36%;
 }
 
 .bp .bpEnds {
