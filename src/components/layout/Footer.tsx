@@ -4,7 +4,6 @@ import { ShieldCheck } from "lucide-react";
 import { FacebookIcon, InstagramIcon, SnapchatIcon, TikTokIcon, XIcon } from "@/components/icons/SocialIcons";
 import { STORE } from "@/lib/store-info";
 import { CATEGORIES } from "@/lib/types";
-import { PaymentMarks } from "./PaymentMarks";
 import styles from "./Footer.module.css";
 
 const SOCIALS = [
@@ -101,7 +100,10 @@ export function Footer() {
           <Link href="/policies/privacy">Privacy</Link> · <Link href="/policies/terms">Terms of sale</Link>
         </p>
         <div className={styles.pay}>
-          <ShieldCheck size={16} aria-hidden /> Secure shopping <PaymentMarks />
+          <ShieldCheck size={16} aria-hidden /> Secure shopping
+          {STORE.payment.networks.map((n) => (
+            <Image key={n.name} src={n.logo} alt={n.name} title={n.name} width={30} height={30} />
+          ))}
         </div>
       </div>
     </footer>
