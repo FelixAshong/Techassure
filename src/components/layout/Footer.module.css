@@ -1,124 +1,211 @@
+/* Design 01 "Night Navy": the same night navy as the MEGA SALES strip at the top of the page. */
 .footer {
-  border-top: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
+  background: #04192c;
+  color: #b9c6d4;
+  font-size: 14px;
+}
+
+.top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  background: #0b2a44;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.top:hover {
+  background: #123a5c;
 }
 
 .cols {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
-  gap: 24px;
-  padding-block: 40px;
-}
-
-.cols h2 {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.cols ul {
-  display: grid;
-  gap: 8px;
-}
-
-.cols li,
-.cols a,
-.brand p {
-  color: var(--mute);
-  font-size: 14px;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 36px;
+  padding-block: 48px 40px;
 }
 
 .cols a:hover {
-  color: var(--ocean);
+  color: #4fc3f0;
 }
 
-.cols li small {
-  display: block;
-  font-size: 12px;
-}
-
-.brand .slogan {
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.cols li strong {
-  display: block;
-  color: var(--ink);
-  font-weight: 600;
-}
-
+/* brand block */
 .brand {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   align-content: start;
+  justify-items: start;
 }
 
 .brand img {
-  height: 32px;
-  width: auto;
-  margin-bottom: 4px;
+  width: 150px;
+  height: auto;
+}
+
+.slogan {
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
 }
 
 .socials {
   display: flex;
-  align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .socials a {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--line);
   display: grid;
   place-items: center;
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
-.socials a.whatsapp {
-  width: auto;
+.socials a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.cols .whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: 999px;
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #128c4a;
+  background: #25d366;
+  color: #07311a;
+  font-weight: 700;
 }
 
-.legal {
-  border-top: 1px solid var(--line);
-  padding-block: 18px;
+.cols .whatsapp:hover {
+  background: #3ee07b;
+  color: #07311a;
+}
+
+/* link columns: <details> that are always open on wider screens */
+.col summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  list-style: none;
+  cursor: default;
+}
+
+.col summary::-webkit-details-marker {
+  display: none;
+}
+
+.col summary svg {
+  display: none;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.col h2 {
+  margin-bottom: 14px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.col ul {
+  display: grid;
+  gap: 9px;
+}
+
+.branches {
+  gap: 12px !important;
+}
+
+.branches strong {
+  display: block;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.branches span,
+.branches small {
+  display: block;
+}
+
+.branches small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.hours {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* bottom bar */
+.bottom {
+  background: #031321;
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
   flex-wrap: wrap;
-  color: var(--mute);
+  padding-block: 16px;
   font-size: 13px;
 }
 
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .legal a:hover {
-  color: var(--ocean);
+  color: #4fc3f0;
 }
 
 .pay {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .pay img {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   object-fit: cover;
+}
+
+@media (min-width: 701px) {
+  /* Keep every column open, whatever the <details> state. */
+  .col::details-content {
+    content-visibility: visible;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -127,8 +214,57 @@
   }
 }
 
-@media (max-width: 560px) {
+/* Phones: brand block on top, then the columns fold into tap-to-open rows. */
+@media (max-width: 700px) {
   .cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 28px 12px;
+  }
+
+  .brand {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .col {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .col summary {
+    min-height: 54px;
+    cursor: pointer;
+  }
+
+  .col summary svg {
+    display: block;
+  }
+
+  .col[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .col h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .col ul {
+    gap: 0;
+    padding-bottom: 14px;
+  }
+
+  .col li a {
+    display: block;
+    padding: 9px 0;
+  }
+
+  .branches li {
+    padding-block: 4px;
+  }
+
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
