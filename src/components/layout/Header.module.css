@@ -189,7 +189,8 @@
 }
 
 @media (max-width: 760px) {
-  .utilRight {
+  .utilRight,
+  .utilLeft span + span {
     display: none;
   }
 
