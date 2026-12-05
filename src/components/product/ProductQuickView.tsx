@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeftRight, ChevronLeft, ChevronRight, Heart, Minus, Plus, ShoppingCart, Star, X } from "lucide-react";
+import { ArrowLeftRight, ChevronLeft, ChevronRight, Heart, Minus, Plus, ShoppingBag, Star, X } from "lucide-react";
 import { api } from "@/features/api";
 import { usePurchase } from "@/features/use-purchase";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
@@ -213,8 +213,8 @@ function QuickViewPanel({ product, card, onClose }: { product: Product; card: Pr
             </button>
           </div>
           <button type="button" className={styles.addCart} onClick={p.add} disabled={!p.inStock}>
-            {p.inStock ? "Add to cart" : "Sold out"}
-            <ShoppingCart size={22} />
+            {p.inStock ? "Add to bag" : "Sold out"}
+            <ShoppingBag size={22} />
           </button>
           <button type="button" className={styles.buyNow} onClick={p.buyNow} disabled={!p.inStock}>
             Buy now
