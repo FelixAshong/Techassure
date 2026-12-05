@@ -1,52 +1,44 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronRight,
-  Home,
-  Minus,
-  Plus,
-  X,
-} from "lucide-react";
-import { cartItems as initialItems, type CartItem } from "@/data/cart";
+import { ArrowLeft, ArrowRight, ChevronRight, Home, Minus, Plus, X } from "lucide-react";
+import { api } from "@/features/api";
+import { asCoupon, MAX_QTY, useCart, type AppliedCoupon } from "@/features/cart/store";
+import { useHydrated } from "@/features/hydration";
+import { formatGHS as formatPrice, multiplyMoney } from "@/lib/money";
+import { quote } from "@/lib/pricing";
 import styles from "./CartPage.module.css";
-
-function formatPrice(n: number) {
-  return `GH₵${n.toLocaleString("en-GH", {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
 
 function formatQty(n: number) {
   return String(n).padStart(2, "0");
 }
 
 export function CartPage() {
-  const [items, setItems] = useState<CartItem[]>(initialItems);
-  const [coupon, setCoupon] = useState("");
+  const hydrated = useHydrated();
+  const { lines, coupon, setQuantity, remove, setCoupon, clear } = useCart();
+  const items = hydrated ? lines : [];
+  const [code, setCode] = useState("");
+  const [couponMsg, setCouponMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [applying, setApplying] = useState(false);
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [items],
-  );
-  const discount = items.length > 0 ? 24 : 0;
-  const tax = items.length > 0 ? 61.99 : 0;
-  const total = Math.max(0, subtotal - discount + tax);
+  const totals = quote(items, { method: "pickup" }, asCoupon(coupon));
 
-  function removeItem(id: string) {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  function setQuantity(id: string, next: number) {
-    const quantity = Math.max(1, Math.min(99, next));
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, quantity } : item)),
-    );
+  async function applyCoupon(e: FormEvent) {
+    e.preventDefault();
+    if (!code.trim()) return;
+    setApplying(true);
+    try {
+      const c = await api<AppliedCoupon>("/coupons/validate", { json: { code, subtotal: totals.subtotal } });
+      setCoupon(c);
+      setCode("");
+      setCouponMsg({ ok: true, text: `${c.code} applied — ${c.description}` });
+    } catch (err) {
+      setCouponMsg({ ok: false, text: (err as Error).message });
+    } finally {
+      setApplying(false);
+    }
   }
 
   return (
@@ -87,17 +79,17 @@ export function CartPage() {
             ) : (
               <ul className={styles.list}>
                 {items.map((item) => (
-                  <li key={item.id} className={styles.row}>
+                  <li key={item.key} className={styles.row}>
                     <div className={styles.product}>
                       <button
                         type="button"
                         className={styles.remove}
-                        aria-label={`Remove ${item.title}`}
-                        onClick={() => removeItem(item.id)}
+                        aria-label={`Remove ${item.name}`}
+                        onClick={() => remove(item.key)}
                       >
                         <X size={14} strokeWidth={2.5} aria-hidden />
                       </button>
-                      <Link href={`/product/${item.id}`} className={styles.thumb}>
+                      <Link href={`/product/${item.slug}`} className={styles.thumb}>
                         <Image
                           src={item.image}
                           alt=""
@@ -106,26 +98,17 @@ export function CartPage() {
                           className={styles.thumbImg}
                         />
                       </Link>
-                      <Link href={`/product/${item.id}`} className={styles.title}>
-                        {item.title}
+                      <Link href={`/product/${item.slug}`} className={styles.title}>
+                        {item.name}
+                        <small style={{ display: "block", color: "var(--text-muted)" }}>
+                          {item.variantLabel}
+                          {item.color ? ` · ${item.color}` : ""}
+                        </small>
                       </Link>
                     </div>
 
                     <div className={styles.price}>
-                      {item.originalPrice != null ? (
-                        <>
-                          <span className={styles.original}>
-                            {formatPrice(item.originalPrice)}
-                          </span>
-                          <span className={styles.current}>
-                            {formatPrice(item.price)}
-                          </span>
-                        </>
-                      ) : (
-                        <span className={styles.current}>
-                          {formatPrice(item.price)}
-                        </span>
-                      )}
+                      <span className={styles.current}>{formatPrice(item.unitPrice)}</span>
                     </div>
 
                     <div className={styles.qty}>
@@ -133,7 +116,7 @@ export function CartPage() {
                         type="button"
                         className={styles.qtyBtn}
                         aria-label="Decrease quantity"
-                        onClick={() => setQuantity(item.id, item.quantity - 1)}
+                        onClick={() => setQuantity(item.key, item.quantity - 1)}
                         disabled={item.quantity <= 1}
                       >
                         <Minus size={16} strokeWidth={2} aria-hidden />
@@ -145,14 +128,15 @@ export function CartPage() {
                         type="button"
                         className={styles.qtyBtn}
                         aria-label="Increase quantity"
-                        onClick={() => setQuantity(item.id, item.quantity + 1)}
+                        onClick={() => setQuantity(item.key, item.quantity + 1)}
+                        disabled={item.quantity >= MAX_QTY}
                       >
                         <Plus size={16} strokeWidth={2} aria-hidden />
                       </button>
                     </div>
 
                     <p className={styles.lineTotal}>
-                      {formatPrice(item.price * item.quantity)}
+                      {formatPrice(multiplyMoney(item.unitPrice, item.quantity))}
                     </p>
                   </li>
                 ))}
@@ -165,8 +149,8 @@ export function CartPage() {
                   <ArrowLeft size={20} aria-hidden />
                   Return to Shop
                 </Link>
-                <button type="button" className={styles.updateBtn}>
-                  Update cart
+                <button type="button" className={styles.updateBtn} onClick={clear}>
+                  Clear cart
                 </button>
               </div>
             )}
@@ -182,29 +166,28 @@ export function CartPage() {
               <div className={styles.totalsRows}>
                 <div className={styles.totalsRow}>
                   <span>Sub-total</span>
-                  <span className={styles.totalsValue}>
-                    {formatPrice(subtotal)}
-                  </span>
+                  <span className={styles.totalsValue}>{formatPrice(totals.subtotal)}</span>
                 </div>
+                {coupon && (
+                  <div className={styles.totalsRow}>
+                    <span>
+                      Discount ({coupon.code}){" "}
+                      <button type="button" onClick={() => setCoupon(undefined)} aria-label="Remove discount code" style={{ border: 0, background: "none", color: "var(--danger-500)", cursor: "pointer" }}>
+                        remove
+                      </button>
+                    </span>
+                    <span className={styles.totalsValue}>−{formatPrice(totals.discount)}</span>
+                  </div>
+                )}
                 <div className={styles.totalsRow}>
-                  <span>Shipping</span>
-                  <span className={styles.totalsValue}>Free</span>
-                </div>
-                <div className={styles.totalsRow}>
-                  <span>Discount</span>
-                  <span className={styles.totalsValue}>
-                    {formatPrice(discount)}
-                  </span>
-                </div>
-                <div className={styles.totalsRow}>
-                  <span>Tax</span>
-                  <span className={styles.totalsValue}>{formatPrice(tax)}</span>
+                  <span>Delivery</span>
+                  <span className={styles.totalsValue}>Calculated at checkout</span>
                 </div>
               </div>
               <div className={styles.totalsDivider} />
               <div className={styles.grandTotal}>
                 <span>Total</span>
-                <span>{formatPrice(total)}</span>
+                <span>{formatPrice(totals.total)}</span>
               </div>
             </div>
             <Link
@@ -224,7 +207,7 @@ export function CartPage() {
             <div className={styles.asideHeading}>
               <h2>Coupon Code</h2>
             </div>
-            <div className={styles.couponBody}>
+            <form method="post" className={styles.couponBody} onSubmit={applyCoupon}>
               <label className={styles.srOnly} htmlFor="coupon-code">
                 Coupon code
               </label>
@@ -233,13 +216,18 @@ export function CartPage() {
                 type="text"
                 className={styles.couponInput}
                 placeholder="Enter Coupon Code"
-                value={coupon}
-                onChange={(e) => setCoupon(e.target.value)}
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
               />
-              <button type="button" className={styles.applyBtn}>
-                Apply Coupon
+              <button type="submit" className={styles.applyBtn} disabled={applying || items.length === 0}>
+                {applying ? "Checking…" : "Apply Coupon"}
               </button>
-            </div>
+              {couponMsg && (
+                <p role="status" style={{ fontSize: 13, color: couponMsg.ok ? "#047857" : "var(--danger-500)" }}>
+                  {couponMsg.text}
+                </p>
+              )}
+            </form>
           </div>
         </aside>
       </div>
