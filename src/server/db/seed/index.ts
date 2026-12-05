@@ -39,6 +39,7 @@ export function toProduct(e: CatalogEntry, i: number, now: number): Product {
     summary: e.summary,
     description: e.description ?? e.summary,
     images: e.images,
+    ...(e.cardImage && { cardImage: e.cardImage }),
     colors: e.colors ?? [],
     variants: e.variants.map(([label, price, compareAtPrice, stock], vi) => ({
       id: `${slug}--${slugify(label)}`,
