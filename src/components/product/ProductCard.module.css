@@ -349,6 +349,12 @@
   color: var(--mute);
 }
 
+.tileFav::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
 .tileFav[aria-pressed="true"] {
   color: var(--deal);
 }
@@ -411,4 +417,34 @@
 .tileAdd:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Small phones (two tiles across a 320–400px screen): keep the tag clear of the heart,
+   the price inside the card and "Add to bag" on one line. */
+@media (max-width: 400px) {
+  .tile {
+    padding: 12px 8px 14px;
+  }
+
+  .tileTag {
+    max-width: calc(100% - 34px);
+    padding: 3px 6px;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .tileName {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .tilePrice b {
+    font-size: 20px;
+  }
+
+  .tileAdd {
+    gap: 5px;
+    padding: 9px 12px;
+    white-space: nowrap;
+  }
 }
