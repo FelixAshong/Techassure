@@ -1,9 +1,9 @@
 import "server-only";
 import { percentOff } from "@/lib/money";
 import { estimateTradeIn } from "@/lib/trade-in";
-import type { StoreSettings } from "@/lib/types";
+import { CATEGORIES, type StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
-import { homeCollections, queryProducts, toCard } from "./catalog";
+import { queryProducts, toCard } from "./catalog";
 import { imageFit } from "./media";
 
 /**
@@ -108,16 +108,9 @@ export type HeroSlide = {
   off: number;
 };
 
-/** Picks a different set every day so "Deals of the Day" changes without staff input. */
-function dailyPicks<T>(items: T[], n: number, day = Math.floor(Date.now() / 86_400_000)): T[] {
-  if (items.length <= n) return items;
-  const start = (day * 7) % items.length;
-  return [...items.slice(start), ...items.slice(0, start)].slice(0, n);
-}
-
 export async function homePageData(settings: StoreSettings) {
   // `live` is active, in-stock products only, so anything picked below can be bought.
-  const [collections, live] = await Promise.all([homeCollections(), queryProducts({ inStock: true })]);
+  const live = await queryProducts({ inStock: true, sort: "newest" });
   const bySlug = new Map(live.map((p) => [p.slug, p]));
   const product = (slug: string) => bySlug.get(slug);
   const image = (slug: string, i = 0) => {
@@ -150,7 +143,6 @@ export async function homePageData(settings: StoreSettings) {
     .filter((c) => c.originalPrice)
     .sort((a, b) => (percentOff(b.price, b.originalPrice) ?? 0) - (percentOff(a.price, a.originalPrice) ?? 0));
   const bestDeals = deals.slice(0, 12); // two rows of six on desktop
-  const shown = new Set(bestDeals.map((c) => c.id));
 
   const ideas = SPOTLIGHT.ideas.map((idea) => {
     const c = idea.count as { category?: string; q?: string; max?: number };
@@ -209,18 +201,42 @@ export async function homePageData(settings: StoreSettings) {
   };
   const ukUsedPhones = ukUsed.filter((c) => c.category === "phones" && c.brand === "Apple");
 
+  // Shop by category: each tile shows a featured (else the newest) in-stock product of that category.
+  const categories = CATEGORIES.flatMap((c) => {
+    const inCat = live.filter((p) => p.category === c.slug);
+    if (!inCat.length) return [];
+    const pick = inCat.find((p) => p.featured) ?? inCat[0];
+    return [{ slug: c.slug, name: c.short, count: inCat.length, image: { src: pick.cardImage ?? pick.images[0], alt: "" } }];
+  });
+
+  // Each product appears in one row only: rows lower down skip what the spotlight and Best Deals show.
+  const shown = new Set<string>([...dealIds, ...bestDeals.map((c) => c.id)]);
+  const take = (list: typeof cards, n = 6) => {
+    const out = list.filter((c) => !shown.has(c.id)).slice(0, n);
+    out.forEach((c) => shown.add(c.id));
+    return out;
+  };
+  const rows = {
+    newArrivals: take(cards.filter((c) => c.condition === "new")),
+    ukUsed: take(ukUsed),
+    tvsAndAcs: take(cards.filter((c) => c.category === "televisions" || c.category === "air-conditioners")),
+    laptops: take(cards.filter((c) => c.category === "laptops")),
+    accessories: take(
+      [...live]
+        .filter((p) => ["accessories", "audio", "wearables", "gaming"].includes(p.category))
+        .sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating)
+        .map(toCard),
+    ),
+  };
+
   return {
     slides,
-    trending: [
-      { label: "New Products", items: collections.newArrivals },
-      { label: "Best Selling", items: collections.bestSellers },
-      { label: "UK used", items: ukUsed.slice(0, 8), more: { label: "All UK used phones", href: "/shop?condition=uk-used" } },
-    ],
+    categories,
+    rows,
     // Brand logos are a display strip only: no links.
     brands: SPOTLIGHT.brandLogos.flatMap((id) => BRAND_LOGOS.find((b) => b.id === id) ?? []),
     bestDeals,
     banners: await offerBanners(),
-    recommended: collections.accessories.slice(0, 12), // two rows of six on desktop
     ideas,
     offers: {
       swap: settings.announcement.enabled ? settings.announcement : undefined,
@@ -229,12 +245,9 @@ export async function homePageData(settings: StoreSettings) {
       ukUsedImage: { src: SPOTLIGHT.ukUsedPhoto, alt: "" },
     },
     dealsOfTheDay,
-    dayDeals: dailyPicks(
-      cards.filter((c) => !shown.has(c.id) && !dealIds.has(c.id)),
-      12, // a swipe rail, so more than fit on screen
-    ),
     swap: { upTo: swapUpTo, model: SPOTLIGHT.swapExample.model, fan: images([["iphone-16e"], ["iphone-17", 1], ["iphone-17-pro"], ["iphone-16-pro-max"]]) },
   };
 }
 
 export type HomePageData = Awaited<ReturnType<typeof homePageData>>;
+
