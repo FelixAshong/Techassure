@@ -187,15 +187,15 @@
   bottom: 20px;
   z-index: 2;
   display: flex;
-  gap: 4px;
+  gap: 0;
 }
 
-/* 24px tap target around a small dot */
+/* 32px tap target around a small dot */
 .dots button {
   display: grid;
   place-items: center;
-  height: 24px;
-  padding: 0 3px;
+  height: 32px;
+  padding: 0 5px;
 }
 
 .dots button::before {
