@@ -137,7 +137,7 @@ Every response uses the envelope `{ data }` on success or `{ error: { code, mess
 - **Prices:** iPhone 17 Pro Max (GH₵24,500 / 26,500), iPad 11th gen (GH₵5,700 / 7,900) and iPad 10th gen (GH₵4,900 / 6,500) come from techassure's own flyers. **Every other price is a market estimate** based on iStoreGH and Jiji listings from late 2026. Confirm them in **Admin → Products** before launch.
 - **Ratings** start at zero. Nothing is fabricated; they are calculated only from approved customer reviews.
 - **Policies** (warranty lengths, the 7-day return window, privacy, terms) in `src/components/content/policies.ts` are sensible defaults. The owner should review them before launch.
-- **Images** in `public/images/catalog/` are official manufacturer product renders from the Apple, Samsung and Dell image CDNs. Using manufacturer imagery for products you resell is common practice, but confirm each brand's terms, or replace them with your own photos, before going live. Brand logos, flyers and app icons are techassure's own assets.
+- **Images** in `public/images/products/` are official manufacturer product renders from the Apple, Samsung and Dell image CDNs. Using manufacturer imagery for products you resell is common practice, but confirm each brand's terms, or replace them with your own photos, before going live. Brand logos, flyers and app icons are techassure's own assets.
 
 ## Roadmap: integrations (next phase)
 
