@@ -1294,7 +1294,7 @@ export const CATALOG: CatalogEntry[] = [
     condition: "new",
     summary: "The newest MacBook Air with M5 — fanless, all-day battery and Apple Intelligence.",
     images: img("macbook-air-13-m5"),
-    colors: ["Sky Blue", "Midnight", "Starlight", "Silver"],
+    colors: ["Midnight", "Sky Blue", "Starlight", "Silver"],
     variants: [["M5 · 16GB / 512GB", 19999, undefined, 3]], // jumia
     specs: { Chip: "Apple M5", Display: '13.6" Liquid Retina', Battery: "Up to 18 hrs" },
     tags: ["macbook", "mac", "laptop"],
@@ -1342,7 +1342,7 @@ export const CATALOG: CatalogEntry[] = [
     condition: "new",
     summary: "Copilot+ ready laptop with Core Ultra 7, 16GB RAM and 1TB SSD.",
     images: img("hp-omnibook-5"),
-    colors: ["Silver"],
+    colors: ["Atmospheric Blue"],
     variants: [["Core Ultra 7 255U · 16GB / 1TB", 13700, undefined, 2]], // jumia
     specs: { CPU: "Intel Core Ultra 7 255U", Memory: "16GB", Storage: "1TB SSD" },
     tags: ["hp", "laptop", "ai"],
