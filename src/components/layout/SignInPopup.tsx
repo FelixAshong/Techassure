@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Eye, EyeOff, User } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Eye, EyeOff, LayoutDashboard, LogOut, Package, User } from "lucide-react";
+import { useSession } from "@/features/auth/session";
+import { useHydrated } from "@/features/hydration";
+import { toast } from "@/features/toast/store";
 import styles from "./SignInPopup.module.css";
 
 type PanelPos = {
@@ -13,7 +17,11 @@ type PanelPos = {
 
 export function SignInPopup() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
+  const router = useRouter();
+  const { user, load, login, logout } = useSession();
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [pos, setPos] = useState<PanelPos>({ top: 0, right: 16 });
   const panelId = useId();
@@ -22,8 +30,33 @@ export function SignInPopup() {
   const emailRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    void load();
+  }, [load]);
+
+  async function onLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fd = new FormData(event.currentTarget);
+    setPending(true);
+    setError("");
+    try {
+      const u = await login(String(fd.get("email")), String(fd.get("password")));
+      close();
+      toast({ title: `Welcome back, ${u.name.split(" ")[0]}`, tone: "success" });
+      router.refresh();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function onLogout() {
+    await logout();
+    close();
+    toast({ title: "Signed out", tone: "info" });
+    router.push("/");
+    router.refresh();
+  }
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -102,12 +135,32 @@ export function SignInPopup() {
               aria-labelledby={`${panelId}-title`}
               style={{ top: pos.top, right: pos.right }}
             >
-              <form
+{user ? (
+              <>
+              <div className={styles.formBlock}>
+                <h2 className={styles.title} id={`${panelId}-title`}>
+                  Hi, {user?.name.split(" ")[0]}
+                </h2>
+                <nav style={{ display: "grid", gap: 12 }}>
+                  <Link href="/account" onClick={close} className={styles.create}>
+                    <Package size={18} /> My orders
+                  </Link>
+                  {user && user.role !== "customer" && (
+                    <Link href="/admin" onClick={close} className={styles.create}>
+                      <LayoutDashboard size={18} /> Admin portal
+                    </Link>
+                  )}
+                  <button type="button" onClick={onLogout} className={styles.login}>
+                    Sign out <LogOut size={18} aria-hidden />
+                  </button>
+                </nav>
+              </div>
+              </>
+            ) : (
+              <>
+              <form method="post"
                 className={styles.formBlock}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  close();
-                }}
+                onSubmit={onLogin}
               >
                 <h2 className={styles.title} id={`${panelId}-title`}>
                   Sign in to your account
@@ -131,12 +184,8 @@ export function SignInPopup() {
                       <label className={styles.label} htmlFor={`${panelId}-password`}>
                         Password
                       </label>
-                      <Link
-                        href="/forgot-password"
-                        className={styles.forgot}
-                        onClick={close}
-                      >
-                        Forget Password
+                      <Link href="/forgot-password" className={styles.forgot} onClick={close}>
+                        Forgot password?
                       </Link>
                     </div>
                     <div className={styles.inputWrap}>
@@ -160,8 +209,13 @@ export function SignInPopup() {
                   </div>
                 </div>
 
-                <button type="submit" className={styles.login}>
-                  Login
+                {error && (
+                  <p role="alert" style={{ color: "var(--danger-500)", fontSize: 13 }}>
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className={styles.login} disabled={pending}>
+                  {pending ? "Signing in…" : "Login"}
                   <ArrowRight size={20} aria-hidden />
                 </button>
               </form>
@@ -170,10 +224,12 @@ export function SignInPopup() {
                 <div className={styles.divider}>
                   <span>Don&apos;t have account</span>
                 </div>
-                <Link href="/sign-up" className={styles.create} onClick={close}>
+                <Link href="/register" className={styles.create} onClick={close}>
                   Create account
                 </Link>
               </div>
+              </>
+            )}
             </div>
           </>,
           document.body,
@@ -186,12 +242,16 @@ export function SignInPopup() {
         ref={triggerRef}
         type="button"
         className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
-        aria-label="Account"
+        aria-label={user ? `Account: ${user.name}` : "Sign in"}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <User size={28} strokeWidth={1.5} />
+        <User size={26} strokeWidth={1.6} aria-hidden />
+        <span className={styles.label}>
+          {mounted && user ? `Hi, ${user.name.split(" ")[0]}` : "Sign In"}
+          <small>My account</small>
+        </span>
       </button>
       {popup}
     </div>

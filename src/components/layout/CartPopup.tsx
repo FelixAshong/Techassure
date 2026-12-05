@@ -5,7 +5,9 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShoppingCart, X } from "lucide-react";
-import { cartItems as initialItems, type CartItem } from "@/data/cart";
+import { cartCount, cartSubtotal, useCart } from "@/features/cart/store";
+import { useHydrated } from "@/features/hydration";
+import { formatGHS as formatPrice } from "@/lib/money";
 import styles from "./CartPopup.module.css";
 
 type PanelPos = {
@@ -13,32 +15,23 @@ type PanelPos = {
   right: number;
 };
 
-function formatPrice(n: number) {
-  return `GH₵${n.toLocaleString("en-GH", {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
 function formatCount(n: number) {
   return String(n).padStart(2, "0");
 }
 
 export function CartPopup() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [items, setItems] = useState<CartItem[]>(initialItems);
+  const mounted = useHydrated();
+  const lines = useCart((st) => st.lines);
+  const removeLine = useCart((st) => st.remove);
+  const items = mounted ? lines : [];
   const [pos, setPos] = useState<PanelPos>({ top: 0, right: 16 });
   const panelId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const itemCount = cartCount(items);
+  const subtotal = cartSubtotal(items);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -66,7 +59,7 @@ export function CartPopup() {
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
-  }, [open, items]);
+  }, [open, lines]);
 
   useEffect(() => {
     if (!open) return;
@@ -102,9 +95,6 @@ export function CartPopup() {
     setOpen(false);
   }
 
-  function removeItem(id: string) {
-    setItems((current) => current.filter((item) => item.id !== id));
-  }
 
   const popup =
     open && mounted
@@ -131,22 +121,24 @@ export function CartPopup() {
                 {items.length > 0 ? (
                   <div className={styles.items}>
                     {items.map((item) => (
-                      <div key={item.id} className={styles.item}>
+                      <div key={item.key} className={styles.item}>
                         <div className={styles.thumb}>
                           <Image src={item.image} alt="" fill sizes="80px" />
                         </div>
                         <div className={styles.info}>
-                          <p className={styles.title}>{item.title}</p>
+                          <p className={styles.title}>
+                            {item.name} <small>· {item.variantLabel}</small>
+                          </p>
                           <div className={styles.meta}>
                             <span className={styles.qty}>{item.quantity} x</span>
-                            <span className={styles.price}>{formatPrice(item.price)}</span>
+                            <span className={styles.price}>{formatPrice(item.unitPrice)}</span>
                           </div>
                         </div>
                         <button
                           type="button"
                           className={styles.remove}
-                          aria-label={`Remove ${item.title}`}
-                          onClick={() => removeItem(item.id)}
+                          aria-label={`Remove ${item.name}`}
+                          onClick={() => removeLine(item.key)}
                         >
                           <X size={16} />
                         </button>
@@ -191,8 +183,9 @@ export function CartPopup() {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <ShoppingCart size={28} strokeWidth={1.5} />
+        <ShoppingCart size={26} strokeWidth={1.6} aria-hidden />
         {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
+        <span className={styles.label}>Cart</span>
       </button>
       {popup}
     </div>

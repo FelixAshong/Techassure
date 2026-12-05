@@ -1,0 +1,56 @@
+import { Clock } from "lucide-react";
+import { DealSpotlight } from "@/components/home/DealSpotlight";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import {
+  BrandGrid,
+  CategoryCards,
+  DealsAndNewsletter,
+  OfferBanners,
+  OfferCards,
+  ProductRow,
+  SwapPromo,
+  TrustBar,
+  UpgradeIdeas,
+} from "@/components/home/HomeSections";
+import { TrendingTabs } from "@/components/home/TrendingTabs";
+import { homePageData } from "@/server/services/merchandising";
+import { getSettings } from "@/server/services/settings";
+import styles from "@/components/home/Home.module.css";
+
+/** Re-render hourly so "Deals of the Day" rotates; admin edits also revalidate "/" immediately. */
+export const revalidate = 3600;
+
+/** Home page — section order chosen by the client (design 03 with the design 02 slider). */
+export default async function HomePage() {
+  const settings = await getSettings();
+  const d = await homePageData(settings);
+  return (
+    <>
+      <HeroSlider slides={d.slides} />
+      <TrustBar freeThreshold={settings.delivery.freeThreshold} />
+      <div className={`container ${styles.body}`}>
+        <CategoryCards items={d.categories} />
+        <TrendingTabs tabs={d.trending} />
+        <BrandGrid brands={d.brands} />
+        <ProductRow title="Best Deals" href="/shop?deals=1" items={d.bestDeals} />
+        <OfferBanners flash={d.banners.flash} newArrival={d.banners.newArrival} />
+        <ProductRow title="Recommended for You" href="/shop?category=accessories" items={d.recommended} />
+        <UpgradeIdeas ideas={d.ideas} />
+        <OfferCards offers={d.offers} />
+        {d.dealOfTheDay && <DealSpotlight {...d.dealOfTheDay} />}
+        <ProductRow
+          title="Deals of the Day"
+          href="/shop?deals=1"
+          items={d.dayDeals}
+          extra={
+            <span className={styles.chip}>
+              <Clock size={14} aria-hidden /> New picks every day
+            </span>
+          }
+        />
+        <SwapPromo swap={d.swap} />
+        <DealsAndNewsletter />
+      </div>
+    </>
+  );
+}

@@ -6,11 +6,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--brand-gradient);
-  padding: 12px 20px;
-  border-radius: 999px;
+  background: var(--ocean);
+  padding: 8px 14px;
+  border-radius: 8px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   color: white;
   box-shadow: none;
   transition: filter 0.2s ease;
@@ -160,8 +160,8 @@
 }
 
 .product:hover {
-  border-color: rgba(123, 47, 247, 0.28);
-  box-shadow: 0 4px 16px rgba(123, 47, 247, 0.08);
+  border-color: rgba(14, 127, 192, 0.28);
+  box-shadow: 0 4px 16px rgba(14, 127, 192, 0.08);
 }
 
 .productImage {

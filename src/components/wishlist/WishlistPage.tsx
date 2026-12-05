@@ -1,25 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Home, ShoppingCart, X } from "lucide-react";
-import { wishlistItems, type WishlistItem } from "@/data/wishlist";
+import { useHydrated } from "@/features/hydration";
+import { useProductActions } from "@/features/product-actions";
+import { useWishlist } from "@/features/wishlist/store";
+import { formatGHS as formatPrice } from "@/lib/money";
+import type { ProductCardDTO } from "@/lib/types";
 import styles from "./WishlistPage.module.css";
 
-function formatPrice(n: number) {
-  return `GH₵${n.toLocaleString("en-GH", {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
 export function WishlistPage() {
-  const [items, setItems] = useState<WishlistItem[]>(wishlistItems);
-
-  function removeItem(id: string) {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  }
+  const hydrated = useHydrated();
+  const stored = useWishlist((st) => st.items);
+  const items = hydrated ? stored : [];
 
   return (
     <div className={styles.page}>
@@ -58,73 +52,55 @@ export function WishlistPage() {
           ) : (
             <ul className={styles.list}>
               {items.map((item) => (
-                <li key={item.id} className={styles.row}>
-                  <div className={styles.product}>
-                    <Link href={`/product/${item.id}`} className={styles.thumb}>
-                      <Image
-                        src={item.image}
-                        alt=""
-                        width={72}
-                        height={72}
-                        className={styles.thumbImg}
-                      />
-                    </Link>
-                    <Link href={`/product/${item.id}`} className={styles.title}>
-                      {item.title}
-                    </Link>
-                  </div>
-
-                  <div className={styles.price}>
-                    {item.originalPrice != null ? (
-                      <>
-                        <span className={styles.original}>
-                          {formatPrice(item.originalPrice)}
-                        </span>
-                        <span className={styles.current}>
-                          {formatPrice(item.price)}
-                        </span>
-                      </>
-                    ) : (
-                      <span className={styles.current}>
-                        {formatPrice(item.price)}
-                      </span>
-                    )}
-                  </div>
-
-                  <p
-                    className={
-                      item.inStock ? styles.inStock : styles.outOfStock
-                    }
-                  >
-                    {item.inStock ? "IN STOCK" : "OUT OF STOCK"}
-                  </p>
-
-                  <div className={styles.actions}>
-                    <button
-                      type="button"
-                      className={
-                        item.inStock ? styles.addBtn : styles.addBtnDisabled
-                      }
-                      disabled={!item.inStock}
-                    >
-                      Add to cart
-                      <ShoppingCart size={20} strokeWidth={2} aria-hidden />
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.remove}
-                      aria-label={`Remove ${item.title} from wishlist`}
-                      onClick={() => removeItem(item.id)}
-                    >
-                      <X size={16} strokeWidth={2.5} aria-hidden />
-                    </button>
-                  </div>
-                </li>
+                <WishlistRow key={item.id} item={item} />
               ))}
             </ul>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+function WishlistRow({ item }: { item: ProductCardDTO }) {
+  const actions = useProductActions(item);
+  const remove = useWishlist((st) => st.remove);
+  const href = `/product/${item.slug}`;
+
+  return (
+    <li className={styles.row}>
+      <div className={styles.product}>
+        <Link href={href} className={styles.thumb}>
+          <Image src={item.image} alt="" width={72} height={72} className={styles.thumbImg} />
+        </Link>
+        <Link href={href} className={styles.title}>
+          {item.title}
+        </Link>
+      </div>
+      <div className={styles.price}>
+        {item.originalPrice != null && <span className={styles.original}>{formatPrice(item.originalPrice)}</span>}
+        <span className={styles.current}>{formatPrice(item.price)}</span>
+      </div>
+      <p className={item.inStock ? styles.inStock : styles.outOfStock}>{item.inStock ? "IN STOCK" : "OUT OF STOCK"}</p>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={item.inStock ? styles.addBtn : styles.addBtnDisabled}
+          disabled={!item.inStock}
+          onClick={() => actions.addToCart()}
+        >
+          Add to cart
+          <ShoppingCart size={20} strokeWidth={2} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className={styles.remove}
+          aria-label={`Remove ${item.title} from wishlist`}
+          onClick={() => remove(item.id)}
+        >
+          <X size={16} strokeWidth={2.5} aria-hidden />
+        </button>
+      </div>
+    </li>
   );
 }

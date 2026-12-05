@@ -317,7 +317,7 @@
   border-color: var(--purple);
   box-shadow:
     inset 0 0 0 1px rgba(18, 20, 31, 0.08),
-    0 0 0 2px rgba(123, 47, 247, 0.2);
+    0 0 0 2px rgba(14, 127, 192, 0.2);
 }
 
 .select {
@@ -407,7 +407,7 @@
 }
 
 .buyNow:hover {
-  background: rgba(123, 47, 247, 0.06);
+  background: rgba(14, 127, 192, 0.06);
   transform: none;
 }
 
@@ -462,7 +462,7 @@
 
 .shareIcons a:hover {
   color: var(--purple);
-  background: rgba(123, 47, 247, 0.08);
+  background: rgba(14, 127, 192, 0.08);
 }
 
 .safeCheckout {
