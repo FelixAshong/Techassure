@@ -32,10 +32,18 @@ function Stars({ rating, reviews, size = 14 }: { rating: number; reviews?: numbe
   );
 }
 
+/** Phones and laptops are priced by storage and colour, so their cards name the option the
+    shown price is for; shoppers change it on the product page. */
+function priceSpec(p: ProductCardDTO): string | undefined {
+  if (p.category !== "phones" && p.category !== "laptops") return undefined;
+  return [p.defaultVariantLabel, p.defaultColor].filter(Boolean).join(" · ") || undefined;
+}
+
 export function ProductCard({ product, variant = "grid" }: Props) {
   const { openQuickView } = useQuickView();
   const actions = useProductActions(product);
   const href = `/product/${product.slug}`;
+  const spec = priceSpec(product);
 
   const badgeClass =
     product.badge === "hot"
@@ -141,7 +149,8 @@ export function ProductCard({ product, variant = "grid" }: Props) {
           <Link href={href}>{product.title}</Link>
         </h3>
         <p className={styles.tilePrice}>
-          {product.originalPrice ? <s>{formatPrice(product.originalPrice)}</s> : <small>From</small>}
+          {spec && <small className={styles.spec}>{spec}</small>}
+          {product.originalPrice ? <s>{formatPrice(product.originalPrice)}</s> : !spec && <small>From</small>}
           <b>{formatPrice(product.price)}</b>
         </p>
         <button type="button" className={styles.tileAdd} onClick={() => actions.addToCart()} disabled={!product.inStock}>
@@ -215,6 +224,7 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         <h3>
           <Link href={href}>{product.title}</Link>
         </h3>
+        {spec && <p className={styles.spec}>{spec}</p>}
         <div className={styles.prices}>
           {product.originalPrice && (
             <span className="price-old">{formatPrice(product.originalPrice)}</span>
