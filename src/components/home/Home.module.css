@@ -1257,8 +1257,23 @@
     scroll-padding-inline: var(--page-pad);
   }
 
+  /* Two on top, two below: icon above its text so each half stays readable. */
   .strip ul {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding-block: 22px;
+  }
+
+  .strip li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+
+  .strip span {
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .brand {
