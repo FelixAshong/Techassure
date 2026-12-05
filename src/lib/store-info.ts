@@ -16,7 +16,7 @@ export const STORE = {
   email: "Techassureltd@gmail.com",
   instagramHandle: "@techassureltd",
   branches: [
-    { city: "Accra", place: "Opposite Sel Filling Station (UPSA, Madina)", note: "UPSA, Madina" },
+    { city: "Accra", place: "Opposite Sel Filling Station (UPSA, Accra)", note: "UPSA, Madina" },
     { city: "Kumasi", place: "Ayeduase Gate (KNUST)", note: "Adjacent the new Victory Towers hostel" },
   ],
   /** "Search techassure Ltd on Google Maps / Uber / Bolt / Yango" (from the shop's posts). */
