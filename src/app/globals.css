@@ -78,6 +78,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* in-page jumps land below the pinned header */
+  scroll-padding-top: 140px;
   color-scheme: light;
 }
 
@@ -90,7 +92,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip, not hidden: "hidden" makes body a scroll container, which stops the sticky header from sticking */
+  overflow-x: clip;
 }
 
 img {
