@@ -4,6 +4,7 @@ import { estimateTradeIn } from "@/lib/trade-in";
 import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
 import { homeCollections, queryProducts, toCard } from "./catalog";
+import { imageFit } from "./media";
 
 /**
  * What the home page promotes. Edit the slugs to change the slider, tiles and
@@ -150,6 +151,27 @@ export async function homePageData(settings: StoreSettings) {
     return [{ look: d.look, product: toCard(p), summary: p.summary ?? "", extras: d.extras.flatMap((s) => image(s) ?? []) }];
   });
   const dealIds = new Set(dealsOfTheDay.map((d) => d.product.id));
+  // Flash offers + New Arrivals pair (design 02 "Floor & Reflection"). The flash headline is the
+  // biggest real discount outside Deal of the Day; `fit` stands each photo on the floor line at one size.
+  const offerBanners = async () => {
+    const flashImg = image(SPOTLIGHT.flashImage);
+    const newP = product(SPOTLIGHT.newArrivalImage);
+    const newImg = image(SPOTLIGHT.newArrivalImage);
+    const upTo = Math.max(0, ...deals.filter((c) => !dealIds.has(c.id)).map((c) => percentOff(c.price, c.originalPrice) ?? 0));
+    const [flashFit, newFit] = await Promise.all([flashImg && imageFit(flashImg.src), newImg && imageFit(newImg.src)]);
+    return {
+      flash: flashImg && flashFit && { image: flashImg, fit: flashFit, upTo },
+      newArrival:
+        newP && newImg && newFit
+          ? {
+              image: newImg,
+              fit: newFit,
+              title: newP.name,
+              from: Math.min(...newP.variants.filter((v) => v.stock > 0).map((v) => v.price)),
+            }
+          : undefined,
+    };
+  };
   const ukUsedPhones = ukUsed.filter((c) => c.category === "phones" && c.brand === "Apple");
 
   return {
@@ -162,7 +184,7 @@ export async function homePageData(settings: StoreSettings) {
     // Brand logos are a display strip only: no links.
     brands: SPOTLIGHT.brandLogos.flatMap((id) => BRAND_LOGOS.find((b) => b.id === id) ?? []),
     bestDeals,
-    banners: { flash: image(SPOTLIGHT.flashImage), newArrival: image(SPOTLIGHT.newArrivalImage) },
+    banners: await offerBanners(),
     recommended: collections.accessories.slice(0, 12), // two rows of six on desktop
     ideas,
     offers: {
