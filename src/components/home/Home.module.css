@@ -150,34 +150,50 @@
 .cat {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
-  min-height: 104px;
-  padding: 14px;
+  padding: 14px 14px 18px;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: var(--soft);
-  transition: transform 0.2s ease;
+  background: #ffffff;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .cat:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: transparent;
+  box-shadow: 0 18px 34px -20px rgba(8, 40, 80, 0.45);
 }
 
 .cat img {
-  width: 62px;
-  height: 62px;
+  width: 100%;
+  height: 150px;
+  padding: 12px;
   object-fit: contain;
-  flex: none;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #eef7fe 0%, #d6ebf9 100%);
+  filter: drop-shadow(0 8px 10px rgba(8, 40, 80, 0.12));
+  transition: transform 0.3s ease;
+}
+
+.cat:hover img {
+  transform: scale(1.03);
+}
+
+.cat span {
+  padding-right: 36px;
 }
 
 .cat b {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .cat small {
   display: block;
-  padding-right: 24px;
   color: var(--mute);
   font-size: 12px;
   line-height: 1.35;
@@ -186,8 +202,8 @@
 .cat i,
 .idea i {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 14px;
+  bottom: 18px;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -919,14 +935,8 @@
     grid-template-columns: 1fr;
   }
 
-  .cat {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: 46px;
-  }
-
-  .cat small {
-    padding-right: 0;
+  .cat img {
+    height: 120px;
   }
 
   .cat:last-child:nth-child(odd) {
