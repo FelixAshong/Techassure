@@ -48,6 +48,13 @@
   .stackLabel {
     display: none;
   }
+
+  /* Icon-only on phones: widen the tap area to about 40px without moving anything. */
+  .stacked::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
 }
 
 
