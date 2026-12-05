@@ -599,6 +599,23 @@
   height: 36%;
 }
 
+/* A laptop on its own: the stage spans the art and the photo its width, so the laptop (which
+   fills the middle half of its square photo) stands large on the card's edge. */
+.spotArt[data-wide] .spotStage {
+  left: 6%;
+  right: 4%;
+  aspect-ratio: auto;
+  transform: none;
+}
+
+.spotArt[data-wide] .spotP {
+  left: 50%;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, var(--foot, 0%));
+}
+
 /* "40% OFF" type mark: tall condensed digits; the last digit has its lower-right corner cut
    away and "OFF" sits in the notch, with "%" up at its top right. */
 .offMark {
@@ -707,18 +724,6 @@
 .dealDots button[aria-current="true"] {
   width: 26px;
   background: var(--ocean);
-}
-
-/* lineup deal: one wide group photo standing on the bottom edge of the card */
-.spotLineup {
-  position: absolute;
-  z-index: 1;
-  right: 2.5%;
-  bottom: 0;
-  width: 114%;
-  max-width: none;
-  height: auto;
-  filter: drop-shadow(0 -6px 22px rgba(4, 25, 44, 0.25));
 }
 
 /* big price slide (design 05): huge price on the left, products on plain grey on the right */
@@ -923,11 +928,6 @@
   }
 
   /* stacked: the photo spans the art's width, centred */
-  .spotLineup {
-    right: 5%;
-    width: 90%;
-  }
-
   .spotStage,
   .bp .spotStage {
     right: auto;
@@ -1027,11 +1027,6 @@
 
   .bp .spotCopy {
     padding: 20px 18px 24px;
-  }
-
-  .spotLineup {
-    right: 2%;
-    width: 102%;
   }
 
   /* keep the headphones inside the card on phones */
