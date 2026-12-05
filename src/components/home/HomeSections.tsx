@@ -3,45 +3,25 @@ import Link from "next/link";
 import {
   ArrowRight,
   ChevronRight,
-  MessageCircle,
   RefreshCcw,
   ShieldCheck,
   Store,
   Truck,
 } from "lucide-react";
-import { NewsletterForm } from "@/components/layout/Newsletter";
 import { ProductCard } from "@/components/product/ProductCard";
-import { InstagramIcon } from "@/components/icons/SocialIcons";
-import { formatGHS, percentOff } from "@/lib/money";
+import { formatGHS } from "@/lib/money";
 import { STORE } from "@/lib/store-info";
 import type { ProductCardDTO } from "@/lib/types";
 import type { HomePageData } from "@/server/services/merchandising";
 import styles from "./Home.module.css";
-import { RailNav } from "./RailNav";
 
-type Img = { src: string; alt: string } | undefined;
-
-function Head({
-  title,
-  href,
-  link = "View All",
-  extra,
-  nav,
-}: {
-  title: string;
-  href: string;
-  link?: string;
-  extra?: React.ReactNode;
-  nav?: React.ReactNode;
-}) {
+function Head({ title, href, link = "View All" }: { title: string; href: string; link?: string }) {
   return (
     <div className={styles.head}>
       <h2>{title}</h2>
-      {extra}
       <Link href={href}>
         {link} <ArrowRight size={16} aria-hidden />
       </Link>
-      {nav}
     </div>
   );
 }
@@ -118,12 +98,13 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
             className={styles.brandRow}
             data-dir={r ? "left" : "right"}
           >
-            {/* The list is drawn twice so the loop has no gap; the copy is hidden from screen readers. */}
-            {[0, 1].map((copy) => (
+            {/* The list is drawn four times so the loop has no gap even on wide screens (the row
+                scrolls by half its length, i.e. two copies); the copies are hidden from screen readers. */}
+            {[0, 1, 2, 3].map((copy) => (
               <ul
                 key={copy}
                 className={styles.brandTrack}
-                aria-hidden={copy === 1 ? true : undefined}
+                aria-hidden={copy > 0 ? true : undefined}
               >
                 {row.map((b) => {
                   const { w, h } = logoSize(b.width, b.height);
@@ -148,34 +129,36 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
   );
 }
 
-/** A titled row of design 05 product tiles: a grid, or with `rail` a swipe rail with arrows. */
-export function ProductRow({
-  title,
-  href,
-  items,
-  extra,
-  rail,
-}: {
-  title: string;
-  href: string;
-  items: ProductCardDTO[];
-  extra?: React.ReactNode;
-  rail?: boolean;
-}) {
-  if (!items.length) return null;
-  const railId = `rail-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+/** Shop by category: one round tile per category with a product photo and how many are in stock. */
+export function ShopByCategory({ categories }: { categories: { slug: string; name: string; count: number; image: { src: string; alt: string } }[] }) {
+  if (!categories.length) return null;
   return (
     <section className={styles.sec}>
-      <Head
-        title={title}
-        href={href}
-        extra={extra}
-        nav={rail && <RailNav target={railId} label={title} />}
-      />
-      <div
-        id={rail ? railId : undefined}
-        className={rail ? styles.rail : styles.grid}
-      >
+      <Head title="Shop by Category" href="/shop" link="All products" />
+      <ul className={styles.cats}>
+        {categories.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/shop?category=${c.slug}`} className={styles.cat}>
+              <span className={styles.catImg}>
+                <Image src={c.image.src} alt={c.image.alt} width={96} height={96} />
+              </span>
+              <b>{c.name}</b>
+              <small>{c.count} items</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** A titled grid of design 05 product tiles. */
+export function ProductRow({ title, href, items }: { title: string; href: string; items: ProductCardDTO[] }) {
+  if (!items.length) return null;
+  return (
+    <section className={styles.sec}>
+      <Head title={title} href={href} />
+      <div className={styles.grid}>
         {items.map((p) => (
           <ProductCard key={p.id} product={p} variant="tile" />
         ))}
@@ -419,60 +402,6 @@ export function SwapPromo({ swap }: { swap: HomePageData["swap"] }) {
         <br />
         Smarter
       </p>
-    </section>
-  );
-}
-
-/** Design 05 "One sign-up band": the newsletter as one wide band, with the three biggest
-    live price drops underneath so the promise of deals is backed by real ones. */
-export function DealsAndNewsletter({ deals }: { deals: ProductCardDTO[] }) {
-  return (
-    <section className={styles.sec}>
-      <div className={styles.signup}>
-        <div>
-          <p className={styles.signupKick}>Exclusive deals for you</p>
-          <h2>Hear about price drops first</h2>
-          <p>New stock, swap prices and member-only deals. No spam.</p>
-        </div>
-        <div>
-          <NewsletterForm
-            className={styles.newsForm}
-            buttonLabel="Sign up"
-            placeholder="Enter your email"
-            statusClassName={styles.newsStatus}
-          />
-          <p className={styles.follow}>
-            Or follow us:
-            <a href={STORE.socials.instagram} target="_blank" rel="noopener noreferrer">
-              <InstagramIcon size={15} /> {STORE.instagramHandle}
-            </a>
-            <a href={STORE.whatsapp} target="_blank" rel="noopener noreferrer">
-              <MessageCircle size={15} aria-hidden /> WhatsApp
-            </a>
-          </p>
-        </div>
-      </div>
-      {deals.length > 0 && (
-        <div className={styles.dealStrip}>
-          {deals.map((p) => (
-            <Link key={p.id} href={`/product/${p.slug}`} className={styles.dealChip}>
-              <Image src={p.image} alt="" width={54} height={54} />
-              <span>
-                <b>{p.title}</b>
-                <small>
-                  {p.originalPrice && <s>{formatGHS(p.originalPrice)}</s>} {formatGHS(p.price)}
-                </small>
-              </span>
-              {percentOff(p.price, p.originalPrice) && (
-                <em>-{percentOff(p.price, p.originalPrice)}%</em>
-              )}
-            </Link>
-          ))}
-          <Link href="/shop?deals=1" className={styles.allDeals}>
-            All deals <ArrowRight size={16} aria-hidden />
-          </Link>
-        </div>
-      )}
     </section>
   );
 }
