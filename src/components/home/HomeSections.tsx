@@ -58,15 +58,41 @@ export function TrustBar({ freeThreshold }: { freeThreshold: number }) {
   );
 }
 
+/** Two rows of brand logos drifting in opposite directions. Display only: not links. */
+/** Optical sizing: every logo covers about the same area (so a square mark isn't dwarfed by
+    a long wordmark), within a height and width cap. Returns the desktop size in px. */
+function logoSize(width = 2, height = 1) {
+  const ratio = width / height;
+  let h = Math.min(52, Math.sqrt(5800 / ratio));
+  let w = h * ratio;
+  if (w > 160) [w, h] = [160, 160 / ratio];
+  return { w: Math.round(w), h: Math.round(h) };
+}
+
 export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
+  if (!brands.length) return null;
+  // Each brand appears in one row only: first half on top, the rest below.
+  const half = Math.ceil(brands.length / 2);
+  const rows = [brands.slice(0, half), brands.slice(half)];
   return (
-    <section className={styles.sec}>
-      <Head title="Shop by Brand" href="/shop" />
+    <section className={styles.sec} aria-label="Brands we sell">
       <div className={styles.brands}>
-        {brands.map((b) => (
-          <Link key={b.id} href={b.href} className={styles.brand} aria-label={b.name}>
-            <Image src={b.src} alt={b.name} width={140} height={48} />
-          </Link>
+        {rows.map((row, r) => (
+          <div key={r} className={styles.brandRow} data-dir={r ? "left" : "right"}>
+            {/* The list is drawn twice so the loop has no gap; the copy is hidden from screen readers. */}
+            {[0, 1].map((copy) => (
+              <ul key={copy} className={styles.brandTrack} aria-hidden={copy === 1 ? true : undefined}>
+                {row.map((b) => {
+                  const { w, h } = logoSize(b.width, b.height);
+                  return (
+                    <li key={b.id} className={styles.brand}>
+                      <Image src={b.src} alt={copy === 0 ? b.name : ""} width={w} height={h} style={{ "--w": w, "--h": h } as React.CSSProperties} />
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
         ))}
       </div>
     </section>
