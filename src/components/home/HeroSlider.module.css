@@ -341,6 +341,14 @@
   color: var(--ocean);
 }
 
+/* this photo is cut off at its bottom edge: stand it on the banner's bottom */
+.used img {
+  right: -2%;
+  bottom: 0;
+  height: 96%;
+  max-width: 70%;
+}
+
 @media (max-width: 1100px) {
   .slide {
     padding-inline: 46px;
@@ -485,6 +493,12 @@
     bottom: -8%;
     height: 60%;
     max-width: 80%;
+  }
+
+  .used img {
+    right: -2%;
+    bottom: 0;
+    height: 62%;
   }
 }
 
