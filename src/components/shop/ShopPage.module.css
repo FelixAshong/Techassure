@@ -246,11 +246,11 @@
 }
 
 .tag:hover {
-  border-color: rgba(123, 47, 247, 0.35);
+  border-color: rgba(14, 127, 192, 0.35);
 }
 
 .tagActive {
-  background: rgba(123, 47, 247, 0.08);
+  background: rgba(14, 127, 192, 0.08);
   border-color: var(--purple);
   color: var(--purple);
 }
@@ -261,7 +261,7 @@
   align-items: center;
   gap: 16px;
   padding: 28px 24px;
-  border: 3px solid rgba(123, 47, 247, 0.18);
+  border: 3px solid rgba(14, 127, 192, 0.18);
   border-radius: 8px;
   background: #fff;
   text-align: center;
@@ -341,7 +341,7 @@
 }
 
 .promoDetails {
-  border: 2px solid rgba(123, 47, 247, 0.35);
+  border: 2px solid rgba(14, 127, 192, 0.35);
   color: var(--purple);
   background: #fff;
 }
@@ -432,12 +432,12 @@
 
 .layoutToggle button:hover {
   color: var(--purple);
-  background: rgba(123, 47, 247, 0.06);
+  background: rgba(14, 127, 192, 0.06);
 }
 
 .layoutActive {
   color: var(--purple) !important;
-  background: rgba(123, 47, 247, 0.1) !important;
+  background: rgba(14, 127, 192, 0.1) !important;
 }
 
 .activeBar {
@@ -520,7 +520,7 @@
 }
 
 .pagination button:hover:not(:disabled) {
-  border-color: rgba(123, 47, 247, 0.35);
+  border-color: rgba(14, 127, 192, 0.35);
   color: var(--purple);
 }
 
