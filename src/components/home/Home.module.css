@@ -87,6 +87,8 @@
 
 .viewAll {
   margin-left: auto;
+  padding-block: 10px;
+  margin-block: -10px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -756,6 +758,7 @@
 }
 
 .dealDots button {
+  position: relative;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -763,6 +766,13 @@
   border-radius: 999px;
   background: #c9ced8;
   transition: width 0.25s ease;
+}
+
+/* 40px-tall tap area around each small dot */
+.dealDots button::after {
+  content: "";
+  position: absolute;
+  inset: -16px -4px;
 }
 
 .dealDots button[aria-current="true"] {
@@ -1144,7 +1154,7 @@
   .banners,
   .spot,
   .promo {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .script {
@@ -1266,8 +1276,43 @@
     min-height: 270px;
   }
 
+  /* A touch smaller and nudged right so the headphones on the left stay inside the card. */
+  .spotStage,
+  .bp .spotStage {
+    top: 3%;
+    bottom: 3%;
+    transform: translateX(-46%);
+  }
+
   .bp .spotCopy {
     padding: 20px 18px 24px;
+  }
+
+  /* The big price shrinks with the screen so "GH₵12,000" fits a 320px phone. */
+  .bp .bpHuge {
+    font-size: clamp(40px, 14vw, 64px);
+  }
+
+  .promoCopy {
+    padding: 28px 24px 0;
+  }
+
+  .fan {
+    height: 40vw;
+  }
+
+  /* Five ideas in two columns: the last one runs full width instead of sitting alone. */
+  .idea:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 5;
+  }
+
+  .idea:last-child:nth-child(odd) .ideaArt {
+    inset: 4% 22% 24%;
+  }
+
+  .newsForm input {
+    font-size: 16px;
   }
 
   .clock b {
@@ -1286,7 +1331,7 @@
   }
 
   .signup {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding: 24px 20px;
   }
