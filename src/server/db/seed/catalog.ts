@@ -718,7 +718,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "laptops",
     condition: "new",
     summary: "All-in-one 24-inch 4.5K iMac with M4, 16GB memory and 256GB storage.",
-    images: img("imac-m4-blue"),
+    images: img("imac-24-m4-blue"),
     colors: ["Blue", "Silver", "Green", "Pink", "Yellow", "Orange", "Purple"],
     variants: [["M4 · 16GB / 256GB", 21800, undefined, 1]], // flyer (Black Friday)
     specs: { Display: '24" 4.5K Retina', Chip: "Apple M4", Memory: "16GB", Warranty: "1 year" },
