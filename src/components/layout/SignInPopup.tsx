@@ -249,7 +249,7 @@ export function SignInPopup({ stacked = false }: { stacked?: boolean }) {
         onClick={() => setOpen((value) => !value)}
       >
         <User size={stacked ? 22 : 26} strokeWidth={stacked ? 1.8 : 1.6} aria-hidden />
-        {stacked && <span className={styles.stackLabel}>{mounted && user ? user.name.split(" ")[0] : "Account"}</span>}
+        {stacked && <span className={styles.stackLabel}>{mounted && user ? `Hi, ${user.name.split(" ")[0]}` : "Account"}</span>}
         {!stacked && (
           <span className={styles.triggerLabel}>
             {mounted && user ? `Hi, ${user.name.split(" ")[0]}` : "Sign In"}
