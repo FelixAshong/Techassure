@@ -822,6 +822,22 @@
   background: var(--ocean);
 }
 
+/* lineup deal: one wide group photo on the blue slash, overhanging its left edge */
+.spotLineup {
+  position: absolute;
+  z-index: 1;
+  right: 3%;
+  top: 50%;
+  width: 96%;
+  height: auto;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.3));
+}
+
+.spotArt[data-look="lineup"] .spotLineup {
+  top: 56%;
+}
+
 /* big price slide (design 05): huge price on the left, products on plain grey on the right */
 .bp {
   grid-template-columns: 1.35fr 1fr;
