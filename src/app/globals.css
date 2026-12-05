@@ -44,7 +44,7 @@
   --gray-700: #3a4258;
   --gray-900: #12141f;
 
-  --container: 1360px;
+  --container: 1400px;
   --page-pad: clamp(20px, 2.5vw, 48px);
   --radius: 12px;
   --radius-md: 16px;
