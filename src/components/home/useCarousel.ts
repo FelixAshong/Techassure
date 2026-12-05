@@ -1,0 +1,56 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+/**
+ * Shared slider behaviour for the home page carousels: autoplay that pauses on hover, focus
+ * and reduced motion, arrow keys, and swipe. Spread `rootProps` on the carousel element.
+ */
+export function useCarousel(count: number, intervalMs = 6000) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+
+  const go = useCallback((n: number) => setActive(((n % count) + count) % count), [count]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reduced || count < 2) return;
+    const t = setTimeout(() => go(active + 1), intervalMs);
+    return () => clearTimeout(t);
+  }, [active, paused, reduced, count, go, intervalMs]);
+
+  const rootProps = {
+    ref,
+    onPointerEnter: () => setPaused(true),
+    onPointerLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: (e: React.FocusEvent) => {
+      if (!ref.current?.contains(e.relatedTarget as Node)) setPaused(false);
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "ArrowLeft") go(active - 1);
+      if (e.key === "ArrowRight") go(active + 1);
+    },
+    onTouchStart: (e: React.TouchEvent) => {
+      touchX.current = e.touches[0].clientX;
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      if (touchX.current === null) return;
+      const dx = e.changedTouches[0].clientX - touchX.current;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+      touchX.current = null;
+    },
+  };
+
+  return { active, go, rootProps };
+}
