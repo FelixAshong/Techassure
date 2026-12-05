@@ -34,6 +34,7 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
               data-active={i === active || undefined}
               data-wide={s.wide || undefined}
               data-bleed={s.bleed || undefined}
+              data-rise={s.rise || undefined}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}: ${s.key}`}
               aria-hidden={i !== active}
@@ -58,7 +59,7 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
                 </Link>
               </div>
               <Link href={s.href} className={styles.product} tabIndex={-1}>
-                <Image src={s.image.src} alt={s.image.alt} width={800} height={800} sizes="(max-width: 760px) 70vw, 420px" priority={i === 0} />
+                <Image src={s.image.src} alt={s.image.alt} width={800} height={800} sizes="(max-width: 760px) 70vw, 760px" priority={i === 0} />
               </Link>
               {s.off > 0 && <span className={styles.off}>-{s.off}%</span>}
             </article>

@@ -162,6 +162,17 @@
   transform-origin: 50% 30%;
 }
 
+/* Upright products stand on the bottom edge of the slide, a little of their base cut off. */
+.slide[data-rise] .product {
+  margin-bottom: -48px;
+}
+
+.slide[data-rise] .product img {
+  object-position: 50% 100%;
+  transform: translateY(12%) scale(1.2);
+  transform-origin: 50% 100%;
+}
+
 .off {
   position: absolute;
   top: 22px;
@@ -368,8 +379,14 @@
     margin: 0;
   }
 
-  .slide[data-wide] .product {
+  .slide[data-wide] .product,
+  .slide[data-rise] .product {
     margin: 0;
+  }
+
+  .slide[data-rise] .product img {
+    object-position: 50% 50%;
+    transform: none;
   }
 
   .slide[data-wide] .product img {

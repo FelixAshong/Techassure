@@ -41,6 +41,7 @@ const SPOTLIGHT = {
       accent: "Unfold more.",
       text: "Samsung's thinnest Fold yet, with an 8-inch inner screen, 200MP camera and Galaxy AI.",
       cta: "Grab the Deal",
+      rise: true,
     },
     {
       slug: "playstation-5-slim",
@@ -50,6 +51,7 @@ const SPOTLIGHT = {
       accent: "Game night, sorted.",
       text: "1TB in Disc or Digital edition, with the DualSense wireless controller in the box.",
       cta: "Shop PS5",
+      rise: true,
     },
   ],
   ideas: [
@@ -79,6 +81,8 @@ export type HeroSlide = {
   wide?: boolean;
   /** Show only the top half of the product, cut off by the bottom of the slide (as on the flyers). */
   bleed?: boolean;
+  /** Shown larger, standing on the bottom edge of the slide with its base cut off. */
+  rise?: boolean;
   kicker: string;
   title: string;
   accent: string;
