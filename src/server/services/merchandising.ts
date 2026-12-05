@@ -72,8 +72,8 @@ const SPOTLIGHT = {
   dealsOfTheDay: [
     { slug: "samsung-galaxy-z-fold7", look: "split", extras: ["beats-solo-pro", "airpods-pro-3"] },
     { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
-    // "lineup": the split look with one group photo in place of the product and accessories.
-    { slug: "macbook-pro-14-m6", look: "lineup", extras: [], photo: "/images/products/apple-family-hero.png" },
+    // The MacBook on its own, in its product photo; `wide` gives a laptop a wider, larger stage.
+    { slug: "macbook-pro-14-m6", look: "split", extras: [], wide: true },
   ],
   /** Photo on the "Tested UK used" banner; the phones are cut off at its bottom edge. */
   ukUsedPhoto: "/images/products/iphone-uk-used-hero.png",
@@ -169,13 +169,13 @@ export async function homePageData(settings: StoreSettings) {
       return [
         (async () => ({
           look: d.look,
+          wide: "wide" in d && d.wide,
           product: card,
           productFoot: await footOf(card.image),
           summary: p.summary ?? "",
           extras: await Promise.all(
             d.extras.flatMap((s) => image(s) ?? []).map(async (img) => ({ ...img, foot: await footOf(img.src) })),
           ),
-          photo: "photo" in d ? d.photo : undefined,
         }))(),
       ];
     }),
