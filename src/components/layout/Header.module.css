@@ -170,7 +170,12 @@
   }
 
   .slogan {
-    font-size: 8px;
+    font-size: 9.5px;
+  }
+
+  /* 16px stops iOS Safari zooming the page when the field is tapped. */
+  .search input {
+    font-size: 16px;
   }
 
   .search {
@@ -190,5 +195,16 @@
 
   .action span {
     display: none;
+  }
+
+  /* Icon-only on phones: widen the tap area to about 40px without moving anything. */
+  .action {
+    position: relative;
+  }
+
+  .action::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
   }
 }
