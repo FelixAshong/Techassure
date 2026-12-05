@@ -660,8 +660,12 @@
   aspect-ratio: 1;
 }
 
+/* Every product stands on the bottom edge of the card: --foot (set per photo from its
+   measured empty space underneath) drops the transparent margin below the product. */
 .spotStage img {
   position: absolute;
+  bottom: 0;
+  transform: translateY(var(--foot, 0%));
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 24px 22px rgba(4, 25, 44, 0.25));
@@ -669,21 +673,18 @@
 
 .spotH {
   left: -4%;
-  top: 18%;
   height: 56%;
 }
 
 .spotP {
   z-index: 1;
   left: 18%;
-  top: 8%;
   height: 72%;
 }
 
 .spotE {
   z-index: 2;
   left: 52%;
-  bottom: 8%;
   height: 30%;
 }
 
@@ -696,19 +697,16 @@
 
 .spotArt[data-look="split"] .spotH {
   left: -10%;
-  top: 18%;
   height: 64%;
 }
 
 .spotArt[data-look="split"] .spotP {
   left: 16%;
-  top: 6%;
   height: 86%;
 }
 
 .spotArt[data-look="split"] .spotE {
   left: 54%;
-  bottom: 3%;
   height: 36%;
 }
 
@@ -863,7 +861,6 @@
 /* bigger products on the big-price deal */
 .bp .spotP {
   left: 14%;
-  top: 4%;
   height: 86%;
 }
 
@@ -871,14 +868,11 @@
 .bp .spotH {
   z-index: 2;
   left: -16%;
-  top: auto;
-  bottom: 4%;
   height: 48%;
 }
 
 .bp .spotE {
   left: 50%;
-  bottom: 2%;
   height: 36%;
 }
 
@@ -1377,7 +1371,7 @@
   .spotStage,
   .bp .spotStage {
     top: 3%;
-    bottom: 3%;
+    bottom: 0;
     transform: translateX(-46%);
   }
 
