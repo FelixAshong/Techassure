@@ -30,13 +30,13 @@ export default async function HomePage() {
         <TrustBar freeThreshold={settings.delivery.freeThreshold} />
       </div>
       <div className={`container ${styles.body}`}>
-        <TrendingTabs tabs={d.trending} />
         <BrandGrid brands={d.brands} />
+        <TrendingTabs tabs={d.trending} />
+        {d.dealOfTheDay && <DealSpotlight {...d.dealOfTheDay} />}
         <ProductRow title="Best Deals" href="/shop?deals=1" items={d.bestDeals} />
         <OfferBanners flash={d.banners.flash} newArrival={d.banners.newArrival} />
         <ProductRow title="Recommended for You" href="/shop?category=accessories" items={d.recommended} />
         <UpgradeIdeas ideas={d.ideas} />
-        {d.dealOfTheDay && <DealSpotlight {...d.dealOfTheDay} />}
         <ProductRow
           title="Deals of the Day"
           href="/shop?deals=1"
