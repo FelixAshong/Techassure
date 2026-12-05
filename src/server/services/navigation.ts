@@ -65,7 +65,7 @@ const MENUS: { label: string; href: string; match: (p: Product) => boolean; fami
     family: (p) => (/Ultra/.test(p.name) ? ["Apple Watch Ultra", "q=Watch Ultra"] : /Series/.test(p.name) ? ["Apple Watch Series", "q=Watch Series"] : [`${p.brand} watches`, `brand=${p.brand}`]),
   },
   {
-    label: "Audio",
+    label: "Sounds",
     href: "/shop?category=audio",
     match: (p) => p.category === "audio",
     family: (p) => (p.name.startsWith("AirPods") ? ["AirPods", "q=AirPods"] : [p.brand, `brand=${p.brand}`]),
@@ -75,6 +75,18 @@ const MENUS: { label: string; href: string; match: (p: Product) => boolean; fami
     href: "/shop?category=gaming",
     match: (p) => p.category === "gaming",
     family: (p) => (/PlayStation/.test(p.name) ? ["PlayStation", "q=PlayStation"] : [p.brand, `brand=${p.brand}`]),
+  },
+  {
+    label: "TVs",
+    href: "/shop?category=televisions",
+    match: (p) => p.category === "televisions",
+    family: (p) => [`${p.brand} TVs`, `brand=${p.brand}`],
+  },
+  {
+    label: "Air con",
+    href: "/shop?category=air-conditioners",
+    match: (p) => p.category === "air-conditioners",
+    family: (p) => [`${p.brand} air conditioners`, `brand=${p.brand}`],
   },
   {
     label: "Accessories",
