@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, ShoppingCart, Truck } from "lucide-react";
+import { ArrowRight, Clock, MapPin, ShoppingBag, Truck } from "lucide-react";
 import { useProductActions } from "@/features/product-actions";
 import { formatGHS, percentOff } from "@/lib/money";
 import type { ProductCardDTO } from "@/lib/types";
@@ -37,7 +37,7 @@ export function DealSpotlight({ product, summary, extras }: Props) {
             Buy Now <ArrowRight size={18} aria-hidden />
           </Link>
           <button type="button" className={`${styles.btn} ${styles.btnLine}`} onClick={() => actions.addToCart()}>
-            <ShoppingCart size={18} aria-hidden /> Add to Cart
+            <ShoppingBag size={18} aria-hidden /> Add to bag
           </button>
         </div>
         <ul className={styles.flags}>
