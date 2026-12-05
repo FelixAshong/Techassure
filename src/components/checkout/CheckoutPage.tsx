@@ -1,83 +1,93 @@
 "use client";
 
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  Banknote,
-  ChevronRight,
-  CreditCard,
-  Home,
-} from "lucide-react";
-import { cartItems, type CartItem } from "@/data/cart";
+import { ArrowRight, Banknote, Building2, ChevronRight, CreditCard, Home, Store, Truck } from "lucide-react";
+import { api, ApiError } from "@/features/api";
+import { asCoupon, useCart } from "@/features/cart/store";
+import { useHydrated } from "@/features/hydration";
+import { toast } from "@/features/toast/store";
+import { formatGHS } from "@/lib/money";
+import { quote } from "@/lib/pricing";
+import { GHANA_REGIONS, MOMO_NETWORKS, STORE } from "@/lib/store-info";
+import type { DeliveryConfig, DeliveryMethod, PaymentMethod } from "@/lib/types";
 import styles from "./CheckoutPage.module.css";
 
-const DISCOUNT = 24;
-const TAX = 61.99;
+type Defaults = { name: string; email: string; phone: string };
 
-const ghanaRegions = [
-  "Greater Accra",
-  "Ashanti",
-  "Western",
-  "Eastern",
-  "Central",
-  "Northern",
-  "Volta",
-  "Upper East",
-  "Upper West",
-  "Bono",
+const PAYMENTS: { id: PaymentMethod; label: string; icon: React.ReactNode }[] = [
+  { id: "momo", label: "Mobile Money", icon: <span className={styles.momoMark} aria-hidden>MoMo</span> },
+  { id: "card", label: "Debit / Credit Card", icon: <CreditCard size={28} strokeWidth={1.5} aria-hidden /> },
+  { id: "cod", label: "Pay on Delivery / Pickup", icon: <Banknote size={28} strokeWidth={1.5} aria-hidden /> },
+  { id: "bank", label: "Bank Transfer", icon: <Building2 size={28} strokeWidth={1.5} aria-hidden /> },
 ];
 
-const citiesByRegion: Record<string, string[]> = {
-  "Greater Accra": ["Accra", "Tema", "Madina", "Kasoa"],
-  Ashanti: ["Kumasi", "Obuasi", "Ejisu"],
-  Western: ["Takoradi", "Sekondi", "Tarkwa"],
-  Eastern: ["Koforidua", "Nkawkaw"],
-  Central: ["Cape Coast", "Winneba"],
-  Northern: ["Tamale", "Yendi"],
-  Volta: ["Ho", "Hohoe"],
-  "Upper East": ["Bolgatanga"],
-  "Upper West": ["Wa"],
-  Bono: ["Sunyani"],
-};
-
-type PaymentMethod = "cod" | "momo" | "card";
-
-function formatPrice(n: number) {
-  return `GH₵${n.toLocaleString("en-GH", {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function truncate(title: string, max = 42) {
-  return title.length > max ? `${title.slice(0, max - 1)}…` : title;
-}
-
-export function CheckoutPage() {
-  const router = useRouter();
-  const formId = useId();
-  const [items] = useState<CartItem[]>(cartItems);
-  const [payment, setPayment] = useState<PaymentMethod>("card");
-  const [shipDifferent, setShipDifferent] = useState(false);
-  const [region, setRegion] = useState("Greater Accra");
-  const [city, setCity] = useState("Accra");
-
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0,
+function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={active}
+      className={[styles.payOption, active ? styles.payOptionActive : ""].join(" ")}
+      onClick={onClick}
+    >
+      {children}
+    </button>
   );
-  const discount = items.length === 0 ? 0 : DISCOUNT;
-  const tax = items.length === 0 ? 0 : TAX;
-  const total = Math.max(0, subtotal - discount + tax);
-  const cities = citiesByRegion[region] ?? [];
+}
 
-  function handleSubmit(e: FormEvent) {
+export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; delivery: DeliveryConfig }) {
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const { lines, coupon, clear, setCoupon } = useCart();
+  const [method, setMethod] = useState<DeliveryMethod>("pickup");
+  const [payment, setPayment] = useState<PaymentMethod>("momo");
+  const [region, setRegion] = useState("Greater Accra");
+  const [city, setCity] = useState(GHANA_REGIONS["Greater Accra"][0]);
+  const [error, setError] = useState<{ message: string; details?: { path: string; message: string }[] } | null>(null);
+  const [pending, setPending] = useState(false);
+
+  const totals = quote(lines, { method, region }, asCoupon(coupon), delivery);
+  const toFree = method === "delivery" && region === "Greater Accra" && !totals.freeDelivery
+    ? delivery.freeThreshold - (totals.subtotal - totals.discount)
+    : 0;
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    router.push("/checkout/success");
+    const fd = new FormData(e.currentTarget);
+    const get = (k: string) => (fd.get(k) as string | null)?.trim() || undefined;
+    setPending(true);
+    setError(null);
+    try {
+      const result = await api<{ number: string }>("/orders", {
+        json: {
+          customer: { name: get("name"), phone: get("phone"), email: get("email") ?? "" },
+          lines: lines.map(({ productId, variantId, color, quantity }) => ({ productId, variantId, color, quantity })),
+          delivery: method === "pickup" ? { method } : { method, region, city, address: get("address") },
+          payment: { method: payment, momoNetwork: payment === "momo" ? get("momoNetwork") : undefined },
+          couponCode: coupon?.code,
+          notes: get("notes"),
+        },
+      });
+      clear();
+      router.push(`/checkout/success?order=${result.number}`);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError({ message: err.message, details: err.details as { path: string; message: string }[] | undefined });
+        if (err.code === "bad_request" && coupon) {
+          setCoupon(undefined);
+          toast({ title: "Discount removed", description: err.message, tone: "error" });
+        }
+      } else {
+        setError({ message: "Network error — check your connection and try again." });
+      }
+      setPending(false);
+    }
   }
+
+  const fieldError = (path: string) => error?.details?.find((d) => d.path === path)?.message;
 
   return (
     <div className={styles.page}>
@@ -97,387 +107,208 @@ export function CheckoutPage() {
       </nav>
 
       <div className={`container ${styles.content}`}>
-          <form
-            className={styles.layout}
-            onSubmit={handleSubmit}
-            id={formId}
-          >
-            <div className={styles.main}>
-              <section className={styles.card}>
-                <div className={styles.heading}>
-                  <h1>Billing Information</h1>
+        <form method="post" className={styles.layout} onSubmit={handleSubmit} noValidate>
+          <div className={styles.main}>
+            <section className={styles.card}>
+              <div className={styles.heading}>
+                <h1>Contact details</h1>
+              </div>
+              <div className={styles.formBody}>
+                <div className={styles.row2}>
+                  <label className={styles.field}>
+                    <span>Full name</span>
+                    <input name="name" required autoComplete="name" defaultValue={defaults?.name} aria-invalid={!!fieldError("customer.name")} />
+                    {fieldError("customer.name") && <small role="alert">{fieldError("customer.name")}</small>}
+                  </label>
+                  <label className={styles.field}>
+                    <span>Phone number</span>
+                    <input name="phone" type="tel" required autoComplete="tel" placeholder="024 123 4567" defaultValue={defaults?.phone} aria-invalid={!!fieldError("customer.phone")} />
+                    {fieldError("customer.phone") && <small role="alert">{fieldError("customer.phone")}</small>}
+                  </label>
                 </div>
+                <label className={styles.field}>
+                  <span>
+                    Email <em>(Optional — for your receipt)</em>
+                  </span>
+                  <input name="email" type="email" autoComplete="email" defaultValue={defaults?.email} />
+                </label>
+              </div>
+            </section>
 
-                <div className={styles.formBody}>
+            <section className={styles.card}>
+              <div className={styles.heading}>
+                <h2>Pickup or delivery</h2>
+              </div>
+              <div className={styles.paymentGrid} role="radiogroup" aria-label="Fulfilment method">
+                <Choice active={method === "pickup"} onClick={() => setMethod("pickup")}>
+                  <Store size={28} strokeWidth={1.5} aria-hidden />
+                  <span>Pick up in store — {delivery.pickupFee ? formatGHS(delivery.pickupFee) : "Free"}</span>
+                </Choice>
+                <Choice active={method === "delivery"} onClick={() => setMethod("delivery")}>
+                  <Truck size={28} strokeWidth={1.5} aria-hidden />
+                  <span>Deliver to me</span>
+                </Choice>
+              </div>
+              {method === "pickup" ? (
+                <p className={styles.codNote}>
+                  Collect from {STORE.address}, {STORE.city} · {STORE.hours}. We&apos;ll call you when it&apos;s ready.
+                </p>
+              ) : (
+                <div className={styles.cardFields}>
                   <div className={styles.row2}>
                     <label className={styles.field}>
-                      <span>User name</span>
-                      <div className={styles.namePair}>
-                        <input
-                          type="text"
-                          name="firstName"
-                          placeholder="First name"
-                          required
-                          autoComplete="given-name"
-                        />
-                        <input
-                          type="text"
-                          name="lastName"
-                          placeholder="Last name"
-                          required
-                          autoComplete="family-name"
-                        />
-                      </div>
-                    </label>
-                    <label className={styles.field}>
-                      <span>
-                        Company Name <em>(Optional)</em>
-                      </span>
-                      <input
-                        type="text"
-                        name="company"
-                        placeholder="Company name"
-                        autoComplete="organization"
-                      />
-                    </label>
-                  </div>
-
-                  <label className={styles.field}>
-                    <span>Address</span>
-                    <input
-                      type="text"
-                      name="address"
-                      placeholder="House number and street name"
-                      required
-                      autoComplete="street-address"
-                    />
-                  </label>
-
-                  <div className={styles.row3}>
-                    <label className={styles.field}>
-                      <span>Region / State</span>
+                      <span>Region</span>
                       <select
-                        name="region"
                         value={region}
                         onChange={(e) => {
-                          const next = e.target.value;
-                          setRegion(next);
-                          setCity(citiesByRegion[next]?.[0] ?? "");
+                          setRegion(e.target.value);
+                          setCity(GHANA_REGIONS[e.target.value]?.[0] ?? "");
                         }}
-                        required
                       >
-                        {ghanaRegions.map((r) => (
-                          <option key={r} value={r}>
-                            {r}
-                          </option>
+                        {Object.keys(GHANA_REGIONS).map((r) => (
+                          <option key={r}>{r}</option>
                         ))}
                       </select>
                     </label>
                     <label className={styles.field}>
-                      <span>City</span>
-                      <select
-                        name="city"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        required
-                      >
-                        {cities.map((c) => (
-                          <option key={c} value={c}>
-                            {c}
-                          </option>
+                      <span>City / Area</span>
+                      <select value={city} onChange={(e) => setCity(e.target.value)}>
+                        {(GHANA_REGIONS[region] ?? []).map((c) => (
+                          <option key={c}>{c}</option>
                         ))}
                       </select>
                     </label>
-                    <label className={styles.field}>
-                      <span>Zip Code</span>
-                      <input
-                        type="text"
-                        name="zip"
-                        placeholder="Zip Code"
-                        autoComplete="postal-code"
-                      />
-                    </label>
                   </div>
-
-                  <div className={styles.row2}>
-                    <label className={styles.field}>
-                      <span>Email</span>
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="Email Address"
-                        required
-                        autoComplete="email"
-                      />
-                    </label>
-                    <label className={styles.field}>
-                      <span>Phone Number</span>
-                      <input
-                        type="tel"
-                        name="phone"
-                        placeholder="Phone Number"
-                        required
-                        autoComplete="tel"
-                      />
-                    </label>
-                  </div>
-
-                  <label className={styles.check}>
-                    <input
-                      type="checkbox"
-                      checked={shipDifferent}
-                      onChange={(e) => setShipDifferent(e.target.checked)}
-                    />
-                    <span>Ship into different address</span>
+                  <label className={styles.field}>
+                    <span>Address, GhanaPost GPS or landmark</span>
+                    <input name="address" required autoComplete="street-address" placeholder="e.g. GA-183-8164, near Madina Zongo Junction" aria-invalid={!!fieldError("delivery.address")} />
+                    {fieldError("delivery.address") && <small role="alert">{fieldError("delivery.address")}</small>}
                   </label>
-
-                  {shipDifferent && (
-                    <label className={styles.field}>
-                      <span>Shipping Address</span>
-                      <input
-                        type="text"
-                        name="shippingAddress"
-                        placeholder="House number and street name"
-                        required={shipDifferent}
-                      />
-                    </label>
+                  {toFree > 0 && (
+                    <p className={styles.codNote}>Add {formatGHS(toFree)} more for free delivery within Accra.</p>
                   )}
                 </div>
-              </section>
+              )}
+            </section>
 
-              <section className={styles.card}>
-                <div className={styles.heading}>
-                  <h2>Payment Option</h2>
+            <section className={styles.card}>
+              <div className={styles.heading}>
+                <h2>Payment</h2>
+              </div>
+              <div className={styles.paymentGrid} role="radiogroup" aria-label="Payment method">
+                {PAYMENTS.map((p) => (
+                  <Choice key={p.id} active={payment === p.id} onClick={() => setPayment(p.id)}>
+                    {p.icon}
+                    <span>{p.label}</span>
+                  </Choice>
+                ))}
+              </div>
+              {payment === "momo" && (
+                <div className={styles.cardFields}>
+                  <label className={styles.field}>
+                    <span>Network</span>
+                    <select name="momoNetwork" defaultValue={MOMO_NETWORKS[0]}>
+                      {MOMO_NETWORKS.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <p className={styles.codNote}>You&apos;ll get a prompt on the phone number above to approve the payment.</p>
                 </div>
+              )}
+              {payment === "card" && (
+                <p className={styles.codNote}>
+                  You&apos;ll enter your card on our payment partner&apos;s secure page — we never see or store card numbers.
+                </p>
+              )}
+              {payment === "cod" && (
+                <p className={styles.codNote}>Pay with cash or MoMo when you collect or when your order arrives.</p>
+              )}
+              {payment === "bank" && (
+                <p className={styles.codNote}>We&apos;ll send our bank details by SMS. Your order is confirmed once the transfer lands.</p>
+              )}
+            </section>
 
-                <div className={styles.paymentGrid} role="radiogroup" aria-label="Payment method">
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={payment === "cod"}
-                    className={[
-                      styles.payOption,
-                      payment === "cod" ? styles.payOptionActive : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                    onClick={() => setPayment("cod")}
-                  >
-                    <Banknote size={28} strokeWidth={1.5} aria-hidden />
-                    <span>Cash on Delivery</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={payment === "momo"}
-                    className={[
-                      styles.payOption,
-                      payment === "momo" ? styles.payOptionActive : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                    onClick={() => setPayment("momo")}
-                  >
-                    <span className={styles.momoMark} aria-hidden>
-                      MoMo
-                    </span>
-                    <span>Mobile Money</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={payment === "card"}
-                    className={[
-                      styles.payOption,
-                      payment === "card" ? styles.payOptionActive : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                    onClick={() => setPayment("card")}
-                  >
-                    <CreditCard size={28} strokeWidth={1.5} aria-hidden />
-                    <span>Debit / Credit Card</span>
-                  </button>
-                </div>
+            <section className={styles.card}>
+              <div className={styles.heading}>
+                <h2>Additional information</h2>
+              </div>
+              <div className={styles.formBody}>
+                <label className={styles.field}>
+                  <span>
+                    Order notes <em>(Optional)</em>
+                  </span>
+                  <textarea name="notes" rows={3} maxLength={500} placeholder="Preferred colour, delivery time, etc." />
+                </label>
+              </div>
+            </section>
+          </div>
 
-                {payment === "card" && (
-                  <div className={styles.cardFields}>
-                    <label className={styles.field}>
-                      <span>Name on Card</span>
-                      <input
-                        type="text"
-                        name="cardName"
-                        placeholder="Name on Card"
-                        required={payment === "card"}
-                        autoComplete="cc-name"
-                      />
-                    </label>
-                    <label className={styles.field}>
-                      <span>Card Number</span>
-                      <input
-                        type="text"
-                        name="cardNumber"
-                        placeholder="Card Number"
-                        inputMode="numeric"
-                        required={payment === "card"}
-                        autoComplete="cc-number"
-                      />
-                    </label>
-                    <div className={styles.row2}>
-                      <label className={styles.field}>
-                        <span>Expire Date</span>
-                        <input
-                          type="text"
-                          name="cardExpiry"
-                          placeholder="DD/YY"
-                          required={payment === "card"}
-                          autoComplete="cc-exp"
-                        />
-                      </label>
-                      <label className={styles.field}>
-                        <span>CVC</span>
-                        <input
-                          type="text"
-                          name="cardCvc"
-                          placeholder="CVC"
-                          inputMode="numeric"
-                          required={payment === "card"}
-                          autoComplete="cc-csc"
-                        />
-                      </label>
+          <aside className={styles.sidebar}>
+            <div className={styles.summary}>
+              <div className={styles.heading}>
+                <h2>Order summary</h2>
+              </div>
+              <div className={styles.summaryBody}>
+                {!hydrated ? null : lines.length === 0 ? (
+                  <p className={styles.emptySummary}>
+                    Your cart is empty. <Link href="/shop">Browse shop</Link>
+                  </p>
+                ) : (
+                  <ul className={styles.summaryItems}>
+                    {lines.map((l) => (
+                      <li key={l.key} className={styles.summaryItem}>
+                        <div className={styles.summaryThumb}>
+                          <Image src={l.image} alt="" width={64} height={64} className={styles.summaryImg} />
+                        </div>
+                        <div className={styles.summaryMeta}>
+                          <p>{l.name}</p>
+                          <span>
+                            {l.variantLabel}
+                            {l.color ? ` · ${l.color}` : ""} — {l.quantity} × {formatGHS(l.unitPrice)}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className={styles.totalsRows}>
+                  <div className={styles.totalsRow}>
+                    <span>Sub-total</span>
+                    <span className={styles.totalsValue}>{formatGHS(totals.subtotal)}</span>
+                  </div>
+                  {totals.discount > 0 && (
+                    <div className={styles.totalsRow}>
+                      <span>Discount ({coupon?.code})</span>
+                      <span className={styles.totalsValue}>−{formatGHS(totals.discount)}</span>
                     </div>
+                  )}
+                  <div className={styles.totalsRow}>
+                    <span>{method === "pickup" ? "Pickup" : "Delivery"}</span>
+                    <span className={styles.totalsValue}>{totals.deliveryFee ? formatGHS(totals.deliveryFee) : "Free"}</span>
                   </div>
-                )}
+                </div>
+                <div className={styles.totalsDivider} />
+                <div className={styles.totalsTotal}>
+                  <span>Total</span>
+                  <span>{formatGHS(totals.total)}</span>
+                </div>
 
-                {payment === "momo" && (
-                  <div className={styles.cardFields}>
-                    <label className={styles.field}>
-                      <span>Mobile Money Number</span>
-                      <input
-                        type="tel"
-                        name="momoNumber"
-                        placeholder="e.g. 057 227 3425"
-                        required={payment === "momo"}
-                      />
-                    </label>
-                    <label className={styles.field}>
-                      <span>Network</span>
-                      <select name="momoNetwork" required={payment === "momo"}>
-                        <option value="mtn">MTN MoMo</option>
-                        <option value="vodafone">Telecel Cash</option>
-                        <option value="airteltigo">AirtelTigo Money</option>
-                      </select>
-                    </label>
-                  </div>
-                )}
-
-                {payment === "cod" && (
-                  <p className={styles.codNote}>
-                    Pay with cash when your order arrives at Sel Filling
-                    Station, UPSA — or on delivery.
+                {error && (
+                  <p role="alert" style={{ color: "var(--danger-500)", fontSize: 14, marginTop: 12 }}>
+                    {error.message}
                   </p>
                 )}
-              </section>
 
-              <section className={styles.card}>
-                <div className={styles.heading}>
-                  <h2>Additional Information</h2>
-                </div>
-                <div className={styles.formBody}>
-                  <label className={styles.field}>
-                    <span>
-                      Order Notes <em>(Optional)</em>
-                    </span>
-                    <textarea
-                      name="notes"
-                      rows={4}
-                      placeholder="Notes about your order, e.g. special notes for delivery"
-                    />
-                  </label>
-                </div>
-              </section>
-            </div>
-
-            <aside className={styles.sidebar}>
-              <div className={styles.summary}>
-                <div className={styles.heading}>
-                  <h2>Order Summary</h2>
-                </div>
-
-                <div className={styles.summaryBody}>
-                  {items.length === 0 ? (
-                    <p className={styles.emptySummary}>
-                      Your cart is empty.{" "}
-                      <Link href="/shop">Browse shop</Link>
-                    </p>
-                  ) : (
-                    <ul className={styles.summaryItems}>
-                      {items.map((item) => (
-                        <li key={item.id} className={styles.summaryItem}>
-                          <div className={styles.summaryThumb}>
-                            <Image
-                              src={item.image}
-                              alt=""
-                              width={64}
-                              height={64}
-                              className={styles.summaryImg}
-                            />
-                          </div>
-                          <div className={styles.summaryMeta}>
-                            <p>{truncate(item.title)}</p>
-                            <span>
-                              {item.quantity} × {formatPrice(item.price)}
-                            </span>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className={styles.totalsRows}>
-                    <div className={styles.totalsRow}>
-                      <span>Sub-total</span>
-                      <span className={styles.totalsValue}>
-                        {formatPrice(subtotal)}
-                      </span>
-                    </div>
-                    <div className={styles.totalsRow}>
-                      <span>Shipping</span>
-                      <span className={styles.totalsValue}>Free</span>
-                    </div>
-                    <div className={styles.totalsRow}>
-                      <span>Discount</span>
-                      <span className={styles.totalsValue}>
-                        {formatPrice(discount)}
-                      </span>
-                    </div>
-                    <div className={styles.totalsRow}>
-                      <span>Tax</span>
-                      <span className={styles.totalsValue}>
-                        {formatPrice(tax)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={styles.totalsDivider} />
-
-                  <div className={styles.totalsTotal}>
-                    <span>Total</span>
-                    <span>{formatPrice(total)} GHS</span>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className={styles.placeOrder}
-                    disabled={items.length === 0}
-                  >
-                    Place order
-                    <ArrowRight size={24} strokeWidth={2} aria-hidden />
-                  </button>
-                </div>
+                <button type="submit" className={styles.placeOrder} disabled={!hydrated || lines.length === 0 || pending}>
+                  {pending ? "Placing order…" : "Place order"}
+                  <ArrowRight size={24} strokeWidth={2} aria-hidden />
+                </button>
               </div>
-            </aside>
-          </form>
+            </div>
+          </aside>
+        </form>
       </div>
     </div>
   );
