@@ -173,6 +173,19 @@
   transform-origin: 50% 100%;
 }
 
+/* A photo cropped at its right and bottom edges sits low in the slide's corner. */
+.slide[data-corner] .product {
+  margin: -24px -56px -48px -40px;
+}
+
+.slide[data-corner] .product img {
+  inset: auto 0 0 auto;
+  width: 118%;
+  height: auto;
+  max-width: none;
+  transform: translateY(12%);
+}
+
 .off {
   position: absolute;
   top: 22px;
@@ -387,6 +400,22 @@
   .slide[data-rise] .product img {
     object-position: 50% 50%;
     transform: none;
+  }
+
+  .slide[data-corner] .product {
+    margin: -18px -20px 0;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+
+  .slide[data-corner] .product img {
+    width: 112%;
+    transform: translateY(8%);
+  }
+
+  /* the PS5 photo ends in a straight cut; fade it out */
+  .slide[data-rise] .product {
+    mask-image: linear-gradient(#000 70%, transparent 96%);
   }
 
   .slide[data-wide] .product img {
