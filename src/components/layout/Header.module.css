@@ -1,8 +1,12 @@
 /* Header: 08 promo strip, 09 logo row (white), 10 category menu with icons. */
+/* Sticky: on scroll only the promo strip slides away; logo row and category menu stay pinned. */
 .header {
-  position: relative;
+  --strip-h: 36px;
+  position: sticky;
+  top: calc(-1 * var(--strip-h));
   z-index: 50;
   background: #ffffff;
+  box-shadow: 0 8px 18px -18px rgba(4, 25, 44, 0.5);
 }
 
 /* promo strip (08) */
@@ -10,10 +14,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
   gap: 14px;
-  min-height: 36px;
-  padding: 4px 16px;
+  height: var(--strip-h);
+  padding: 0 16px;
+  overflow: hidden;
+  white-space: nowrap;
   background: var(--ink);
   color: #ffffff;
   font-size: 12.5px;
