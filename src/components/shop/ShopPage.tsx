@@ -1,109 +1,70 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Home,
-  LayoutGrid,
-  Rows3,
-  Search,
-  ShoppingCart,
-  X,
-} from "lucide-react";
-import { ProductCard } from "@/components/home/ProductCard";
-import {
-  PAGE_SIZE,
-  pricePresets,
-  shopBrands,
-  shopCategories,
-  shopProducts,
-  shopTags,
-} from "@/data/shop";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowRight, ChevronLeft, ChevronRight, Home, LayoutGrid, Rows3, Search, X } from "lucide-react";
+import { ProductCard } from "@/components/product/ProductCard";
+import { formatGHS } from "@/lib/money";
+import { CATEGORIES, CONDITIONS, type ProductCardDTO } from "@/lib/types";
+import { PRICE_PRESETS, SORTS, type ShopParams } from "./params";
 import styles from "./ShopPage.module.css";
 
-type SortKey = "popular" | "price-asc" | "price-desc" | "name";
-type LayoutMode = "grid" | "list";
+type Props = {
+  params: ShopParams;
+  items: ProductCardDTO[];
+  total: number;
+  pageSize: number;
+  brands: string[];
+  categoryCounts: Record<string, number>;
+  spotlight?: ProductCardDTO;
+};
 
-export function ShopPage() {
-  const searchParams = useSearchParams();
-  const [category, setCategory] = useState<string>("Electronics Devices");
-  const [pricePreset, setPricePreset] = useState("all");
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [brands, setBrands] = useState<string[]>([]);
-  const [activeTag, setActiveTag] = useState("");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortKey>("popular");
-  const [page, setPage] = useState(1);
-  const [layout, setLayout] = useState<LayoutMode>("grid");
+/** Serialises filter state into the URL; the server renders the results. */
+function toQuery(p: ShopParams): string {
+  const sp = new URLSearchParams();
+  if (p.q) sp.set("q", p.q);
+  if (p.category) sp.set("category", p.category);
+  if (p.brand.length) sp.set("brand", p.brand.join(","));
+  if (p.condition.length) sp.set("condition", p.condition.join(","));
+  if (p.price !== "all") sp.set("price", p.price);
+  if (p.deals) sp.set("deals", "1");
+  if (p.sort !== "featured") sp.set("sort", p.sort);
+  if (p.page > 1) sp.set("page", String(p.page));
+  const s = sp.toString();
+  return s ? `?${s}` : "";
+}
 
-  useEffect(() => {
-    const q = searchParams.get("q");
-    if (q) setQuery(q);
-  }, [searchParams]);
+export function ShopPage({ params, items, total, pageSize, brands, categoryCounts, spotlight }: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [pending, startTransition] = useTransition();
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
+  const [q, setQ] = useState(params.q);
 
-  const preset = pricePresets.find((p) => p.id === pricePreset) ?? pricePresets[0];
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const categoryName = CATEGORIES.find((c) => c.slug === params.category)?.name;
 
-  const filtered = useMemo(() => {
-    const min = minPrice ? Number(minPrice) : preset.min;
-    const max = maxPrice ? Number(maxPrice) : preset.max;
-    const q = query.trim().toLowerCase();
-
-    let items = shopProducts.filter((product) => {
-      const inCategory =
-        category === "Electronics Devices" || product.category === category;
-      const inPrice = product.price >= min && product.price <= max;
-      const inBrand = brands.length === 0 || brands.includes(product.brand);
-      const inQuery =
-        !q ||
-        product.title.toLowerCase().includes(q) ||
-        product.brand.toLowerCase().includes(q);
-
-      return inCategory && inPrice && inBrand && inQuery;
-    });
-
-    if (activeTag) {
-      const tagged = items.filter((p) => p.tags.includes(activeTag));
-      if (tagged.length > 0) items = tagged;
-    }
-
-    if (sort === "price-asc") items = [...items].sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") items = [...items].sort((a, b) => b.price - a.price);
-    if (sort === "name") items = [...items].sort((a, b) => a.title.localeCompare(b.title));
-
-    return items;
-  }, [activeTag, brands, category, maxPrice, minPrice, preset.max, preset.min, query, sort]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-
-  const activeFilters = [
-    category !== "Electronics Devices" ? category : null,
-    pricePreset !== "all" ? preset.label : null,
-    ...brands,
-    activeTag || null,
-  ].filter(Boolean) as string[];
-
-  function toggleBrand(brand: string) {
-    setBrands((current) =>
-      current.includes(brand) ? current.filter((b) => b !== brand) : [...current, brand],
-    );
-    setPage(1);
+  function update(patch: Partial<ShopParams>) {
+    const next = { ...params, page: 1, ...patch };
+    startTransition(() => router.replace(`${pathname}${toQuery(next)}`, { scroll: false }));
   }
+  const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
-  function clearFilter(value: string) {
-    if (value === category) setCategory("Electronics Devices");
-    else if (value === preset.label) setPricePreset("all");
-    else if (value === activeTag) setActiveTag("");
-    else setBrands((current) => current.filter((b) => b !== value));
-    setPage(1);
-  }
+  const chips: { label: string; clear: Partial<ShopParams> }[] = [
+    ...(params.q ? [{ label: `“${params.q}”`, clear: { q: "" } }] : []),
+    ...(categoryName ? [{ label: categoryName, clear: { category: undefined } }] : []),
+    ...(params.deals ? [{ label: "On sale", clear: { deals: false } }] : []),
+    ...(params.price !== "all"
+      ? [{ label: PRICE_PRESETS.find((p) => p.id === params.price)?.label ?? "", clear: { price: "all" } }]
+      : []),
+    ...params.brand.map((b) => ({ label: b, clear: { brand: params.brand.filter((x) => x !== b) } })),
+    ...params.condition.map((c) => ({
+      label: CONDITIONS[c],
+      clear: { condition: params.condition.filter((x) => x !== c) },
+    })),
+  ];
 
   return (
     <div className={styles.page}>
@@ -117,10 +78,12 @@ export function ShopPage() {
           <Link href="/shop" className={styles.crumb}>
             Shop
           </Link>
-          <ChevronRight size={12} />
-          <span className={styles.crumb}>Shop Grid</span>
-          <ChevronRight size={12} />
-          <span className={styles.crumbActive}>{category}</span>
+          {categoryName && (
+            <>
+              <ChevronRight size={12} />
+              <span className={styles.crumbActive}>{categoryName}</span>
+            </>
+          )}
         </div>
       </nav>
 
@@ -129,191 +92,115 @@ export function ShopPage() {
           <section className={styles.filterBlock}>
             <h2>Category</h2>
             <div className={styles.radioList}>
-              {shopCategories.map((name) => (
-                <label key={name} className={styles.radioItem}>
+              <label className={styles.radioItem}>
+                <input type="radio" name="category" checked={!params.category} onChange={() => update({ category: undefined })} />
+                <span>All products</span>
+              </label>
+              {CATEGORIES.map((c) => (
+                <label key={c.slug} className={styles.radioItem}>
                   <input
                     type="radio"
                     name="category"
-                    checked={category === name}
-                    onChange={() => {
-                      setCategory(name);
-                      setPage(1);
-                    }}
+                    checked={params.category === c.slug}
+                    onChange={() => update({ category: c.slug })}
                   />
-                  <span>{name}</span>
+                  <span>
+                    {c.name} <small>({categoryCounts[c.slug] ?? 0})</small>
+                  </span>
                 </label>
               ))}
             </div>
           </section>
 
           <section className={styles.filterBlock}>
-            <h2>Price Range</h2>
-            <div className={styles.rangeTrack} aria-hidden>
-              <span className={styles.rangeFill} />
-              <span className={styles.rangeThumb} style={{ left: "14%" }} />
-              <span className={styles.rangeThumb} style={{ left: "62%" }} />
+            <h2>Condition</h2>
+            <div className={styles.brandGrid}>
+              {(Object.keys(CONDITIONS) as (keyof typeof CONDITIONS)[]).map((c) => (
+                <label key={c} className={styles.checkItem}>
+                  <input
+                    type="checkbox"
+                    checked={params.condition.includes(c)}
+                    onChange={() => update({ condition: toggle(params.condition, c) as typeof params.condition })}
+                  />
+                  <span>{CONDITIONS[c]}</span>
+                </label>
+              ))}
+              <label className={styles.checkItem}>
+                <input type="checkbox" checked={params.deals} onChange={() => update({ deals: !params.deals })} />
+                <span>On sale</span>
+              </label>
             </div>
-            <div className={styles.priceInputs}>
-              <input
-                type="number"
-                placeholder="Min price"
-                value={minPrice}
-                onChange={(e) => {
-                  setMinPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <input
-                type="number"
-                placeholder="Max price"
-                value={maxPrice}
-                onChange={(e) => {
-                  setMaxPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-            </div>
-            <label className={styles.priceSelect}>
-              <select
-                value={pricePreset}
-                aria-label="Price range"
-                onChange={(e) => {
-                  setPricePreset(e.target.value);
-                  setMinPrice("");
-                  setMaxPrice("");
-                  setPage(1);
-                }}
-              >
-                {pricePresets.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
           </section>
 
           <section className={styles.filterBlock}>
-            <h2>Popular Brands</h2>
-            <label className={styles.brandSelect}>
-              <select
-                value={brands.length === 1 ? brands[0] : ""}
-                aria-label="Popular brands"
-                onChange={(e) => {
-                  const value = e.target.value;
-                  setBrands(value ? [value] : []);
-                  setPage(1);
-                }}
-              >
-                <option value="">All Brands</option>
-                {shopBrands.map((brand) => (
-                  <option key={brand} value={brand}>
-                    {brand}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <h2>Price Range</h2>
+            <div className={styles.radioList}>
+              {PRICE_PRESETS.map((option) => (
+                <label key={option.id} className={styles.radioItem}>
+                  <input type="radio" name="price" checked={params.price === option.id} onChange={() => update({ price: option.id })} />
+                  <span>{option.label}</span>
+                </label>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.filterBlock}>
+            <h2>Brands</h2>
             <div className={styles.brandGrid}>
-              {shopBrands.map((brand) => (
+              {brands.map((brand) => (
                 <label key={brand} className={styles.checkItem}>
-                  <input
-                    type="checkbox"
-                    checked={brands.includes(brand)}
-                    onChange={() => toggleBrand(brand)}
-                  />
+                  <input type="checkbox" checked={params.brand.includes(brand)} onChange={() => update({ brand: toggle(params.brand, brand) })} />
                   <span>{brand}</span>
                 </label>
               ))}
             </div>
           </section>
 
-          <section className={styles.filterBlock}>
-            <h2>Popular Tag</h2>
-            <div className={styles.tags}>
-              {shopTags.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  className={`${styles.tag} ${activeTag === tag ? styles.tagActive : ""}`}
-                  onClick={() => {
-                    setActiveTag((current) => (current === tag ? "" : tag));
-                    setPage(1);
-                  }}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <aside className={styles.promo}>
-            <div className={styles.promoImage}>
-              <Image
-                src="/images/shop/watch-promo.png"
-                alt=""
-                fill
-                sizes="180px"
-              />
-            </div>
-            <div className={styles.promoLogo}>
-              <Image
-                src="/images/shop/apple-watch-logo.png"
-                alt="Apple Watch Series"
-                width={132}
-                height={51}
-              />
-            </div>
-            <h3>Heavy on Features. Light on Price.</h3>
-            <div className={styles.promoPrice}>
-              <span>Only for:</span>
-              <strong>GH₵2,990</strong>
-            </div>
-            <button type="button" className={styles.promoCart}>
-              <ShoppingCart size={18} />
-              Add to Cart
-            </button>
-            <Link href="/shop" className={styles.promoDetails}>
-              View Details
-              <ArrowRight size={18} />
-            </Link>
-          </aside>
+          {spotlight && (
+            <aside className={styles.promo}>
+              <div className={styles.promoImage}>
+                <Image src={spotlight.image} alt="" fill sizes="180px" />
+              </div>
+              <h3>{spotlight.title}</h3>
+              <div className={styles.promoPrice}>
+                <span>Now only:</span>
+                <strong>{formatGHS(spotlight.price)}</strong>
+              </div>
+              <Link href={`/product/${spotlight.slug}`} className={styles.promoDetails}>
+                View Details
+                <ArrowRight size={18} />
+              </Link>
+            </aside>
+          )}
         </aside>
 
-        <section className={styles.main}>
+        <section className={styles.main} aria-busy={pending}>
           <div className={styles.toolbar}>
             <form
+              action="/shop"
+              method="get"
               className={styles.search}
+              role="search"
               onSubmit={(e) => {
                 e.preventDefault();
-                setPage(1);
+                update({ q: q.trim() });
               }}
             >
-              <input
-                type="search"
-                placeholder="Search for anything..."
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setPage(1);
-                }}
-                aria-label="Search products"
-              />
-              <Search size={20} aria-hidden />
+              <input type="search" name="q" placeholder="Search iPhone 16, MacBook, AirPods…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" />
+              <button type="submit" aria-label="Search" style={{ border: 0, background: "none", display: "grid" }}>
+                <Search size={20} aria-hidden />
+              </button>
             </form>
+
             <div className={styles.toolbarRow}>
               <label className={styles.sort}>
                 <span>Sort by:</span>
-                <select
-                  value={sort}
-                  onChange={(e) => {
-                    setSort(e.target.value as SortKey);
-                    setPage(1);
-                  }}
-                >
-                  <option value="popular">Most Popular</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="name">Name</option>
+                <select value={params.sort} onChange={(e) => update({ sort: e.target.value as ShopParams["sort"] })}>
+                  {SORTS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
                 </select>
               </label>
               <div className={styles.layoutToggle} role="group" aria-label="Product layout">
@@ -341,65 +228,52 @@ export function ShopPage() {
 
           <div className={styles.activeBar}>
             <div className={styles.activeFilters}>
-              <span>Active Filters:</span>
-              {activeFilters.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  className={styles.activeChip}
-                  onClick={() => clearFilter(filter)}
-                >
-                  {filter}
+              {chips.length > 0 && <span>Active Filters:</span>}
+              {chips.map((chip) => (
+                <button key={chip.label} type="button" className={styles.activeChip} onClick={() => update(chip.clear)}>
+                  {chip.label}
                   <X size={14} />
                 </button>
               ))}
+              {chips.length > 1 && (
+                <button type="button" className={styles.activeChip} onClick={() => startTransition(() => router.replace(pathname))}>
+                  Clear all
+                </button>
+              )}
             </div>
-            <p>{filtered.length.toLocaleString("en-GH")} Results found.</p>
+            <p>{total.toLocaleString("en-GH")} results</p>
           </div>
 
-          <div
-            className={`${styles.grid} ${layout === "list" ? styles.gridList : styles.gridCols}`}
-          >
-            {pageItems.map((product) => (
+          <div className={`${styles.grid} ${layout === "list" ? styles.gridList : styles.gridCols}`} style={{ opacity: pending ? 0.6 : 1 }}>
+            {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
-          {pageItems.length === 0 && (
-            <p className={styles.empty}>No products match these filters.</p>
+          {items.length === 0 && (
+            <p className={styles.empty}>
+              No products match these filters. Can&apos;t find it? Call us — we source on request.
+            </p>
           )}
 
-          <div className={styles.pagination}>
-            <button
-              type="button"
-              aria-label="Previous page"
-              disabled={currentPage <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            {Array.from({ length: totalPages }).map((_, index) => {
-              const n = index + 1;
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  className={n === currentPage ? styles.pageActive : undefined}
-                  onClick={() => setPage(n)}
-                >
-                  {String(n).padStart(2, "0")}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              aria-label="Next page"
-              disabled={currentPage >= totalPages}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          {totalPages > 1 && (
+            <div className={styles.pagination}>
+              <button type="button" aria-label="Previous page" disabled={params.page <= 1} onClick={() => update({ page: params.page - 1 })}>
+                <ChevronLeft size={18} />
+              </button>
+              {Array.from({ length: totalPages }).map((_, index) => {
+                const n = index + 1;
+                return (
+                  <button key={n} type="button" className={n === params.page ? styles.pageActive : undefined} onClick={() => update({ page: n })}>
+                    {String(n).padStart(2, "0")}
+                  </button>
+                );
+              })}
+              <button type="button" aria-label="Next page" disabled={params.page >= totalPages} onClick={() => update({ page: params.page + 1 })}>
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </div>
