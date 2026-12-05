@@ -127,12 +127,28 @@ function Flags() {
   );
 }
 
+/** Big "40% OFF" mark on the blue. The number is the product's live discount (sale price vs
+    regular price), so it follows whatever price is set for the product. */
+function OffMark({ off }: { off: number }) {
+  const digits = String(off);
+  return (
+    <span className={styles.offMark} role="img" aria-label={`${off}% off`}>
+      {digits.slice(0, -1)}
+      <span className={styles.offLast}>
+        <span>{digits.slice(-1)}</span>
+        <sup>%</sup>
+        <small>OFF</small>
+      </span>
+    </span>
+  );
+}
+
 /** Products grouped as in design 05, optionally with the % off sticker. */
 function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
   const { product, extras } = deal;
   const off = percentOff(product.price, product.originalPrice);
   return (
-    <div className={styles.spotArt}>
+    <div className={styles.spotArt} data-look={sticker ? "split" : undefined}>
       <div className={styles.spotStage}>
         {extras[0] && (
           <Image
@@ -160,13 +176,7 @@ function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
           />
         )}
       </div>
-      {sticker && (
-        <span className={styles.sticker}>
-          {off ? `${off}%` : "Hot"}
-          <br />
-          {off ? "off" : "deal"}
-        </span>
-      )}
+      {sticker && off ? <OffMark off={off} /> : null}
     </div>
   );
 }
