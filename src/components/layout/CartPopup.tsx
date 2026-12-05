@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShoppingCart, X } from "lucide-react";
+import { ArrowRight, ShoppingBag, X } from "lucide-react";
 import { cartCount, cartSubtotal, useCart } from "@/features/cart/store";
 import { useHydrated } from "@/features/hydration";
 import { formatGHS as formatPrice } from "@/lib/money";
@@ -184,7 +184,7 @@ export function CartPopup({ stacked = false }: { stacked?: boolean }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <ShoppingCart size={stacked ? 22 : 26} strokeWidth={stacked ? 1.8 : 1.6} aria-hidden />
+        <ShoppingBag size={stacked ? 22 : 26} strokeWidth={stacked ? 1.8 : 1.6} aria-hidden />
         {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
         {stacked ? <span className={styles.stackLabel}>Cart</span> : <span className={styles.triggerLabel}>Cart</span>}
       </button>
