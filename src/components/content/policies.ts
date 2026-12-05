@@ -16,8 +16,8 @@ export const POLICIES: Policy[] = [
       {
         heading: "Warranty",
         body: [
-          "Brand-new devices carry a 12-month warranty against manufacturing faults. Where the manufacturer's warranty is longer, that applies.",
-          "UK used and refurbished devices carry a 3-month warranty covering battery, display, charging and core functions. Accessories carry 6 months.",
+          "Every product carries a 1-year warranty: brand new, UK used and refurbished devices, and accessories. Where the manufacturer's warranty is longer, that applies.",
+          "On UK used and refurbished devices it covers battery, display, charging and core functions.",
           "Warranty does not cover physical or liquid damage, unauthorised repairs, or software modified by third parties.",
         ],
       },
