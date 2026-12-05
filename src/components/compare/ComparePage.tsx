@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Heart, Home, ShoppingCart, Star, X } from "lucide-react";
+import { ChevronRight, Heart, Home, ShoppingBag, Star, X } from "lucide-react";
 import { api } from "@/features/api";
 import { useCompare } from "@/features/compare/store";
 import { useHydrated } from "@/features/hydration";
@@ -49,8 +49,8 @@ function ProductHeader({ entry }: { entry: Entry }) {
           disabled={!card.inStock}
           onClick={() => actions.addToCart()}
         >
-          Add to cart
-          <ShoppingCart size={20} strokeWidth={1.75} aria-hidden />
+          Add to bag
+          <ShoppingBag size={20} strokeWidth={1.75} aria-hidden />
         </button>
         <button
           type="button"
