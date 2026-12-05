@@ -143,6 +143,9 @@ function OffMark({ off }: { off: number }) {
   );
 }
 
+/** Drops a photo by its empty space underneath so the product stands on the card's edge. */
+const foot = (share: number) => ({ "--foot": `${(share * 100).toFixed(1)}%` }) as React.CSSProperties;
+
 /** Products grouped as in design 05 (or one group photo), optionally with the % off sticker. */
 function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
   const { product, extras, photo } = deal;
@@ -165,6 +168,7 @@ function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
             width={420}
             height={420}
             className={styles.spotH}
+            style={foot(extras[0].foot)}
           />
         )}
         <Image
@@ -173,6 +177,7 @@ function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
           width={480}
           height={480}
           className={styles.spotP}
+          style={foot(deal.productFoot)}
         />
         {extras[1] && (
           <Image
@@ -181,6 +186,7 @@ function Art({ deal, sticker = true }: { deal: Deal; sticker?: boolean }) {
             width={300}
             height={300}
             className={styles.spotE}
+            style={foot(extras[1].foot)}
           />
         )}
       </div>
