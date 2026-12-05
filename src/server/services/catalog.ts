@@ -92,8 +92,8 @@ export async function homeCollections() {
   return {
     deals: cards(inStock.filter((p) => p.variants.some((v) => v.compareAtPrice)), 9),
     featured: cards(inStock.filter((p) => p.featured), 8),
-    newArrivals: cards([...inStock].sort(SORTERS.newest), 6),
-    bestSellers: cards([...inStock].sort((a, b) => (sold.get(b.id) ?? 0) - (sold.get(a.id) ?? 0)), 6),
+    newArrivals: cards([...inStock].sort(SORTERS.newest), 8),
+    bestSellers: cards([...inStock].sort((a, b) => (sold.get(b.id) ?? 0) - (sold.get(a.id) ?? 0)), 8),
     topRated: cards([...inStock].sort(SORTERS.rating), 6),
     accessories: cards(inStock.filter((p) => ["accessories", "audio", "wearables"].includes(p.category)), 8),
     categoryCounts: active.reduce<Record<string, number>>((acc, p) => {
