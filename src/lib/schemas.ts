@@ -125,7 +125,7 @@ export const productInput = z.object({
   description: z.string().trim().max(4000).default(""),
   // Local paths only until remote image hosting is integrated (next/image allow-list).
   images: z
-    .array(z.string().trim().regex(/^\/[\w\-./]+$/, "Use an image path like /images/catalog/x.png"))
+    .array(z.string().trim().regex(/^\/[\w\-./]+$/, "Use an image path like /images/products/x.png"))
     .min(1, "Add at least one image")
     .max(8),
   colors: z.array(z.string().trim().min(1).max(30)).max(12).default([]),
