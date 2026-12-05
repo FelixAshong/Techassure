@@ -110,7 +110,9 @@
   border: 1px solid var(--line);
   background: #ffffff;
   color: var(--ink);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .railNav button:hover {
@@ -214,7 +216,13 @@
   display: grid;
   gap: 18px;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
 }
 
 .brandRow {
@@ -284,119 +292,151 @@
   }
 }
 
-/* flash + new arrivals */
+/* flash + new arrivals: design 02 "Floor & Reflection". Each card is a small room: a back wall,
+   a floor 90px deep, and the product standing on the floor with a faint mirror image. */
 .banners {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
 }
 
 .flash,
 .newArr {
   position: relative;
-  min-height: 200px;
-  padding: 30px;
-  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px;
+  min-height: 340px;
+  padding: 0 30px;
+  border-radius: 20px;
   overflow: hidden;
 }
 
 .flash {
   color: #ffffff;
-  background: linear-gradient(110deg, #041526, #0b3b63 60%, var(--ocean));
-}
-
-.flash h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 30px;
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.flash h2 svg {
-  color: var(--cyan-hi);
-}
-
-.flash p,
-.newArr p {
-  position: relative;
-  z-index: 1;
-  max-width: 24ch;
-  margin: 6px 0 18px;
-}
-
-.flash p {
-  opacity: 0.85;
-}
-
-.flash img {
-  position: absolute;
-  right: 4%;
-  bottom: -6%;
-  width: 40%;
-  height: auto;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+  background: linear-gradient(
+    0deg,
+    #0a2d57 0,
+    #165596 90px,
+    #0d3b70 90px,
+    #0a2f5c 100%
+  );
 }
 
 .newArr {
-  background: linear-gradient(110deg, #eef8fd, #ddf1fb);
+  background: linear-gradient(
+    0deg,
+    #eef2f6 0,
+    #d9e2ec 90px,
+    #e9eef4 90px,
+    #f4f7fa 100%
+  );
 }
 
-.newArr h2 {
+.offerCopy {
+  align-self: start;
+  padding: 32px 0 110px;
+}
+
+.offerCopy h2 {
+  margin: 6px 0 8px;
   font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.offerCopy p {
+  max-width: 28ch;
+  font-size: 15px;
+}
+
+.offerCopy .btn {
+  margin-top: 18px;
+}
+
+.offerKick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.offerMark {
+  flex: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.flash .offerKick {
+  color: #7fd6ff;
+}
+
+.flash p {
+  opacity: 0.8;
+}
+
+.newArr .offerKick {
+  color: var(--ocean);
 }
 
 .newArr p {
   color: var(--mute);
 }
 
-.newArr img {
-  position: absolute;
-  right: -2%;
-  bottom: -12%;
-  width: 42%;
-  height: auto;
-  transform: rotate(-14deg);
-  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.25));
-}
-
-.tag {
-  position: absolute;
-  right: 38%;
-  top: 22px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, var(--ocean-2), var(--ocean));
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  transform: rotate(-12deg);
-}
-
-.pill {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 18px;
-  border-radius: 999px;
+.offerCopy .btnLight {
   background: #ffffff;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
 }
 
-.pillDark {
+.offerCopy .btnInk {
   background: var(--ink);
   color: #ffffff;
+}
+
+/* The floor line sits 90px above the card's bottom. The photo's bottom edge is
+   on that line, then moved down by its empty margin (--foot) so the product itself touches it. */
+/* --shot is the product's own height; the photo is scaled up by its --fill to get there. */
+.room {
+  --shot: 230px;
+  position: relative;
+  align-self: stretch;
+  width: 340px;
+}
+
+.room::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 82px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+}
+
+.room img {
+  position: absolute;
+  left: 50%;
+  width: min(calc(var(--shot) / var(--fill)), 100%);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.roomP {
+  z-index: 1;
+  bottom: 90px;
+  transform: translateX(-50%) translateY(var(--foot));
+}
+
+.roomR {
+  top: calc(100% - 90px);
+  opacity: 0.22;
+  transform: translateX(-50%) translateY(calc(var(--foot) * -1)) scaleY(-1);
+  mask-image: linear-gradient(to top, #000 0%, transparent 35%);
 }
 
 /* ideas */
@@ -413,27 +453,33 @@
   overflow: hidden;
   color: #ffffff;
   /* The blue of the shop's Instagram flyers: teal glow fading to deep navy-violet. */
-  background: radial-gradient(120% 95% at 50% 30%, #1ba6cc 0%, #1670ad 38%, #233f8a 66%, #2a2a6e 100%);
+  background: radial-gradient(
+    120% 95% at 50% 30%,
+    #1ba6cc 0%,
+    #1670ad 38%,
+    #233f8a 66%,
+    #2a2a6e 100%
+  );
 }
 
 .ideaArt {
   position: absolute;
-  inset: 8% 6% 30%;
+  inset: 4% 4% 24%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .ideaArt img {
-  width: 62%;
+  width: 78%;
   height: auto;
   filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6));
   transition: transform 0.3s ease;
 }
 
 .ideaArt img + img {
-  width: 44%;
-  margin-left: -22%;
+  width: 54%;
+  margin-left: -28%;
   transform: translateY(18%);
 }
 
@@ -818,7 +864,12 @@
   border-radius: 18px;
   overflow: hidden;
   color: #ffffff;
-  background: linear-gradient(100deg, #06325a 0%, var(--ocean) 55%, #22b4ee 100%);
+  background: linear-gradient(
+    100deg,
+    #06325a 0%,
+    var(--ocean) 55%,
+    #22b4ee 100%
+  );
 }
 
 .promoCopy {
@@ -853,10 +904,24 @@
   filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.45));
 }
 
-.fan img:nth-child(1) { left: 6%; transform: rotate(-18deg); }
-.fan img:nth-child(2) { left: 24%; transform: rotate(-6deg); z-index: 2; }
-.fan img:nth-child(3) { left: 42%; transform: rotate(6deg); z-index: 3; }
-.fan img:nth-child(4) { left: 60%; transform: rotate(18deg); }
+.fan img:nth-child(1) {
+  left: 6%;
+  transform: rotate(-18deg);
+}
+.fan img:nth-child(2) {
+  left: 24%;
+  transform: rotate(-6deg);
+  z-index: 2;
+}
+.fan img:nth-child(3) {
+  left: 42%;
+  transform: rotate(6deg);
+  z-index: 3;
+}
+.fan img:nth-child(4) {
+  left: 60%;
+  transform: rotate(18deg);
+}
 
 .script {
   padding-right: 24px;
@@ -868,79 +933,46 @@
   opacity: 0.95;
 }
 
-/* exclusive deals + newsletter */
-.pair {
+/* sign-up band + live deals strip */
+.signup {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.exclusive {
-  display: flex;
+  gap: 30px;
   align-items: center;
-  gap: 22px;
-  padding: 30px;
-  border-radius: 22px;
+  padding: 34px 40px;
+  border-radius: 20px 20px 0 0;
   color: #ffffff;
-  background: linear-gradient(120deg, var(--plum), var(--indigo));
+  background: linear-gradient(110deg, #073f6b, #0e7fc0 60%, #1aa3e0);
 }
 
-.gift {
-  flex: none;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #ffffff;
-  color: var(--plum);
+.signup:only-child {
+  border-radius: 20px;
 }
 
-.exclusive h2 {
-  font-size: 26px;
+.signup h2 {
+  font-size: 32px;
   font-weight: 800;
   line-height: 1.1;
 }
 
-.exclusive p {
-  margin: 6px 0 14px;
-  font-size: 14px;
+.signup p {
+  margin-top: 6px;
+  font-size: 15px;
   opacity: 0.85;
 }
 
-.exclusive a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #111111;
-  font-size: 14px;
+.signup .signupKick {
+  margin: 0 0 6px;
+  color: #bfe9ff;
+  font-size: 13px;
   font-weight: 700;
-}
-
-.news {
-  padding: 30px;
-  border-radius: 22px;
-  background: var(--soft);
-}
-
-.news h2 {
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.news > p {
-  margin: 6px 0 16px;
-  color: var(--mute);
-  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 1;
 }
 
 .newsForm {
   display: flex;
-  max-width: 440px;
-  border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
@@ -949,13 +981,14 @@
 .newsForm input {
   flex: 1;
   min-width: 0;
-  padding: 0 14px;
+  padding: 0 16px;
+  color: var(--ink);
   outline: none;
 }
 
 .newsForm button {
-  padding: 13px 20px;
-  background: var(--ocean);
+  padding: 14px 24px;
+  background: #0d1324;
   color: #ffffff;
   font-weight: 700;
 }
@@ -964,21 +997,121 @@
   opacity: 0.7;
 }
 
-.newsStatus {
+.signup .newsStatus {
   margin-top: 10px;
   font-size: 13px;
+  font-weight: 600;
+  opacity: 1;
 }
 
 .newsStatus:empty {
   display: none;
 }
 
-.newsStatus[data-tone="ok"] {
-  color: #0f7b53;
+.signup .follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+  color: #dceffc;
+  font-size: 13px;
+  opacity: 1;
 }
 
-.newsStatus[data-tone="err"] {
-  color: var(--danger-500);
+.follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.follow a:hover {
+  text-decoration: underline;
+}
+
+.dealStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1.5px solid #e3e7ee;
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+
+.dealChip {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 10px 6px 6px;
+  border-radius: 12px;
+  background: #f2f5f8;
+}
+
+.dealChip:hover {
+  background: #e8eef4;
+}
+
+.dealChip img {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dealChip span {
+  display: grid;
+  min-width: 0;
+}
+
+.dealChip b {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.dealChip small {
+  color: #0e7fc0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dealChip s {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.dealChip em {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fde8e8;
+  color: #d4262c;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.allDeals {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  color: #0e7fc0;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* responsive */
@@ -999,8 +1132,16 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  .dealStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .allDeals {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
   .banners,
-  .pair,
   .spot,
   .promo {
     grid-template-columns: 1fr;
@@ -1030,14 +1171,34 @@
     left: 50%;
     transform: translateX(-50%);
   }
-
-  .flash img,
-  .newArr img {
-    opacity: 0.35;
-  }
 }
 
 @media (max-width: 640px) {
+  .ideaArt {
+    inset: 4% 4% 34%;
+  }
+
+  .flash,
+  .newArr {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 0 20px;
+  }
+
+  .offerCopy {
+    padding: 24px 0 0;
+  }
+
+  .offerCopy h2 {
+    font-size: 24px;
+  }
+
+  .room {
+    width: 100%;
+    --shot: 180px;
+    height: 290px;
+  }
+
   /* Long rows (Best Deals has 12) show their first six on phones: three rows, not six. */
   .grid > :nth-child(n + 7) {
     display: none;
@@ -1124,18 +1285,23 @@
     font-size: 13px;
   }
 
-  .exclusive {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 24px;
+  .signup {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 20px;
   }
 
-  .gift {
-    width: 64px;
-    height: 64px;
+  .signup h2 {
+    font-size: 24px;
   }
 
-  .news {
-    padding: 24px;
+  .dealStrip {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .allDeals {
+    justify-self: center;
+    padding: 6px;
   }
 }
