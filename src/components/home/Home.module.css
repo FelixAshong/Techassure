@@ -35,117 +35,6 @@
   font-weight: 600;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--ocean-tint);
-  color: var(--ocean);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* trending: design 03 swipe rail */
-.railHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 20px;
-  margin-bottom: 22px;
-}
-
-.railHead h2 {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.seg {
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--soft);
-}
-
-.seg button {
-  padding: 7px 14px;
-  border-radius: 9px;
-  color: var(--mute);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.seg button[aria-selected="true"] {
-  background: #ffffff;
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgba(13, 19, 36, 0.12);
-}
-
-.viewAll {
-  margin-left: auto;
-  padding-block: 10px;
-  margin-block: -10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  color: var(--ocean);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.railNav {
-  display: flex;
-  gap: 8px;
-}
-
-.railNav button {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.railNav button:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-
-/* 4.6 cards in view so the cut-off one says "swipe for more" */
-.rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 4 * 16px) / 4.6);
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
-}
-
-.rail > * {
-  scroll-snap-align: start;
-}
-
-.rail[hidden] {
-  display: none;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -230,7 +119,7 @@
 .brandRow {
   display: flex;
   width: max-content;
-  animation: brandsLeft 38s linear infinite;
+  animation: brandsLeft 50s linear infinite;
 }
 
 .brandRow[data-dir="right"] {
@@ -248,12 +137,12 @@
   list-style: none;
 }
 
-/* Six logos per row: each slot is wide enough that one copy of the row is wider
-   than the screen, so the loop never shows the same brand twice at once. */
+/* Each slot hugs its logo with an even gap either side; the row is drawn four times
+   (HomeSections.tsx) so the strip still fills wide screens. */
 .brand {
-  width: max(180px, 100vw / 5.4);
+  flex: none;
   height: 64px;
-  padding: 0 28px;
+  padding: 0 clamp(22px, 2.6vw, 40px);
   display: grid;
   place-items: center;
 }
@@ -1013,192 +902,8 @@
   opacity: 0.95;
 }
 
-/* sign-up band + live deals strip */
-.signup {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  align-items: center;
-  padding: 34px 40px;
-  border-radius: 20px 20px 0 0;
-  color: #ffffff;
-  background: linear-gradient(110deg, #073f6b, #0e7fc0 60%, #1aa3e0);
-}
-
-.signup:only-child {
-  border-radius: 20px;
-}
-
-.signup h2 {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.signup p {
-  margin-top: 6px;
-  font-size: 15px;
-  opacity: 0.85;
-}
-
-.signup .signupKick {
-  margin: 0 0 6px;
-  color: #bfe9ff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 1;
-}
-
-.newsForm {
-  display: flex;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.newsForm input {
-  flex: 1;
-  min-width: 0;
-  padding: 0 16px;
-  color: var(--ink);
-  outline: none;
-}
-
-.newsForm button {
-  padding: 14px 24px;
-  background: #0d1324;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.newsForm button:disabled {
-  opacity: 0.7;
-}
-
-.signup .newsStatus {
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 1;
-}
-
-.newsStatus:empty {
-  display: none;
-}
-
-.signup .follow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-  margin-top: 12px;
-  color: #dceffc;
-  font-size: 13px;
-  opacity: 1;
-}
-
-.follow a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.follow a:hover {
-  text-decoration: underline;
-}
-
-.dealStrip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 14px 18px;
-  border: 1.5px solid #e3e7ee;
-  border-top: 0;
-  border-radius: 0 0 20px 20px;
-}
-
-.dealChip {
-  display: flex;
-  align-self: stretch;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 6px 10px 6px 6px;
-  border-radius: 12px;
-  background: #f2f5f8;
-}
-
-.dealChip:hover {
-  background: #e8eef4;
-}
-
-.dealChip img {
-  flex: none;
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  padding: 4px;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.dealChip span {
-  display: grid;
-  min-width: 0;
-}
-
-.dealChip b {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 14px;
-  line-height: 1.25;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.dealChip small {
-  color: #0e7fc0;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.dealChip s {
-  color: var(--mute);
-  font-weight: 500;
-}
-
-.dealChip em {
-  flex: none;
-  margin-left: auto;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #fde8e8;
-  color: #d4262c;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 800;
-}
-
-.allDeals {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 6px;
-  color: #0e7fc0;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 /* responsive */
 @media (max-width: 1100px) {
-  .rail {
-    grid-auto-columns: calc((100% - 3 * 16px) / 3.4);
-  }
 
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1210,15 +915,6 @@
 
   .strip ul {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .dealStrip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .allDeals {
-    grid-column: 1 / -1;
-    justify-self: center;
   }
 
   .banners,
@@ -1307,32 +1003,6 @@
     font-size: 21px;
   }
 
-  .railHead h2 {
-    font-size: 21px;
-  }
-
-  .seg {
-    order: 3;
-    width: 100%;
-  }
-
-  .seg button {
-    flex: 1;
-    padding-inline: 6px;
-  }
-
-  .railNav {
-    display: none;
-  }
-
-  .rail {
-    grid-auto-columns: 62%;
-    gap: 12px;
-    margin-inline: calc(-1 * var(--page-pad));
-    padding-inline: var(--page-pad);
-    scroll-padding-inline: var(--page-pad);
-  }
-
   /* Two on top, two below: icon above its text so each half stays readable. */
   .strip ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1353,9 +1023,8 @@
   }
 
   .brand {
-    width: max(120px, 100vw / 3.2);
     height: 52px;
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .brand img {
@@ -1412,10 +1081,6 @@
     inset: 4% 22% 24%;
   }
 
-  .newsForm input {
-    font-size: 16px;
-  }
-
   .clock b {
     padding: 5px 8px;
     font-size: 16px;
@@ -1430,24 +1095,63 @@
     top: 14px;
     font-size: 76px;
   }
+}
 
-  .signup {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding: 24px 20px;
+/* shop by category: round photo tiles, one row on desktop, a swipe row on phones. */
+.cats {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cat {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.catImg {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--soft);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.catImg img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.cat:hover .catImg {
+  background: var(--ocean-tint);
+  transform: translateY(-2px);
+}
+
+.cat b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cat small {
+  color: var(--mute);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .cats {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .signup h2 {
-    font-size: 24px;
-  }
-
-  .dealStrip {
-    grid-template-columns: 1fr;
-    padding: 12px;
-  }
-
-  .allDeals {
-    justify-self: center;
-    padding: 6px;
+  .cats li {
+    flex: 0 0 88px;
   }
 }
