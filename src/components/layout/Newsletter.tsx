@@ -1,14 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { api } from "@/features/api";
 import { STORE } from "@/lib/store-info";
 import styles from "./Newsletter.module.css";
 
 type FormProps = {
-  /** Class names let each placement (footer band, home card) keep its own look. */
+  /** Class names let each placement keep its own look. */
   className?: string;
   buttonClassName?: string;
   buttonLabel?: React.ReactNode;
@@ -53,10 +52,8 @@ export function NewsletterForm({ className, buttonClassName, buttonLabel = "Subs
   );
 }
 
-/** Sign-up band above the footer. The home page has its own sign-up card, so the band is hidden there. */
+/** Sign-up band above the footer, on every storefront page. */
 export function Newsletter() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
   return (
     <section className={styles.section}>
       <div className={`container ${styles.inner}`}>
