@@ -33,6 +33,19 @@
   color: var(--ocean);
 }
 
+.cols li small {
+  display: block;
+  font-size: 12px;
+}
+
+.brand .slogan {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .cols li strong {
   display: block;
   color: var(--ink);
