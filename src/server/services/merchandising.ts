@@ -1,5 +1,5 @@
 import "server-only";
-import { formatGHS, percentOff } from "@/lib/money";
+import { percentOff } from "@/lib/money";
 import { estimateTradeIn } from "@/lib/trade-in";
 import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
@@ -10,7 +10,7 @@ import { brandList, homeCollections, queryProducts, toCard } from "./catalog";
  * spotlight; a missing or sold-out product is skipped (or replaced by a live one).
  */
 const SPOTLIGHT = {
-  /** One product per slide. The badge and price come from the product's live variants. */
+  /** One product per slide. The price and discount come from the product's live variants. */
   heroSlides: [
     {
       slug: "iphone-18-pro-max",
@@ -81,11 +81,12 @@ export type HeroSlide = {
   text: string;
   cta: string;
   href: string;
-  /** Lowest in-stock price. */
+  /** Lowest in-stock price, and what it was before the sale. */
   price: number;
+  was?: number;
   image: { src: string; alt: string };
-  /** Round sticker: "Up to 17% off", or "From GH₵8,000" when nothing is discounted. */
-  badge: { top: string; big: string; bottom?: string };
+  /** Largest discount across the product's variants, 0 when nothing is on sale. */
+  off: number;
 };
 
 export type HomeTile = { title: string; text: string; image: string; href: string };
@@ -112,15 +113,16 @@ export async function homePageData(settings: StoreSettings) {
   const slides: HeroSlide[] = SPOTLIGHT.heroSlides.flatMap((cfg) => {
     const p = product(cfg.slug);
     if (!p) return [];
-    const price = toCard(p).price;
+    const { price, originalPrice: was } = toCard(p);
     const off = Math.max(0, ...p.variants.map((v) => percentOff(v.price, v.compareAtPrice) ?? 0));
     return [
       {
         ...cfg,
         href: `/product/${p.slug}`,
         price,
+        was,
         image: { src: p.images[0], alt: p.name },
-        badge: off ? { top: "Up to", big: `${off}%`, bottom: "off" } : { top: "From", big: formatGHS(price) },
+        off,
       },
     ];
   });
