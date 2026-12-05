@@ -114,6 +114,13 @@
   flex-wrap: wrap;
 }
 
+.pay img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
 @media (max-width: 1000px) {
   .cols {
     grid-template-columns: 1fr 1fr;
