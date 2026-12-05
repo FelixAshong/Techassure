@@ -123,7 +123,13 @@ export function CategoryNav({ menus }: { menus: Record<string, CategoryMenu> }) 
 
       {menu && (
         <>
-          <div className={styles.scrim} aria-hidden onClick={close} />
+          {/* The scrim sits inside the nav, so moving onto it counts as leaving the menu. */}
+          <div
+            className={styles.scrim}
+            aria-hidden
+            onClick={close}
+            onPointerEnter={(e) => e.pointerType === "mouse" && schedule(null, CLOSE_DELAY)}
+          />
           <div
             id={panelId}
             className={styles.panel}
