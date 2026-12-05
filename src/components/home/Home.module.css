@@ -929,6 +929,10 @@
     padding-right: 0;
   }
 
+  .cat:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
   .brands {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
