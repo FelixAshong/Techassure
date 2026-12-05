@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Gift, RefreshCcw, ShieldCheck, Store, Truck, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronRight,
+  Gift,
+  RefreshCcw,
+  ShieldCheck,
+  Store,
+  Truck,
+  Zap,
+} from "lucide-react";
 import { NewsletterForm } from "@/components/layout/Newsletter";
 import { ProductCard } from "@/components/product/ProductCard";
 import { formatGHS } from "@/lib/money";
@@ -8,10 +17,23 @@ import { STORE } from "@/lib/store-info";
 import type { ProductCardDTO } from "@/lib/types";
 import type { HomePageData } from "@/server/services/merchandising";
 import styles from "./Home.module.css";
+import { RailNav } from "./RailNav";
 
 type Img = { src: string; alt: string } | undefined;
 
-function Head({ title, href, link = "View All", extra }: { title: string; href: string; link?: string; extra?: React.ReactNode }) {
+function Head({
+  title,
+  href,
+  link = "View All",
+  extra,
+  nav,
+}: {
+  title: string;
+  href: string;
+  link?: string;
+  extra?: React.ReactNode;
+  nav?: React.ReactNode;
+}) {
   return (
     <div className={styles.head}>
       <h2>{title}</h2>
@@ -19,6 +41,7 @@ function Head({ title, href, link = "View All", extra }: { title: string; href: 
       <Link href={href}>
         {link} <ArrowRight size={16} aria-hidden />
       </Link>
+      {nav}
     </div>
   );
 }
@@ -26,9 +49,21 @@ function Head({ title, href, link = "View All", extra }: { title: string; href: 
 /** Design 05 trust bar. */
 export function TrustBar({ freeThreshold }: { freeThreshold: number }) {
   const items = [
-    { Icon: Truck, title: "Delivery across Ghana", text: `Free in Accra over ${formatGHS(freeThreshold)}` },
-    { Icon: ShieldCheck, title: "Tested & warrantied", text: "New and UK used" },
-    { Icon: RefreshCcw, title: "Swap & sell", text: "Instant trade-in estimate" },
+    {
+      Icon: Truck,
+      title: "Delivery across Ghana",
+      text: `Free in Accra over ${formatGHS(freeThreshold)}`,
+    },
+    {
+      Icon: ShieldCheck,
+      title: "Tested & warrantied",
+      text: "New and UK used",
+    },
+    {
+      Icon: RefreshCcw,
+      title: "Swap & sell",
+      text: "Instant trade-in estimate",
+    },
     {
       Icon: Store,
       title: "Two branches",
@@ -78,15 +113,29 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
     <section className={styles.sec} aria-label="Brands we sell">
       <div className={styles.brands}>
         {rows.map((row, r) => (
-          <div key={r} className={styles.brandRow} data-dir={r ? "left" : "right"}>
+          <div
+            key={r}
+            className={styles.brandRow}
+            data-dir={r ? "left" : "right"}
+          >
             {/* The list is drawn twice so the loop has no gap; the copy is hidden from screen readers. */}
             {[0, 1].map((copy) => (
-              <ul key={copy} className={styles.brandTrack} aria-hidden={copy === 1 ? true : undefined}>
+              <ul
+                key={copy}
+                className={styles.brandTrack}
+                aria-hidden={copy === 1 ? true : undefined}
+              >
                 {row.map((b) => {
                   const { w, h } = logoSize(b.width, b.height);
                   return (
                     <li key={b.id} className={styles.brand}>
-                      <Image src={b.src} alt={copy === 0 ? b.name : ""} width={w} height={h} style={{ "--w": w, "--h": h } as React.CSSProperties} />
+                      <Image
+                        src={b.src}
+                        alt={copy === 0 ? b.name : ""}
+                        width={w}
+                        height={h}
+                        style={{ "--w": w, "--h": h } as React.CSSProperties}
+                      />
                     </li>
                   );
                 })}
@@ -99,13 +148,34 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
   );
 }
 
-/** A titled row of design 05 product tiles. */
-export function ProductRow({ title, href, items, extra }: { title: string; href: string; items: ProductCardDTO[]; extra?: React.ReactNode }) {
+/** A titled row of design 05 product tiles: a grid, or with `rail` a swipe rail with arrows. */
+export function ProductRow({
+  title,
+  href,
+  items,
+  extra,
+  rail,
+}: {
+  title: string;
+  href: string;
+  items: ProductCardDTO[];
+  extra?: React.ReactNode;
+  rail?: boolean;
+}) {
   if (!items.length) return null;
+  const railId = `rail-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <section className={styles.sec}>
-      <Head title={title} href={href} extra={extra} />
-      <div className={styles.grid}>
+      <Head
+        title={title}
+        href={href}
+        extra={extra}
+        nav={rail && <RailNav target={railId} label={title} />}
+      />
+      <div
+        id={rail ? railId : undefined}
+        className={rail ? styles.rail : styles.grid}
+      >
         {items.map((p) => (
           <ProductCard key={p.id} product={p} variant="tile" />
         ))}
@@ -115,7 +185,13 @@ export function ProductRow({ title, href, items, extra }: { title: string; href:
 }
 
 /** Design 03 Flash Offers + New Arrivals banners. */
-export function OfferBanners({ flash, newArrival }: { flash: Img; newArrival: Img }) {
+export function OfferBanners({
+  flash,
+  newArrival,
+}: {
+  flash: Img;
+  newArrival: Img;
+}) {
   return (
     <section className={`${styles.sec} ${styles.banners}`}>
       <div className={styles.flash}>
@@ -131,11 +207,16 @@ export function OfferBanners({ flash, newArrival }: { flash: Img; newArrival: Im
       <div className={styles.newArr}>
         <h2>New Arrivals</h2>
         <p>iPhone 18 Pro Max is here, from 256GB.</p>
-        <Link href="/shop?sort=newest" className={`${styles.pill} ${styles.pillDark}`}>
+        <Link
+          href="/shop?sort=newest"
+          className={`${styles.pill} ${styles.pillDark}`}
+        >
           Explore Now <ArrowRight size={16} aria-hidden />
         </Link>
         <span className={styles.tag}>NEW</span>
-        {newArrival && <Image src={newArrival.src} alt="" width={360} height={360} />}
+        {newArrival && (
+          <Image src={newArrival.src} alt="" width={360} height={360} />
+        )}
       </div>
     </section>
   );
@@ -145,13 +226,23 @@ export function OfferBanners({ flash, newArrival }: { flash: Img; newArrival: Im
 export function UpgradeIdeas({ ideas }: { ideas: HomePageData["ideas"] }) {
   return (
     <section className={styles.sec}>
-      <Head title="Ideas for Your Next Upgrade" href="/shop" link="See more ideas" />
+      <Head
+        title="Ideas for Your Next Upgrade"
+        href="/shop"
+        link="See more ideas"
+      />
       <div className={styles.ideas}>
         {ideas.map((idea) => (
           <Link key={idea.title} href={idea.href} className={styles.idea}>
             <span className={styles.ideaArt}>
               {idea.images.map((img) => (
-                <Image key={img.src} src={img.src} alt="" width={240} height={240} />
+                <Image
+                  key={img.src}
+                  src={img.src}
+                  alt=""
+                  width={240}
+                  height={240}
+                />
               ))}
             </span>
             <span className={styles.ideaTxt}>
@@ -185,7 +276,13 @@ export function SwapPromo({ swap }: { swap: HomePageData["swap"] }) {
       </div>
       <div className={styles.fan} aria-hidden>
         {swap.fan.map((img, i) => (
-          <Image key={img.src + i} src={img.src} alt="" width={260} height={260} />
+          <Image
+            key={img.src + i}
+            src={img.src}
+            alt=""
+            width={260}
+            height={260}
+          />
         ))}
       </div>
       <p className={styles.script} aria-hidden>
@@ -209,7 +306,10 @@ export function DealsAndNewsletter() {
         </span>
         <div>
           <h2>Exclusive Deals for You!</h2>
-          <p>Weekly drops on tested phones, posted first on {STORE.instagramHandle}.</p>
+          <p>
+            Weekly drops on tested phones, posted first on{" "}
+            {STORE.instagramHandle}.
+          </p>
           <Link href="/shop?deals=1">
             Shop Deals <ArrowRight size={16} aria-hidden />
           </Link>
@@ -218,7 +318,11 @@ export function DealsAndNewsletter() {
       <div className={styles.news}>
         <h2>Get the Latest Tech &amp; Deals</h2>
         <p>New stock and swap prices in your inbox. No spam.</p>
-        <NewsletterForm className={styles.newsForm} placeholder="Enter your email" statusClassName={styles.newsStatus} />
+        <NewsletterForm
+          className={styles.newsForm}
+          placeholder="Enter your email"
+          statusClassName={styles.newsStatus}
+        />
       </div>
     </section>
   );
