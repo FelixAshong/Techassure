@@ -6,7 +6,6 @@ import {
   CategoryCards,
   DealsAndNewsletter,
   OfferBanners,
-  OfferCards,
   ProductRow,
   SwapPromo,
   TrustBar,
@@ -26,7 +25,7 @@ export default async function HomePage() {
   const d = await homePageData(settings);
   return (
     <>
-      <HeroSlider slides={d.slides} />
+      <HeroSlider slides={d.slides} offers={d.offers} />
       <TrustBar freeThreshold={settings.delivery.freeThreshold} />
       <div className={`container ${styles.body}`}>
         <CategoryCards items={d.categories} />
@@ -36,7 +35,6 @@ export default async function HomePage() {
         <OfferBanners flash={d.banners.flash} newArrival={d.banners.newArrival} />
         <ProductRow title="Recommended for You" href="/shop?category=accessories" items={d.recommended} />
         <UpgradeIdeas ideas={d.ideas} />
-        <OfferCards offers={d.offers} />
         {d.dealOfTheDay && <DealSpotlight {...d.dealOfTheDay} />}
         <ProductRow
           title="Deals of the Day"
