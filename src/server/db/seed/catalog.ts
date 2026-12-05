@@ -555,7 +555,6 @@ export const CATALOG: CatalogEntry[] = [
     variants: [["20W", 350, undefined, 25]],
     specs: { Output: "20W USB-C PD" },
     tags: ["charger", "iphone"],
-    warrantyMonths: 6,
   },
   {
     name: "Apple MagSafe Charger",
@@ -567,7 +566,6 @@ export const CATALOG: CatalogEntry[] = [
     variants: [["1m", 650, undefined, 12]],
     specs: { Compatibility: "iPhone 12 and later, AirPods" },
     tags: ["charger", "magsafe", "iphone"],
-    warrantyMonths: 6,
   },
   {
     name: "Apple Pencil (USB-C)",
@@ -579,7 +577,6 @@ export const CATALOG: CatalogEntry[] = [
     variants: [["USB-C", 1350, undefined, 6]],
     specs: { Compatibility: "iPad with USB-C" },
     tags: ["ipad", "pencil", "students"],
-    warrantyMonths: 6,
   },
 
   // ── From @techassureltd flyers, Nov–Dec 2026 (prices as posted) ─────
@@ -608,7 +605,7 @@ export const CATALOG: CatalogEntry[] = [
     brand: "Apple",
     category: "phones",
     condition: "uk-used",
-    summary: "UK used, 128GB. Tested and graded, with a 3-month warranty.",
+    summary: "UK used, 128GB. Tested and graded, with a 1-year warranty.",
     description: UK_USED_NOTE,
     images: img("iphone-14-midnight"),
     colors: ["Midnight"],
