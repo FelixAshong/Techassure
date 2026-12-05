@@ -111,6 +111,20 @@
   background: var(--soft);
 }
 
+/* Desktop first screen: header + hero + trust bar, nothing else. The hero takes the
+   spare height (capped so very tall screens don't get a giant banner). */
+@media (min-width: 901px) {
+  .fold {
+    display: flex;
+    flex-direction: column;
+    min-height: min(calc(100svh - var(--header-h)), 900px);
+  }
+
+  .fold > :first-child {
+    flex: 1;
+  }
+}
+
 .strip ul {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
