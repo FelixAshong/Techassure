@@ -59,8 +59,12 @@ const SPOTLIGHT = {
   ] as const,
   flashImage: "airpods-max-usb-c",
   newArrivalImage: "iphone-18-pro-max",
-  dealOfTheDay: "samsung-galaxy-z-fold7",
-  dealExtras: ["beats-solo-pro", "airpods-pro-3"],
+  /** "Deal of the Day" slides, in order. `look` picks the slide design: "split" is the light
+      split with the blue slash and accessories, "bigprice" a huge price with the products on the right. */
+  dealsOfTheDay: [
+    { slug: "samsung-galaxy-z-fold7", look: "split", extras: ["beats-solo-pro", "airpods-pro-3"] },
+    { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
+  ],
   ukUsedImages: ["iphone-13", "iphone-15-pro"],
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
   swapExample: { model: "iPhone 13", storage: "128GB" },
@@ -140,8 +144,12 @@ export async function homePageData(settings: StoreSettings) {
     return { title: idea.title, href: idea.href, count, images: idea.slugs.flatMap((s) => image(s) ?? []) };
   });
 
-  const dealProduct = product(SPOTLIGHT.dealOfTheDay);
-  const dealCard = dealProduct ? toCard(dealProduct) : deals[0];
+  const dealsOfTheDay = SPOTLIGHT.dealsOfTheDay.flatMap((d) => {
+    const p = product(d.slug);
+    if (!p) return [];
+    return [{ look: d.look, product: toCard(p), summary: p.summary ?? "", extras: d.extras.flatMap((s) => image(s) ?? []) }];
+  });
+  const dealIds = new Set(dealsOfTheDay.map((d) => d.product.id));
   const ukUsedPhones = ukUsed.filter((c) => c.category === "phones" && c.brand === "Apple");
 
   return {
@@ -155,7 +163,7 @@ export async function homePageData(settings: StoreSettings) {
     brands: SPOTLIGHT.brandLogos.flatMap((id) => BRAND_LOGOS.find((b) => b.id === id) ?? []),
     bestDeals,
     banners: { flash: image(SPOTLIGHT.flashImage), newArrival: image(SPOTLIGHT.newArrivalImage) },
-    recommended: collections.accessories.slice(0, 6),
+    recommended: collections.accessories.slice(0, 12), // two rows of six on desktop
     ideas,
     offers: {
       swap: settings.announcement.enabled ? settings.announcement : undefined,
@@ -163,16 +171,10 @@ export async function homePageData(settings: StoreSettings) {
       ukUsedFrom: ukUsedPhones.length ? Math.min(...ukUsedPhones.map((c) => c.price)) : undefined,
       ukUsedImage: image(SPOTLIGHT.ukUsedImages[1]),
     },
-    dealOfTheDay: dealCard
-      ? {
-          product: dealCard,
-          summary: product(dealCard.slug)?.summary ?? "",
-          extras: SPOTLIGHT.dealExtras.flatMap((s) => image(s) ?? []),
-        }
-      : undefined,
+    dealsOfTheDay,
     dayDeals: dailyPicks(
-      cards.filter((c) => !shown.has(c.id) && c.id !== dealCard?.id),
-      6,
+      cards.filter((c) => !shown.has(c.id) && !dealIds.has(c.id)),
+      12, // a swipe rail, so more than fit on screen
     ),
     swap: { upTo: swapUpTo, model: SPOTLIGHT.swapExample.model, fan: images([["iphone-16e"], ["iphone-17", 1], ["iphone-17-pro"], ["iphone-16-pro-max"]]) },
   };
