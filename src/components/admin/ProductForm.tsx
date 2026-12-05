@@ -144,7 +144,7 @@ export function ProductForm({ product, imageLibrary, canEdit }: { product?: Prod
             </div>
           )}
           <p className={`${s.muted} ${s.small}`} style={{ marginTop: 8 }}>
-            Library = files in /public/images/catalog. Direct uploads arrive with the storage integration.
+            Library = files in /public/images/products. Direct uploads arrive with the storage integration.
           </p>
         </section>
 
