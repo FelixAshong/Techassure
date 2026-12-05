@@ -3,7 +3,7 @@ import { percentOff } from "@/lib/money";
 import { estimateTradeIn } from "@/lib/trade-in";
 import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
-import { brandList, homeCollections, queryProducts, toCard } from "./catalog";
+import { homeCollections, queryProducts, toCard } from "./catalog";
 
 /**
  * What the home page promotes. Edit the slugs to change the slider, tiles and
@@ -64,7 +64,7 @@ const SPOTLIGHT = {
   ukUsedImages: ["iphone-13", "iphone-15-pro"],
   /** Typical trade-in shown on the swap banner (matches the /swap estimator). */
   swapExample: { model: "iPhone 13", storage: "128GB" },
-  brandLogos: ["apple", "samsung", "dell", "jbl", "lg", "tecno", "belkin"],
+  brandLogos: ["apple", "samsung", "lenovo", "jbl", "canon", "hp", "lg", "bose", "sony", "dell", "playstation", "xbox", "intel"],
 } as const;
 
 export type HeroSlide = {
@@ -94,7 +94,7 @@ function dailyPicks<T>(items: T[], n: number, day = Math.floor(Date.now() / 86_4
 
 export async function homePageData(settings: StoreSettings) {
   // `live` is active, in-stock products only, so anything picked below can be bought.
-  const [collections, live, brandsInStock] = await Promise.all([homeCollections(), queryProducts({ inStock: true }), brandList()]);
+  const [collections, live] = await Promise.all([homeCollections(), queryProducts({ inStock: true })]);
   const bySlug = new Map(live.map((p) => [p.slug, p]));
   const product = (slug: string) => bySlug.get(slug);
   const image = (slug: string, i = 0) => {
@@ -126,7 +126,7 @@ export async function homePageData(settings: StoreSettings) {
   const deals = cards
     .filter((c) => c.originalPrice)
     .sort((a, b) => (percentOff(b.price, b.originalPrice) ?? 0) - (percentOff(a.price, a.originalPrice) ?? 0));
-  const bestDeals = deals.slice(0, 6);
+  const bestDeals = deals.slice(0, 12); // two rows of six on desktop
   const shown = new Set(bestDeals.map((c) => c.id));
 
   const ideas = SPOTLIGHT.ideas.map((idea) => {
@@ -149,12 +149,10 @@ export async function homePageData(settings: StoreSettings) {
     trending: [
       { label: "New Products", items: collections.newArrivals },
       { label: "Best Selling", items: collections.bestSellers },
-      { label: "UK used", items: ukUsed.slice(0, 5), more: { label: "All UK used phones", href: "/shop?condition=uk-used" } },
+      { label: "UK used", items: ukUsed.slice(0, 8), more: { label: "All UK used phones", href: "/shop?condition=uk-used" } },
     ],
-    brands: SPOTLIGHT.brandLogos.flatMap((id) => BRAND_LOGOS.find((b) => b.id === id) ?? []).map((b) => {
-      const name = brandsInStock.find((x) => x.toLowerCase() === b.name.toLowerCase());
-      return { ...b, href: name ? `/shop?brand=${encodeURIComponent(name)}` : `/shop?q=${encodeURIComponent(b.name)}` };
-    }),
+    // Brand logos are a display strip only: no links.
+    brands: SPOTLIGHT.brandLogos.flatMap((id) => BRAND_LOGOS.find((b) => b.id === id) ?? []),
     bestDeals,
     banners: { flash: image(SPOTLIGHT.flashImage), newArrival: image(SPOTLIGHT.newArrivalImage) },
     recommended: collections.accessories.slice(0, 6),
