@@ -1,101 +1,76 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronRight, Home, Info } from "lucide-react";
-import styles from "./TrackOrderPage.module.css";
+import { Search } from "lucide-react";
+import { api, ApiError } from "@/features/api";
+import form from "@/components/ui/Form.module.css";
+import { TrackOrderDetails, type OrderTrackingView } from "./TrackOrderDetails";
 
-export function TrackOrderPage() {
-  const [orderId, setOrderId] = useState("");
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+export function TrackOrderPage({ initialNumber }: { initialNumber: string }) {
+  const [order, setOrder] = useState<OrderTrackingView | null>(null);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!orderId.trim() || !email.trim()) return;
-    setSubmitted(true);
+    const fd = new FormData(e.currentTarget);
+    setPending(true);
+    setError("");
+    try {
+      setOrder(
+        await api<OrderTrackingView>("/orders/track", {
+          json: { number: String(fd.get("number")), phone: String(fd.get("phone")) },
+        }),
+      );
+    } catch (err) {
+      setOrder(null);
+      setError(
+        err instanceof ApiError && err.status === 404
+          ? "We couldn't find an order with that number and phone. Check both and try again."
+          : (err as Error).message,
+      );
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (order) {
+    return (
+      <>
+        <TrackOrderDetails order={order} />
+        <div className="container" style={{ paddingBottom: 48 }}>
+          <button type="button" className="btn btn-soft" onClick={() => setOrder(null)}>
+            Track another order
+          </button>
+        </div>
+      </>
+    );
   }
 
   return (
-    <div className={styles.page}>
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <div className={`container ${styles.breadcrumbInner}`}>
-          <Link href="/" className={styles.crumb}>
-            <Home size={18} />
-            Home
-          </Link>
-          <ChevronRight size={12} />
-          <span className={styles.crumb}>Pages</span>
-          <ChevronRight size={12} />
-          <span className={styles.crumbActive}>Track Order</span>
-        </div>
-      </nav>
-
-      <div className={`container ${styles.content}`}>
-        <div className={styles.intro}>
-          <h1>Track Order</h1>
-          <p>
-            To track your order please enter your order ID in the input field
-            below and press the “Track Order” button. This was given to you on
-            your receipt and in the confirmation email you should have received.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <div className={styles.fields}>
-            <div className={styles.field}>
-              <label htmlFor="order-id">Order ID</label>
-              <input
-                id="order-id"
-                type="text"
-                name="orderId"
-                placeholder="ID..."
-                value={orderId}
-                onChange={(e) => {
-                  setOrderId(e.target.value);
-                  setSubmitted(false);
-                }}
-                autoComplete="off"
-                required
-              />
-              <p className={styles.hint}>
-                <Info size={20} strokeWidth={1.5} aria-hidden />
-                Order ID that we sent to you in your email address.
-              </p>
-            </div>
-
-            <div className={styles.field}>
-              <label htmlFor="billing-email">Billing Email</label>
-              <input
-                id="billing-email"
-                type="email"
-                name="email"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setSubmitted(false);
-                }}
-                autoComplete="email"
-                required
-              />
-            </div>
+    <section className="container section" style={{ maxWidth: 760 }}>
+      <div className={form.card}>
+        <h1 className="section-title">Track your order</h1>
+        <p style={{ color: "var(--text-muted)", margin: "8px 0 24px" }}>
+          Enter the order number from your confirmation (e.g. TA-100231) and the phone number you used at checkout.
+        </p>
+        <form method="post" onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
+          <div className={form.row}>
+            <label className={form.field}>
+              <span className={form.label}>Order number</span>
+              <input className={form.input} name="number" defaultValue={initialNumber} required placeholder="TA-100231" autoComplete="off" />
+            </label>
+            <label className={form.field}>
+              <span className={form.label}>Phone number</span>
+              <input className={form.input} name="phone" type="tel" required placeholder="024 123 4567" autoComplete="tel" />
+            </label>
           </div>
-
-          <button type="submit" className={styles.submit}>
-            Track Order
-            <ArrowRight size={22} strokeWidth={2} aria-hidden />
+          {error && <p className={form.alert} role="alert">{error}</p>}
+          <button type="submit" className="btn btn-primary" disabled={pending} style={{ justifySelf: "start" }}>
+            <Search size={18} /> {pending ? "Looking up…" : "Track order"}
           </button>
         </form>
-
-        {submitted && (
-          <div className={styles.result} role="status">
-            Looking up order <strong>{orderId.trim()}</strong> for{" "}
-            <strong>{email.trim()}</strong>. Status updates will appear here
-            once order tracking is connected.
-          </div>
-        )}
       </div>
-    </div>
+    </section>
   );
 }
