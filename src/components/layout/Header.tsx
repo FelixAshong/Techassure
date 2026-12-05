@@ -1,44 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  BatteryMedium,
-  Gamepad2,
-  Headphones,
-  Laptop,
-  MapPin,
-  Plug,
-  RefreshCcw,
-  Search,
-  Smartphone,
-  Tablet,
-  Watch,
-} from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import { STORE } from "@/lib/store-info";
+import { categoryMenus } from "@/server/services/navigation";
 import { CartPopup } from "./CartPopup";
+import { CategoryNav } from "./CategoryNav";
 import { SignInPopup } from "./SignInPopup";
 import styles from "./Header.module.css";
-
-/** Category menu with icons (header design 10 "Branch Desk"). */
-const NAV = [
-  { label: "iPhone", href: "/shop?category=phones&brand=Apple", Icon: Smartphone },
-  { label: "Samsung", href: "/shop?category=phones&brand=Samsung", Icon: Smartphone },
-  { label: "Laptops", href: "/shop?category=laptops", Icon: Laptop },
-  { label: "iPads", href: "/shop?category=tablets", Icon: Tablet },
-  { label: "Watches", href: "/shop?category=wearables", Icon: Watch },
-  { label: "Audio", href: "/shop?category=audio", Icon: Headphones },
-  { label: "Gaming", href: "/shop?category=gaming", Icon: Gamepad2 },
-  { label: "Accessories", href: "/shop?category=accessories", Icon: Plug },
-  { label: "UK used", href: "/shop?condition=uk-used", Icon: BatteryMedium },
-  { label: "Swap & Sell", href: "/swap", Icon: RefreshCcw },
-] as const;
 
 /**
  * Storefront header, chosen by the client:
  * - promo strip from header design 08 "Flyer Sky";
  * - logo row (logo, wide search, Track / Account / Cart) from header design 09;
- * - category menu with icons from header design 10.
+ * - category menu with icons from header design 10, opening the dropdown from menu design 04.
  */
-export function Header() {
+export async function Header() {
+  const menus = await categoryMenus();
   return (
     <header className={styles.header}>
       <div className={styles.strip}>
@@ -56,7 +33,7 @@ export function Header() {
 
           <form className={styles.search} role="search" action="/shop" method="get">
             <Search size={18} className={styles.searchIcon} aria-hidden />
-            <input type="search" name="q" placeholder="Search 70+ phones, laptops & accessories" aria-label="Search products" />
+            <input type="search" name="q" placeholder="Search phones, laptops & accessories" aria-label="Search products" />
             <button type="submit">Search</button>
           </form>
 
@@ -71,15 +48,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav className={styles.nav} aria-label="Shop">
-        <div className={`container ${styles.navRow}`}>
-          {NAV.map(({ label, href, Icon }) => (
-            <Link key={href} href={href}>
-              <Icon size={17} aria-hidden /> {label}
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <CategoryNav menus={menus} />
     </header>
   );
 }
