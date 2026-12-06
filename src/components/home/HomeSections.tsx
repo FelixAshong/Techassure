@@ -14,6 +14,7 @@ import { STORE } from "@/lib/store-info";
 import type { ProductCardDTO } from "@/lib/types";
 import type { HomePageData } from "@/server/services/merchandising";
 import styles from "./Home.module.css";
+import { MarqueeFrame } from "./MarqueeFrame";
 
 function Head({ title, href, link = "View All" }: { title: string; href: string; link?: string }) {
   return (
@@ -91,7 +92,7 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
   const rows = [brands.slice(0, half), brands.slice(half)];
   return (
     <section className={styles.sec} aria-label="Brands we sell">
-      <div className={styles.brands}>
+      <MarqueeFrame>
         {rows.map((row, r) => (
           <div
             key={r}
@@ -124,7 +125,7 @@ export function BrandGrid({ brands }: { brands: HomePageData["brands"] }) {
             ))}
           </div>
         ))}
-      </div>
+      </MarqueeFrame>
     </section>
   );
 }
@@ -299,7 +300,7 @@ export function OfferBanners({ flash, newArrival }: Banners) {
                 ? `Up to ${flash.upTo}% off`
                 : "Top tech, lower prices"}
             </h2>
-            <p>Real price drops on tested devices, today only.</p>
+            <p>Real price drops on tested devices.</p>
             <Link
               href="/shop?deals=1"
               className={`${styles.btn} ${styles.btnLight}`}
@@ -334,6 +335,7 @@ export function OfferBanners({ flash, newArrival }: Banners) {
 
 /** Design 02 "Ideas for Your Next Upgrade" tiles. */
 export function UpgradeIdeas({ ideas }: { ideas: HomePageData["ideas"] }) {
+  if (!ideas.length) return null;
   return (
     <section className={styles.sec}>
       <Head
