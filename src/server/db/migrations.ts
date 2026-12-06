@@ -80,6 +80,17 @@ const steps: Record<number, (db: AnyDb) => AnyDb> = {
     const summary = <T extends string | undefined>(s: T) => (s?.replace("3-month warranty", "1-year warranty") ?? s) as T;
     return { ...db, version: 7, products: products.map((p) => ({ ...p, summary: summary(p.summary), description: summary(p.description) })) };
   },
+  // v7 → v8: catalogue products added since (e.g. iPhone 12 Pro Max).
+  7: (db) => {
+    const products = db.products ?? [];
+    const have = new Set(products.map((p) => p.slug));
+    const now = Date.now();
+    const added = CATALOG.flatMap((e, i) => {
+      const p = toProduct(e, i, now);
+      return have.has(p.slug) ? [] : [p];
+    });
+    return { ...db, version: 8, products: [...products, ...added] };
+  },
 };
 
 /** Models the v4 catalogue replaced (e.g. MacBook Pro M4 → M5 Pro / M6). */
@@ -88,5 +99,5 @@ const SUPERSEDED = ["macbook-pro-14-m4", "macbook-pro-16-m4-pro", "ipad-pro-13-m
 export function migrate(db: AnyDb): Database | null {
   let current = db;
   while (steps[current.version]) current = steps[current.version](current);
-  return current.version === 7 ? (current as Database) : null;
+  return current.version === 8 ? (current as Database) : null;
 }
