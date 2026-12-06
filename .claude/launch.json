@@ -70,6 +70,18 @@
         "design/product-concepts"
       ],
       "port": 4110
+    },
+    {
+      "name": "options",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4111",
+        "--directory",
+        "design/options-concepts"
+      ],
+      "port": 4111
     }
   ]
 }
