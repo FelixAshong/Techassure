@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Clock,
   MapPin,
+  Pause,
+  Play,
   ShoppingBag,
+  Tag,
   Truck,
 } from "lucide-react";
 import { useProductActions } from "@/features/product-actions";
@@ -20,17 +21,19 @@ import { useCarousel } from "./useCarousel";
 
 type Deal = HomePageData["dealsOfTheDay"][number];
 
-/** "Deal of the Day" slider between Trending and Best Deals. Each deal picks its own look
-    (merchandising.ts SPOTLIGHT.dealsOfTheDay): "split" or "bigprice". */
+/** "Top deal" slider above Best Deals. Each deal picks its own look
+    (merchandising.ts SPOTLIGHT.dealsOfTheDay): "split" or "bigprice".
+    No countdown: these deals don't end at midnight, and a timer that resets every day is
+    fake urgency (deceptive.design, Dutch ACM guidance). Add one only for a deal with a real end. */
 export function DealSpotlight({ deals }: { deals: Deal[] }) {
   const count = deals.length;
-  const { active, go, rootProps } = useCarousel(count, 7000);
+  const { active, go, rootProps, canPlay, playing, togglePlay } = useCarousel(count, 7000);
   if (!count) return null;
 
   return (
     <section
       className={styles.sec}
-      aria-label="Deal of the Day"
+      aria-label="Top deals"
       aria-roledescription="carousel"
     >
       <div {...rootProps} className={styles.dealTrack}>
@@ -87,6 +90,11 @@ export function DealSpotlight({ deals }: { deals: Deal[] }) {
           >
             <ChevronRight size={20} aria-hidden />
           </button>
+          {canPlay && (
+            <button type="button" onClick={togglePlay} aria-label={playing ? "Pause deals" : "Play deals"}>
+              {playing ? <Pause size={16} fill="currentColor" aria-hidden /> : <Play size={16} fill="currentColor" aria-hidden />}
+            </button>
+          )}
         </div>
       )}
     </section>
@@ -203,7 +211,7 @@ function SplitSlide({ deal }: { deal: Deal }) {
     <>
       <div className={styles.spotCopy}>
         <span className={styles.kick}>
-          <Clock size={16} aria-hidden /> Deal of the Day
+          <Tag size={16} aria-hidden /> Top deal
         </span>
         <h2>
           {product.title}
@@ -232,11 +240,8 @@ function BigPriceSlide({ deal }: { deal: Deal }) {
     <>
       <div className={styles.spotCopy}>
         <span className={styles.kick}>
-          <Clock size={16} aria-hidden /> Deal of the Day
+          <Tag size={16} aria-hidden /> Top deal
         </span>
-        <p className={styles.bpEnds}>
-          <Countdown /> <span>left today</span>
-        </p>
         <p className={styles.bpHuge}>{formatGHS(product.price)}</p>
         {product.originalPrice && (
           <p className={styles.bpWas}>
@@ -250,36 +255,5 @@ function BigPriceSlide({ deal }: { deal: Deal }) {
       </div>
       <Art deal={deal} sticker={false} />
     </>
-  );
-}
-
-/** Time left until midnight in Ghana (GMT all year), when the day's deals change. */
-function Countdown() {
-  const [left, setLeft] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      const end = Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate() + 1,
-      );
-      setLeft(Math.max(0, Math.floor((end - now.getTime()) / 1000)));
-    };
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, []);
-  const pad = (n: number) =>
-    left === null ? "--" : String(n).padStart(2, "0");
-  const s = left ?? 0;
-  return (
-    <span className={styles.clock} role="timer" aria-label="Time left today">
-      <b>{pad(Math.floor(s / 3600))}</b>
-      <i>:</i>
-      <b>{pad(Math.floor((s % 3600) / 60))}</b>
-      <i>:</i>
-      <b>{pad(s % 60)}</b>
-    </span>
   );
 }
