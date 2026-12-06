@@ -6,7 +6,6 @@ import { ProductReviews } from "@/components/product/ProductReviews";
 import { CONDITIONS } from "@/lib/types";
 import { getBundle, getProductBySlug, leadImage, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
 import { approvedReviews } from "@/server/services/reviews";
-import { getSettings } from "@/server/services/settings";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -67,7 +66,6 @@ export default async function ProductRoute({ params }: PageProps) {
         related={await getRelated(product)}
         bundle={await getBundle(product)}
         photoFits={await photoFits(product.images)}
-        delivery={(await getSettings()).delivery}
         reviews={
           <ProductReviews
             slug={product.slug}
