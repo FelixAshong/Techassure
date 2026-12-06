@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductDetailPage } from "@/components/product/ProductDetailPage";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { CONDITIONS } from "@/lib/types";
-import { getProductBySlug, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
+import { getBundle, getProductBySlug, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
 import { approvedReviews } from "@/server/services/reviews";
 import { getSettings } from "@/server/services/settings";
 
@@ -64,6 +64,7 @@ export default async function ProductRoute({ params }: PageProps) {
         product={product}
         card={card}
         related={await getRelated(product)}
+        bundle={await getBundle(product)}
         delivery={(await getSettings()).delivery}
         reviews={
           <ProductReviews
