@@ -33,7 +33,7 @@ import { buildSeed } from "./seed";
  * not intended for multiple servers — that's what the real database is for.
  */
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export type Database = {
   version: number;
