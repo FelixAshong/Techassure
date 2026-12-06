@@ -155,11 +155,16 @@ export function ProductForm({ product, imageLibrary, canEdit }: { product?: Prod
               <Plus size={14} /> Add variant
             </button>
           </div>
+          <p className={s.muted}>
+            One row per combination. Separate options with &ldquo;|&rdquo; or &ldquo;·&rdquo;, in the same order on every row, e.g.{" "}
+            <code>256GB | eSIM | Unlocked</code> or <code>128GB | Wi-Fi + Cellular</code>. The product page shows a row of
+            choices for each (Storage, SIM, Network, Connectivity).
+          </p>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <thead>
                 <tr>
-                  <th>Option (e.g. 256GB)</th>
+                  <th>Options (e.g. 256GB | eSIM | Unlocked)</th>
                   <th>Price GH₵</th>
                   <th>Was GH₵</th>
                   <th>Stock</th>
