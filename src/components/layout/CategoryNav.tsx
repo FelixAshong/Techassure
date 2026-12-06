@@ -33,7 +33,7 @@ const NAV = [
   { label: "Sounds", href: "/shop?category=audio", Icon: Headphones },
   { label: "Gaming", href: "/shop?category=gaming", Icon: Gamepad2 },
   { label: "TVs", href: "/shop?category=televisions", Icon: Tv },
-  { label: "Air con", href: "/shop?category=air-conditioners", Icon: AirVent },
+  { label: "AC", href: "/shop?category=air-conditioners", Icon: AirVent },
   { label: "Accessories", href: "/shop?category=accessories", Icon: Plug },
   { label: "UK used", href: "/shop?condition=uk-used", Icon: BatteryMedium },
   { label: "Swap & Sell", href: "/swap", Icon: RefreshCcw },
