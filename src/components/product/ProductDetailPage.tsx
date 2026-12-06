@@ -411,7 +411,7 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, r
                 <li>
                   <Truck size={16} />
                   <span>
-                    <b>Delivery by our own rider:</b> we send you the price by SMS, WhatsApp and email when it&apos;s on its way, and you pay
+                    <b>Delivery by our own rider:</b>{" "}we send you the price by SMS, WhatsApp and email when it&apos;s on its way, and you pay
                     the rider when it arrives.
                   </span>
                 </li>
