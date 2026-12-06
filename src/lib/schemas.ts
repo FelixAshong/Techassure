@@ -44,6 +44,9 @@ export const checkoutSchema = z
       region: z.string().max(40).optional(),
       city: z.string().max(60).optional(),
       address: z.string().trim().max(240).optional(),
+      houseInfo: z.string().trim().max(120).optional(),
+      altPhone: z.union([z.literal("").transform(() => undefined), ghanaPhone]).optional(),
+      riderNote: z.string().trim().max(300).optional(),
     }),
     payment: z.object({
       // Online orders are paid by mobile money or on pickup/delivery; card and bank are in-store only.
@@ -166,6 +169,8 @@ export type ProductInput = z.infer<typeof productInput>;
 export const orderStatusUpdate = z.object({
   status: z.enum(ORDER_STATUSES),
   note: z.string().trim().max(300).optional(),
+  /** Rider fee in GH₵, needed when a delivery order goes out. */
+  riderFee: z.coerce.number().min(0).max(100_000).optional(),
 });
 
 export const paymentStatusUpdate = z.object({
