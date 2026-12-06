@@ -28,12 +28,12 @@ function Head({ title, href, link = "View All" }: { title: string; href: string;
 }
 
 /** Design 05 trust bar. */
-export function TrustBar({ freeThreshold }: { freeThreshold: number }) {
+export function TrustBar() {
   const items = [
     {
       Icon: Truck,
       title: "Delivery across Ghana",
-      text: `Free in Accra over ${formatGHS(freeThreshold)}`,
+      text: "By our own riders",
     },
     {
       Icon: ShieldCheck,
