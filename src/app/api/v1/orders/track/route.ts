@@ -12,7 +12,7 @@ export const POST = handler(async (req: Request) => {
     status: o.status,
     createdAt: o.createdAt,
     total: o.total,
-    delivery: { method: o.delivery.method, city: o.delivery.city, region: o.delivery.region },
+    delivery: { method: o.delivery.method, branch: o.delivery.branch, city: o.delivery.city, region: o.delivery.region },
     payment: { method: o.payment.method, status: o.payment.status },
     lines: o.lines.map(({ name, variantLabel, color, image, quantity, unitPrice }) => ({
       name, variantLabel, color, image, quantity, unitPrice,
