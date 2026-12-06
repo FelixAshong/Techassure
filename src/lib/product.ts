@@ -5,6 +5,18 @@ import { CATEGORIES, type Product, type ProductCardDTO, type ProductVariant } fr
 
 const NEW_WINDOW_MS = 1000 * 60 * 60 * 24 * 21;
 
+/**
+ * The product's main photo for thumbnails (orders, admin, link previews). A product can have no
+ * gallery photos yet (the product page then says photos are coming), so fall back to the card image.
+ */
+export const leadImage = (p: Product) => p.images[0] ?? p.cardImage ?? "/images/logo-mark.png";
+
+/** A photo shows a colour when its file name has "-<colour>" in it, e.g. "iphone-12-black-pair.png". */
+export const photoShowsColor = (src: string, color: string) => src.includes(`-${color.toLowerCase().replace(/\s+/g, "-")}`);
+
+/** Start on the colour the first photo shows, so the picked swatch and the photo agree. */
+export const openingColor = (p: Product) => p.colors.find((c) => p.images[0] && photoShowsColor(p.images[0], c)) ?? p.colors[0];
+
 export const totalStock = (p: Product) => p.variants.reduce((n, v) => n + v.stock, 0);
 
 /** Cheapest purchasable variant (falls back to cheapest overall when sold out). */
@@ -33,7 +45,7 @@ export function toCard(p: Product): ProductCardDTO {
     brand: p.brand,
     category: p.category,
     condition: p.condition,
-    image: p.cardImage ?? p.images[0],
+    image: p.cardImage ?? leadImage(p),
     price: v.price,
     originalPrice: v.compareAtPrice,
     badge,
@@ -44,7 +56,7 @@ export function toCard(p: Product): ProductCardDTO {
     inStock,
     defaultVariantId: v.id,
     defaultVariantLabel: v.label,
-    defaultColor: p.colors[0],
+    defaultColor: openingColor(p),
     warrantyMonths: p.warrantyMonths || undefined,
   };
 }
@@ -57,6 +69,6 @@ export function categoryTiles(products: Product[]) {
     const inCat = products.filter((p) => p.category === c.slug);
     if (!inCat.length) return [];
     const pick = inCat.find((p) => p.featured) ?? inCat[0];
-    return [{ slug: c.slug, name: c.short, count: inCat.length, image: { src: pick.cardImage ?? pick.images[0], alt: "" } }];
+    return [{ slug: c.slug, name: c.short, count: inCat.length, image: { src: pick.cardImage ?? leadImage(pick), alt: "" } }];
   });
 }
