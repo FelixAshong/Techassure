@@ -1,0 +1,217 @@
+Category,Product,Slug,Condition,Colour,Status,Current file,Name the new file
+Smartphones,iPhone 12,iphone-12,UK used,Blue,have,iphone-12-blue.png,iphone-12-blue.png
+Smartphones,iPhone 12,iphone-12,UK used,Black,need,,iphone-12-black.png
+Smartphones,iPhone 12,iphone-12,UK used,White,need,,iphone-12-white.png
+Smartphones,iPhone 13,iphone-13,UK used,Midnight,have,iphone-13-midnight.png,iphone-13-midnight.png
+Smartphones,iPhone 13,iphone-13,UK used,Starlight,need,,iphone-13-starlight.png
+Smartphones,iPhone 13,iphone-13,UK used,Blue,need,,iphone-13-blue.png
+Smartphones,iPhone 13 Pro,iphone-13-pro,UK used,Sierra Blue,rename,iphone-13-pro-blue.png,iphone-13-pro-sierra-blue.png
+Smartphones,iPhone 13 Pro,iphone-13-pro,UK used,Graphite,need,,iphone-13-pro-graphite.png
+Smartphones,iPhone 14,iphone-14,UK used,Midnight,have,iphone-14-midnight.png,iphone-14-midnight.png
+Smartphones,iPhone 14 Pro,iphone-14-pro,UK used,Space Black,rename,iphone-14-pro-black.png,iphone-14-pro-space-black.png
+Smartphones,iPhone 14 Pro,iphone-14-pro,UK used,Deep Purple,need,,iphone-14-pro-deep-purple.png
+Smartphones,iPhone 14 Pro,iphone-14-pro,UK used,Gold,need,,iphone-14-pro-gold.png
+Smartphones,iPhone 15,iphone-15,UK used,Blue,have,iphone-15-blue.png,iphone-15-blue.png
+Smartphones,iPhone 15,iphone-15,UK used,Black,need,,iphone-15-black.png
+Smartphones,iPhone 15,iphone-15,UK used,Pink,need,,iphone-15-pink.png
+Smartphones,iPhone 15 Pro,iphone-15-pro,UK used,Natural Titanium,need,,iphone-15-pro-natural-titanium.png
+Smartphones,iPhone 15 Pro,iphone-15-pro,UK used,Blue Titanium,need,,iphone-15-pro-blue-titanium.png
+Smartphones,iPhone 15 Pro,iphone-15-pro,UK used,Black Titanium,need,,iphone-15-pro-black-titanium.png
+Smartphones,iPhone 16,iphone-16,New,Black,have,iphone-16-black.png,iphone-16-black.png
+Smartphones,iPhone 16,iphone-16,New,Teal,have,iphone-16-teal.png,iphone-16-teal.png
+Smartphones,iPhone 16,iphone-16,New,Ultramarine,have,iphone-16-ultramarine.png,iphone-16-ultramarine.png
+Smartphones,iPhone 16,iphone-16,New,Pink,need,,iphone-16-pink.png
+Smartphones,iPhone 16,iphone-16,New,White,need,,iphone-16-white.png
+Smartphones,iPhone 16 Pro,iphone-16-pro,UK used,Desert Titanium,need,,iphone-16-pro-desert-titanium.png
+Smartphones,iPhone 16 Pro,iphone-16-pro,UK used,White Titanium,need,,iphone-16-pro-white-titanium.png
+Smartphones,iPhone 16 Pro Max,iphone-16-pro-max,UK used,Desert Titanium,need,,iphone-16-pro-max-desert-titanium.png
+Smartphones,iPhone 16 Pro Max,iphone-16-pro-max,UK used,Natural Titanium,need,,iphone-16-pro-max-natural-titanium.png
+Smartphones,iPhone 16 Pro Max,iphone-16-pro-max,UK used,Black Titanium,need,,iphone-16-pro-max-black-titanium.png
+Smartphones,iPhone 16e,iphone-16e,New,White,have,iphone-16e-white.png,iphone-16e-white.png
+Smartphones,iPhone 16e,iphone-16e,New,Black,need,,iphone-16e-black.png
+Smartphones,iPhone 17,iphone-17,New,Black,have,iphone-17-black.png,iphone-17-black.png
+Smartphones,iPhone 17,iphone-17,New,Lavender,have,iphone-17-lavender-2.png,iphone-17-lavender.png
+Smartphones,iPhone 17,iphone-17,New,Sage,have,iphone-17-sage.png,iphone-17-sage.png
+Smartphones,iPhone 17,iphone-17,New,Mist Blue,need,,iphone-17-mist-blue.png
+Smartphones,iPhone 17,iphone-17,New,White,need,,iphone-17-white.png
+Smartphones,iPhone 17 Pro,iphone-17-pro,New,Deep Blue,rename,iphone-17-pro-deepblue.png,iphone-17-pro-deep-blue.png
+Smartphones,iPhone 17 Pro,iphone-17-pro,New,Silver,have,iphone-17-pro-silver-2.png,iphone-17-pro-silver.png
+Smartphones,iPhone 17 Pro,iphone-17-pro,New,Cosmic Orange,need,,iphone-17-pro-cosmic-orange.png
+Smartphones,iPhone 17 Pro Max,iphone-17-pro-max,New,Cosmic Orange,rename,iphone-17-pro-max-orange.png,iphone-17-pro-max-cosmic-orange.png
+Smartphones,iPhone 17 Pro Max,iphone-17-pro-max,New,Deep Blue,need,,iphone-17-pro-max-deep-blue.png
+Smartphones,iPhone 17 Pro Max,iphone-17-pro-max,New,Silver,need,,iphone-17-pro-max-silver.png
+Smartphones,iPhone 18 Pro Max,iphone-18-pro-max,New,Burgundy,have,iphone-18-pro-max-burgundy-pair.png,iphone-18-pro-max-burgundy.png
+Smartphones,iPhone 18 Pro Max,iphone-18-pro-max,New,Silver,have,iphone-18-pro-max-silver-pair.png,iphone-18-pro-max-silver.png
+Smartphones,iPhone 18 Pro Max,iphone-18-pro-max,New,Glacier Blue,have,iphone-18-pro-max-glacier-blue-pair.png,iphone-18-pro-max-glacier-blue.png
+Smartphones,iPhone 18 Pro Max,iphone-18-pro-max,New,Black,have,iphone-18-pro-max-black-pair.png,iphone-18-pro-max-black.png
+Smartphones,iPhone Air,iphone-air,New,Sky Blue,rename,iphone-air-skyblue.png,iphone-air-sky-blue.png
+Smartphones,iPhone Air,iphone-air,New,Space Black,need,,iphone-air-space-black.png
+Smartphones,iPhone Air,iphone-air,New,Cloud White,need,,iphone-air-cloud-white.png
+Smartphones,iPhone Air,iphone-air,New,Light Gold,need,,iphone-air-light-gold.png
+Smartphones,Samsung Galaxy A36 5G,samsung-galaxy-a36-5g,New,Awesome Lime,need,,samsung-galaxy-a36-5g-awesome-lime.png
+Smartphones,Samsung Galaxy A36 5G,samsung-galaxy-a36-5g,New,Awesome Black,need,,samsung-galaxy-a36-5g-awesome-black.png
+Smartphones,Samsung Galaxy A36 5G,samsung-galaxy-a36-5g,New,Awesome Lavender,need,,samsung-galaxy-a36-5g-awesome-lavender.png
+Smartphones,Samsung Galaxy A56 5G,samsung-galaxy-a56-5g,New,Awesome Lightgray,need,,samsung-galaxy-a56-5g-awesome-lightgray.png
+Smartphones,Samsung Galaxy A56 5G,samsung-galaxy-a56-5g,New,Awesome Graphite,need,,samsung-galaxy-a56-5g-awesome-graphite.png
+Smartphones,Samsung Galaxy A56 5G,samsung-galaxy-a56-5g,New,Awesome Olive,need,,samsung-galaxy-a56-5g-awesome-olive.png
+Smartphones,Samsung Galaxy S24 Ultra,samsung-galaxy-s24-ultra,UK used,Titanium Black,rename,galaxy-s24-ultra-black.png,samsung-galaxy-s24-ultra-titanium-black.png
+Smartphones,Samsung Galaxy S24 Ultra,samsung-galaxy-s24-ultra,UK used,Titanium Gray,rename,galaxy-s24-ultra-gray.png,samsung-galaxy-s24-ultra-titanium-gray.png
+Smartphones,Samsung Galaxy S25,samsung-galaxy-s25,New,Navy,need,,samsung-galaxy-s25-navy.png
+Smartphones,Samsung Galaxy S25,samsung-galaxy-s25,New,Icyblue,need,,samsung-galaxy-s25-icyblue.png
+Smartphones,Samsung Galaxy S25,samsung-galaxy-s25,New,Mint,need,,samsung-galaxy-s25-mint.png
+Smartphones,Samsung Galaxy S25 FE,samsung-galaxy-s25-fe,New,Navy,need,,samsung-galaxy-s25-fe-navy.png
+Smartphones,Samsung Galaxy S25 FE,samsung-galaxy-s25-fe,New,Icyblue,need,,samsung-galaxy-s25-fe-icyblue.png
+Smartphones,Samsung Galaxy S25 FE,samsung-galaxy-s25-fe,New,White,need,,samsung-galaxy-s25-fe-white.png
+Smartphones,Samsung Galaxy S25 Ultra,samsung-galaxy-s25-ultra,New,Titanium Black,need,,samsung-galaxy-s25-ultra-titanium-black.png
+Smartphones,Samsung Galaxy S25 Ultra,samsung-galaxy-s25-ultra,New,Titanium Silverblue,need,,samsung-galaxy-s25-ultra-titanium-silverblue.png
+Smartphones,Samsung Galaxy S25 Ultra,samsung-galaxy-s25-ultra,New,Titanium Gray,need,,samsung-galaxy-s25-ultra-titanium-gray.png
+Smartphones,Samsung Galaxy S25+,samsung-galaxy-s25-plus,New,Navy,need,,samsung-galaxy-s25-plus-navy.png
+Smartphones,Samsung Galaxy S25+,samsung-galaxy-s25-plus,New,Icyblue,need,,samsung-galaxy-s25-plus-icyblue.png
+Smartphones,Samsung Galaxy S25+,samsung-galaxy-s25-plus,New,Silver Shadow,need,,samsung-galaxy-s25-plus-silver-shadow.png
+Smartphones,Samsung Galaxy S26 Ultra,samsung-galaxy-s26-ultra,New,Black,have,galaxy-s26-ultra-black.png,samsung-galaxy-s26-ultra-black.png
+Smartphones,Samsung Galaxy S26 Ultra,samsung-galaxy-s26-ultra,New,Violet,have,galaxy-s26-ultra-violet.png,samsung-galaxy-s26-ultra-violet.png
+Smartphones,Samsung Galaxy S26 Ultra,samsung-galaxy-s26-ultra,New,Silver,have,galaxy-s26-ultra-silver.png,samsung-galaxy-s26-ultra-silver.png
+Smartphones,Samsung Galaxy Z Fold7,samsung-galaxy-z-fold7,New,Jet Black,need,,samsung-galaxy-z-fold7-jet-black.png
+Smartphones,Samsung Galaxy Z Fold7,samsung-galaxy-z-fold7,New,Blue Shadow,need,,samsung-galaxy-z-fold7-blue-shadow.png
+Smartphones,Samsung Galaxy Z Fold7,samsung-galaxy-z-fold7,New,Silver Shadow,need,,samsung-galaxy-z-fold7-silver-shadow.png
+Smartphones,Samsung Galaxy Z Fold7,samsung-galaxy-z-fold7,New,Mint,have,galaxy-z-fold7-mint.png,samsung-galaxy-z-fold7-mint.png
+Laptops & Computers,Acer Nitro V 15,acer-nitro-v-15,New,Obsidian Black,need,,acer-nitro-v-15-obsidian-black.png
+Laptops & Computers,Dell 14 Laptop,dell-14-laptop,New,Ice Blue,need,,dell-14-laptop-ice-blue.png
+Laptops & Computers,Dell 16 Laptop,dell-16-laptop,New,Ice Blue,need,,dell-16-laptop-ice-blue.png
+Laptops & Computers,Dell Latitude 7290,dell-latitude-7290,UK used,Black,need,,dell-latitude-7290-black.png
+Laptops & Computers,Dell XPS 13,dell-xps-13,New,Platinum,need,,dell-xps-13-platinum.png
+Laptops & Computers,Dell XPS 14,dell-xps-14,New,Graphite,need,,dell-xps-14-graphite.png
+Laptops & Computers,HP 15s,hp-15s,New,Silver,need,,hp-15s-silver.png
+Laptops & Computers,HP EliteBook 840 G6,hp-elitebook-840-g6,UK used,Silver,need,,hp-elitebook-840-g6-silver.png
+Laptops & Computers,HP OmniBook 5 AI,hp-omnibook-5-ai,New,Atmospheric Blue,need,,hp-omnibook-5-ai-atmospheric-blue.png
+Laptops & Computers,HP Pavilion 14,hp-pavilion-14,New,Silver,need,,hp-pavilion-14-silver.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Blue,have,imac-24-m4-blue.png,imac-24-m4-blue.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Silver,have,imac-24-m4-silver.png,imac-24-m4-silver.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Green,need,,imac-24-m4-green.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Pink,need,,imac-24-m4-pink.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Yellow,need,,imac-24-m4-yellow.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Orange,need,,imac-24-m4-orange.png
+Laptops & Computers,"iMac 24"" M4",imac-24-m4,New,Purple,need,,imac-24-m4-purple.png
+Laptops & Computers,Lenovo IdeaPad Slim 3i,lenovo-ideapad-slim-3i,New,Arctic Grey,need,,lenovo-ideapad-slim-3i-arctic-grey.png
+Laptops & Computers,Lenovo ThinkPad E14 Gen 7,lenovo-thinkpad-e14-gen-7,New,Black,need,,lenovo-thinkpad-e14-gen-7-black.png
+Laptops & Computers,Lenovo ThinkPad L14 Gen 1,lenovo-thinkpad-l14-gen-1,UK used,Black,need,,lenovo-thinkpad-l14-gen-1-black.png
+Laptops & Computers,"MacBook Air 13"" M4",macbook-air-13-m4,New,Sky Blue,rename,macbook-air-13-skyblue.png,macbook-air-13-m4-sky-blue.png
+Laptops & Computers,"MacBook Air 13"" M4",macbook-air-13-m4,New,Midnight,have,macbook-air-13-midnight.png,macbook-air-13-m4-midnight.png
+Laptops & Computers,"MacBook Air 13"" M4",macbook-air-13-m4,New,Starlight,need,,macbook-air-13-m4-starlight.png
+Laptops & Computers,"MacBook Air 13"" M4",macbook-air-13-m4,New,Silver,need,,macbook-air-13-m4-silver.png
+Laptops & Computers,"MacBook Air 13"" M5",macbook-air-13-m5,New,Midnight,need,,macbook-air-13-m5-midnight.png
+Laptops & Computers,"MacBook Air 13"" M5",macbook-air-13-m5,New,Sky Blue,need,,macbook-air-13-m5-sky-blue.png
+Laptops & Computers,"MacBook Air 13"" M5",macbook-air-13-m5,New,Starlight,need,,macbook-air-13-m5-starlight.png
+Laptops & Computers,"MacBook Air 13"" M5",macbook-air-13-m5,New,Silver,need,,macbook-air-13-m5-silver.png
+Laptops & Computers,"MacBook Air 15"" M4",macbook-air-15-m4,New,Starlight,have,macbook-air-15-starlight.png,macbook-air-15-m4-starlight.png
+Laptops & Computers,"MacBook Air 15"" M4",macbook-air-15-m4,New,Midnight,need,,macbook-air-15-m4-midnight.png
+Laptops & Computers,"MacBook Air 15"" M4",macbook-air-15-m4,New,Sky Blue,need,,macbook-air-15-m4-sky-blue.png
+Laptops & Computers,"MacBook Air 15"" M4",macbook-air-15-m4,New,Silver,need,,macbook-air-15-m4-silver.png
+Laptops & Computers,"MacBook Neo 13""",macbook-neo-13,New,Silver,need,,macbook-neo-13-silver.png
+Laptops & Computers,"MacBook Neo 13""",macbook-neo-13,New,Blush,need,,macbook-neo-13-blush.png
+Laptops & Computers,"MacBook Neo 13""",macbook-neo-13,New,Citrus,need,,macbook-neo-13-citrus.png
+Laptops & Computers,"MacBook Neo 13""",macbook-neo-13,New,Indigo,need,,macbook-neo-13-indigo.png
+Laptops & Computers,"MacBook Pro 14"" M6",macbook-pro-14-m6,New,Space Black,rename,macbook-pro-m6-black.png,macbook-pro-14-m6-space-black.png
+Laptops & Computers,"MacBook Pro 14"" M6",macbook-pro-14-m6,New,Silver,need,,macbook-pro-14-m6-silver.png
+Laptops & Computers,MacBook Pro M5 Pro,macbook-pro-m5-pro,New,Space Black,rename,macbook-pro-m5-pro-black.png,macbook-pro-m5-pro-space-black.png
+Laptops & Computers,MacBook Pro M5 Pro,macbook-pro-m5-pro,New,Silver,need,,macbook-pro-m5-pro-silver.png
+iPads & Tablets,iPad 10th Gen,ipad-10th-gen,New,Blue,have,ipad-10-blue.png,ipad-10th-gen-blue.png
+iPads & Tablets,iPad 10th Gen,ipad-10th-gen,New,Silver,need,,ipad-10th-gen-silver.png
+iPads & Tablets,iPad 10th Gen,ipad-10th-gen,New,Pink,need,,ipad-10th-gen-pink.png
+iPads & Tablets,iPad 11th Gen (A16),ipad-11th-gen-a16,New,Yellow,have,ipad-11-yellow.png,ipad-11th-gen-a16-yellow.png
+iPads & Tablets,iPad 11th Gen (A16),ipad-11th-gen-a16,New,Blue,need,,ipad-11th-gen-a16-blue.png
+iPads & Tablets,iPad 11th Gen (A16),ipad-11th-gen-a16,New,Pink,need,,ipad-11th-gen-a16-pink.png
+iPads & Tablets,iPad 11th Gen (A16),ipad-11th-gen-a16,New,Silver,need,,ipad-11th-gen-a16-silver.png
+iPads & Tablets,"iPad Air 13"" M4",ipad-air-13-m4,New,Blue,have,ipad-air-13-blue.png,ipad-air-13-m4-blue.png
+iPads & Tablets,"iPad Air 13"" M4",ipad-air-13-m4,New,Purple,have,ipad-air-13-purple.png,ipad-air-13-m4-purple.png
+iPads & Tablets,"iPad Air 13"" M4",ipad-air-13-m4,New,Starlight,need,,ipad-air-13-m4-starlight.png
+iPads & Tablets,"iPad Air 13"" M4",ipad-air-13-m4,New,Space Grey,need,,ipad-air-13-m4-space-grey.png
+iPads & Tablets,iPad mini (A17 Pro),ipad-mini-a17-pro,New,Blue,have,ipad-mini-blue.png,ipad-mini-a17-pro-blue.png
+iPads & Tablets,iPad mini (A17 Pro),ipad-mini-a17-pro,New,Purple,need,,ipad-mini-a17-pro-purple.png
+iPads & Tablets,iPad mini (A17 Pro),ipad-mini-a17-pro,New,Starlight,need,,ipad-mini-a17-pro-starlight.png
+iPads & Tablets,iPad mini (A17 Pro),ipad-mini-a17-pro,New,Space Gray,need,,ipad-mini-a17-pro-space-gray.png
+iPads & Tablets,"iPad Pro 11"" M4",ipad-pro-11-m4,UK used,Space Black,rename,ipad-pro-11-black.png,ipad-pro-11-m4-space-black.png
+iPads & Tablets,"iPad Pro 13"" M5",ipad-pro-13-m5,New,Space Black,rename,ipad-pro-13-m5-spaceblack.png,ipad-pro-13-m5-space-black.png
+iPads & Tablets,"iPad Pro 13"" M5",ipad-pro-13-m5,New,Silver,need,,ipad-pro-13-m5-silver.png
+iPads & Tablets,Samsung Galaxy Tab A11,samsung-galaxy-tab-a11,New,Gray,need,,samsung-galaxy-tab-a11-gray.png
+iPads & Tablets,Samsung Galaxy Tab A11,samsung-galaxy-tab-a11,New,Silver,need,,samsung-galaxy-tab-a11-silver.png
+iPads & Tablets,Samsung Galaxy Tab A9+,samsung-galaxy-tab-a9-plus,New,Graphite,need,,samsung-galaxy-tab-a9-plus-graphite.png
+iPads & Tablets,Samsung Galaxy Tab A9+,samsung-galaxy-tab-a9-plus,New,Silver,need,,samsung-galaxy-tab-a9-plus-silver.png
+iPads & Tablets,Samsung Galaxy Tab S10 FE+,samsung-galaxy-tab-s10-fe-plus,New,Gray,need,,samsung-galaxy-tab-s10-fe-plus-gray.png
+iPads & Tablets,Samsung Galaxy Tab S10 FE+,samsung-galaxy-tab-s10-fe-plus,New,Silver,need,,samsung-galaxy-tab-s10-fe-plus-silver.png
+iPads & Tablets,Samsung Galaxy Tab S10 FE+,samsung-galaxy-tab-s10-fe-plus,New,Blue,need,,samsung-galaxy-tab-s10-fe-plus-blue.png
+iPads & Tablets,Samsung Galaxy Tab S10+,samsung-galaxy-tab-s10-plus,New,Moonstone Gray,need,,samsung-galaxy-tab-s10-plus-moonstone-gray.png
+iPads & Tablets,Samsung Galaxy Tab S10+,samsung-galaxy-tab-s10-plus,New,Platinum Silver,need,,samsung-galaxy-tab-s10-plus-platinum-silver.png
+Sounds,AirPods 4,airpods-4,New,White,need,,airpods-4-white.png
+Sounds,AirPods Max (USB-C),airpods-max-usb-c,New,Blue,have,airpods-max-blue.png,airpods-max-usb-c-blue.png
+Sounds,AirPods Max (USB-C),airpods-max-usb-c,New,Midnight,need,,airpods-max-usb-c-midnight.png
+Sounds,AirPods Max (USB-C),airpods-max-usb-c,New,Starlight,need,,airpods-max-usb-c-starlight.png
+Sounds,AirPods Max (USB-C),airpods-max-usb-c,New,Purple,need,,airpods-max-usb-c-purple.png
+Sounds,AirPods Max (USB-C),airpods-max-usb-c,New,Orange,need,,airpods-max-usb-c-orange.png
+Sounds,AirPods Pro 3,airpods-pro-3,New,White,need,,airpods-pro-3-white.png
+Sounds,Beats Pill,beats-pill,New,Matte Black,need,,beats-pill-matte-black.png
+Sounds,Beats Solo Pro,beats-solo-pro,New,Black,have,beats-solo-pro-black.png,beats-solo-pro-black.png
+Sounds,Beats Solo Pro,beats-solo-pro,New,Ivory,have,beats-solo-pro-ivory.png,beats-solo-pro-ivory.png
+Sounds,Beats Solo Pro,beats-solo-pro,New,Grey,have,beats-solo-pro-grey.png,beats-solo-pro-grey.png
+Sounds,Beats Studio Pro,beats-studio-pro,New,Black,need,,beats-studio-pro-black.png
+Sounds,Beats Studio Pro,beats-studio-pro,New,Navy,need,,beats-studio-pro-navy.png
+Sounds,Beats Studio Pro,beats-studio-pro,New,Sandstone,need,,beats-studio-pro-sandstone.png
+Sounds,Beats Studio Pro,beats-studio-pro,New,Deep Brown,need,,beats-studio-pro-deep-brown.png
+Sounds,Harman Kardon Onyx Studio 9,harman-kardon-onyx-studio-9,New,Black,need,,harman-kardon-onyx-studio-9-black.png
+Sounds,Harman Kardon Onyx Studio 9,harman-kardon-onyx-studio-9,New,Grey,need,,harman-kardon-onyx-studio-9-grey.png
+Sounds,JBL Boombox 3,jbl-boombox-3,New,Black,need,,jbl-boombox-3-black.png
+Sounds,JBL Charge 5,jbl-charge-5,New,Black,need,,jbl-charge-5-black.png
+Sounds,JBL Flip 6,jbl-flip-6,New,Black,need,,jbl-flip-6-black.png
+Sounds,JBL PartyBox Encore,jbl-partybox-encore,New,Black,need,,jbl-partybox-encore-black.png
+Sounds,JBL Tune 520BT,jbl-tune-520bt,New,Blue,have,jbl-tune-520bt-blue.png,jbl-tune-520bt-blue.png
+Sounds,JBL Tune 520BT,jbl-tune-520bt,New,Black,need,,jbl-tune-520bt-black.png
+Smartwatches,Apple Watch SE 3,apple-watch-se-3,New,Midnight,need,,apple-watch-se-3-midnight.png
+Smartwatches,Apple Watch SE 3,apple-watch-se-3,New,Starlight,need,,apple-watch-se-3-starlight.png
+Smartwatches,Apple Watch Ultra 4,apple-watch-ultra-4,New,Natural Titanium,need,,apple-watch-ultra-4-natural-titanium.png
+Smartwatches,Apple Watch Ultra 4,apple-watch-ultra-4,New,Black Titanium,need,,apple-watch-ultra-4-black-titanium.png
+Smartwatches,Samsung Galaxy Watch Ultra,samsung-galaxy-watch-ultra,New,Titanium Gray,need,,samsung-galaxy-watch-ultra-titanium-gray.png
+Smartwatches,Samsung Galaxy Watch Ultra,samsung-galaxy-watch-ultra,New,Titanium Silver,need,,samsung-galaxy-watch-ultra-titanium-silver.png
+Smartwatches,Samsung Galaxy Watch Ultra,samsung-galaxy-watch-ultra,New,Titanium White,need,,samsung-galaxy-watch-ultra-titanium-white.png
+Smartwatches,Samsung Galaxy Watch8,samsung-galaxy-watch8,New,Graphite,need,,samsung-galaxy-watch8-graphite.png
+Smartwatches,Samsung Galaxy Watch8,samsung-galaxy-watch8,New,Silver,need,,samsung-galaxy-watch8-silver.png
+Accessories,21D Full Glue Tempered Glass Screen Protector,21d-full-glue-tempered-glass-screen-protector,New,,have,tempered-glass-21d.png,21d-full-glue-tempered-glass-screen-protector.png
+Accessories,Apple 20W USB-C Power Adapter,apple-20w-usb-c-power-adapter,New,,have,apple-20w-adapter.png,apple-20w-usb-c-power-adapter.png
+Accessories,Apple AirTag,apple-airtag,New,White,need,,apple-airtag-white.png
+Accessories,Apple Magic Keyboard for iPad,apple-magic-keyboard-for-ipad,New,Black,need,,apple-magic-keyboard-for-ipad-black.png
+Accessories,Apple USB-C Woven Charge Cable,apple-usb-c-woven-charge-cable,New,White,need,,apple-usb-c-woven-charge-cable-white.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Yellow,need,,silicone-phone-case-yellow.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Sand,need,,silicone-phone-case-sand.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Peach,need,,silicone-phone-case-peach.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Lilac,need,,silicone-phone-case-lilac.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Mint,need,,silicone-phone-case-mint.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Red,need,,silicone-phone-case-red.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Pink,need,,silicone-phone-case-pink.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Teal,need,,silicone-phone-case-teal.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,White,need,,silicone-phone-case-white.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Black,need,,silicone-phone-case-black.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Navy,need,,silicone-phone-case-navy.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Wine,need,,silicone-phone-case-wine.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Forest Green,need,,silicone-phone-case-forest-green.png
+Accessories,Silicone Phone Case,silicone-phone-case,New,Purple,need,,silicone-phone-case-purple.png
+Gaming,DualSense Edge Wireless Controller,dualsense-edge-wireless-controller,New,White,need,,dualsense-edge-wireless-controller-white.png
+Gaming,DualSense Wireless Controller,dualsense-wireless-controller,New,White,need,,dualsense-wireless-controller-white.png
+Gaming,DualSense Wireless Controller,dualsense-wireless-controller,New,Midnight Black,need,,dualsense-wireless-controller-midnight-black.png
+Gaming,DualSense Wireless Controller,dualsense-wireless-controller,New,Cosmic Red,need,,dualsense-wireless-controller-cosmic-red.png
+Gaming,DualSense Wireless Controller,dualsense-wireless-controller,New,Galactic Purple,need,,dualsense-wireless-controller-galactic-purple.png
+Gaming,EA Sports FC 27 (PS5),ea-sports-fc-27-ps5,New,,have,ea-fc-27-ps5.png,ea-sports-fc-27-ps5.png
+Gaming,Grand Theft Auto VI (PS5),grand-theft-auto-vi-ps5,New,,have,gta-6-ps5.png,grand-theft-auto-vi-ps5.png
+Gaming,Nintendo Switch 2,nintendo-switch-2,New,Black,need,,nintendo-switch-2-black.png
+Gaming,PlayStation 5 Pro,playstation-5-pro,New,White,need,,playstation-5-pro-white.png
+Gaming,PlayStation 5 Slim,playstation-5-slim,New,White,need,,playstation-5-slim-white.png
+Gaming,PlayStation 5 Standard (Used),playstation-5-standard-used,UK used,White,need,,playstation-5-standard-used-white.png
+Gaming,Xbox Series X,xbox-series-x,New,Black,need,,xbox-series-x-black.png
+Televisions,Hisense A6 4K UHD Smart TV,hisense-a6-4k-uhd-smart-tv,New,Black,need,,hisense-a6-4k-uhd-smart-tv-black.png
+Televisions,"LG 65"" OLED evo C6 4K Smart TV",lg-65-oled-evo-c6-4k-smart-tv,New,Black,need,,lg-65-oled-evo-c6-4k-smart-tv-black.png
+Televisions,"LG 65"" QNED86A evo 4K Smart TV",lg-65-qned86a-evo-4k-smart-tv,New,Black,need,,lg-65-qned86a-evo-4k-smart-tv-black.png
+Televisions,LG UA85 4K UHD Smart TV,lg-ua85-4k-uhd-smart-tv,New,Black,need,,lg-ua85-4k-uhd-smart-tv-black.png
+Televisions,"Samsung 55"" Crystal UHD U8000F 4K Smart TV",samsung-55-crystal-uhd-u8000f-4k-smart-tv,New,Black,need,,samsung-55-crystal-uhd-u8000f-4k-smart-tv-black.png
+Televisions,"TCL 65"" P755 4K Google TV",tcl-65-p755-4k-google-tv,New,Black,need,,tcl-65-p755-4k-google-tv-black.png
+Televisions,TCL S5K QLED Smart TV,tcl-s5k-qled-smart-tv,New,Black,need,,tcl-s5k-qled-smart-tv-black.png
+Air Conditioners,Hisense Split Air Conditioner,hisense-split-air-conditioner,New,White,need,,hisense-split-air-conditioner-white.png
+Air Conditioners,Midea Unicool Inverter Split Air Conditioner,midea-unicool-inverter-split-air-conditioner,New,White,need,,midea-unicool-inverter-split-air-conditioner-white.png
+Air Conditioners,TCL 1.5HP Inverter Split Air Conditioner,tcl-15hp-inverter-split-air-conditioner,New,White,need,,tcl-15hp-inverter-split-air-conditioner-white.png
