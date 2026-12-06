@@ -39,11 +39,11 @@ export const POLICIES: Policy[] = [
   {
     slug: "delivery",
     title: "Delivery & pickup",
-    summary: "Pickup at UPSA, same-day Accra delivery and nationwide courier.",
+    summary: "Pickup in Accra or Kumasi, same-day Accra delivery and nationwide courier.",
     sections: [
       {
         heading: "Store pickup — free",
-        body: [`Collect from ${STORE.address} during opening hours (${STORE.hours}). We'll call when your order is ready. You can inspect your device before you pay on pickup.`],
+        body: [`Collect from our ${STORE.branches.map((b) => `${b.city} branch (${b.place})`).join(" or ")} during opening hours (${STORE.hours}). Choose the branch at checkout. We'll call when your order is ready. You can inspect your device before you pay on pickup.`],
       },
       {
         heading: "Delivery",
@@ -93,7 +93,7 @@ export const POLICIES: Policy[] = [
       },
       {
         heading: "Payment",
-        body: ["We accept Mobile Money, cards, bank transfer, and cash or MoMo on pickup/delivery. Bank-transfer orders are confirmed when funds arrive."],
+        body: ["Online orders are paid by Mobile Money (MTN MoMo, Telecel Cash or AT Money), or with cash or MoMo on pickup or delivery. In our stores we also take cards and bank transfer; bank-transfer orders are confirmed when funds arrive."],
       },
       {
         heading: "Swaps & trade-ins",
