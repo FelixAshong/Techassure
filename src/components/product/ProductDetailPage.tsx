@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -50,6 +50,8 @@ type Props = {
   related: ProductCardDTO[];
   /** "Frequently bought together" items. */
   bundle: ProductCardDTO[];
+  /** Cut-off (close-up) photos and where they meet the frame, e.g. "center bottom". */
+  photoFits: Record<string, string>;
   delivery: DeliveryConfig;
   reviews: React.ReactNode;
 };
@@ -60,7 +62,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Product page (design 04 "Bundle Beside the Details"): gallery and buy box on top, with colour
  * swatches and a Buy it now / Swap & save choice; tabs below with the bundle box beside them.
  */
-export function ProductDetailPage({ product, card, related, bundle, delivery, reviews }: Props) {
+export function ProductDetailPage({ product, card, related, bundle, photoFits, delivery, reviews }: Props) {
   const [activeImage, setActiveImage] = useState(0);
   const [tab, setTab] = useState<TabId>("description");
   const [mode, setMode] = useState<"buy" | "swap">("buy");
@@ -72,6 +74,7 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
   // The chosen colour's photos when it has any (named "-<colour>"), otherwise every photo.
   const colorShots = p.color ? product.images.filter((src) => photoShowsColor(src, p.color!)) : [];
   const gallery = colorShots.length ? colorShots : product.images;
+  const shown = gallery[activeImage] ?? gallery[0];
   const discount = percentOff(p.variant.price, p.variant.compareAtPrice);
   const category = CATEGORIES.find((c) => c.slug === product.category);
   const canSwap = SWAPPABLE.includes(product.category);
@@ -83,6 +86,12 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
     p.setColor(c);
     // The gallery switches to that colour's photos (e.g. ".../iphone-12-blue-pair.png"); start on its first.
     setActiveImage(0);
+  };
+  // Hover zoom on full product shots (mouse only, see CSS): magnify around the pointer by moving the zoom origin with it.
+  const aimZoom = (e: MouseEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--zoom-x", `${((e.clientX - box.left) / box.width) * 100}%`);
+    e.currentTarget.style.setProperty("--zoom-y", `${((e.clientY - box.top) / box.height) * 100}%`);
   };
   const openReviews = () => {
     setTab("reviews");
@@ -132,7 +141,7 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
       <div className={`container ${styles.content}`}>
         <section className={styles.hero}>
           <div className={styles.gallery}>
-            <div className={styles.stage}>
+            <div className={styles.stage} onMouseMove={gallery.length && !photoFits[shown] ? aimZoom : undefined}>
               <span className={discount ? styles.tagDeal : styles.tag}>{discount ? `-${discount}%` : CONDITIONS[product.condition]}</span>
               <button
                 type="button"
@@ -145,11 +154,12 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
               </button>
               {gallery.length ? (
                 <Image
-                  src={gallery[activeImage] ?? gallery[0]}
+                  src={shown}
                   alt={`${product.name}${p.color ? `, ${p.color}` : ""}`}
                   fill
-                  sizes="(max-width: 900px) 92vw, 640px"
-                  className={styles.stageImg}
+                  sizes="(max-width: 900px) 92vw, 1280px"
+                  className={photoFits[shown] ? styles.stageImgFlush : styles.stageImg}
+                  style={{ objectPosition: photoFits[shown] }}
                   loading="eager"
                   fetchPriority="high"
                 />
@@ -176,7 +186,7 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
                     aria-label={`Photo ${index + 1} of ${gallery.length}`}
                     aria-current={index === activeImage}
                   >
-                    <Image src={src} alt="" fill sizes="76px" />
+                    <Image src={src} alt="" fill sizes="76px" className={photoFits[src] ? styles.thumbFlush : undefined} style={{ objectPosition: photoFits[src] }} />
                   </button>
                 ))}
               </div>
@@ -548,7 +558,7 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
         {gallery.length > 0 && (
           <span className={styles.stickyImg}>
             {/* The gallery's photo, not the card image: card images (e.g. colour line-ups) are for product cards only. */}
-            <Image src={gallery[activeImage] ?? gallery[0]} alt="" fill sizes="44px" />
+            <Image src={shown} alt="" fill sizes="44px" />
           </span>
         )}
         <div>
