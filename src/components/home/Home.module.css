@@ -616,6 +616,15 @@
   transform: translate(-50%, var(--foot, 0%));
 }
 
+/* Side by side there is room above and to the left of the laptop: grow it into that space,
+   keeping its right edge inside the card. */
+@media (min-width: 1101px) {
+  .spotArt[data-wide] .spotP {
+    left: 41%;
+    width: 127%;
+  }
+}
+
 /* "40% OFF" type mark: tall condensed digits; the last digit has its lower-right corner cut
    away and "OFF" sits in the notch, with "%" up at its top right. */
 .offMark {
@@ -945,6 +954,22 @@
   .spotArt[data-wide] .spotP {
     width: auto;
     height: 150%;
+  }
+
+  /* A single product (no accessories) gets the whole art area, not the square stage, so a
+     wide photo like the iPhone lineup fills the card's width. */
+  .spotArt[data-solo]:not([data-wide]) .spotStage {
+    inset: 4% 0 0;
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .spotArt[data-solo]:not([data-wide]) .spotP {
+    left: 5%;
+    width: 90%;
+    height: 100%;
+    max-width: none;
+    object-position: 50% 100%;
   }
 }
 
