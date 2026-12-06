@@ -1,7 +1,7 @@
 import "server-only";
 import { inPreset, PRICE_PRESETS } from "@/components/shop/params";
 import type { Product } from "@/lib/types";
-import { primaryVariant, queryProducts } from "./catalog";
+import { leadImage, primaryVariant, queryProducts } from "./catalog";
 
 /** One link in the category dropdown ("Families & Promo", menu design 04). */
 export type MenuLink = { label: string; href: string; note?: string };
@@ -169,7 +169,7 @@ export async function categoryMenus(): Promise<Record<string, CategoryMenu>> {
         .map(({ label, href, from }) => ({ label, href, note: `from GH₵${from.toLocaleString("en-GH")}` })),
       conditions,
       refine,
-      deal: { name: best.name, slug: best.slug, price: v.price, was: v.compareAtPrice, image: best.images[0] },
+      deal: { name: best.name, slug: best.slug, price: v.price, was: v.compareAtPrice, image: leadImage(best) },
     };
   }
   return out;
