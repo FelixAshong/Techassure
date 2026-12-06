@@ -52,9 +52,12 @@ export const CATALOG: CatalogEntry[] = [
     images: img("iphone-17-pro-max-orange"),
     colors: ["Cosmic Orange", "Deep Blue", "Silver"],
     variants: [
-      ["256GB", 24500, undefined, 6], // flyer
-      ["512GB", 26500, undefined, 4], // flyer
-      ["1TB", 30500, undefined, 2],
+      ["256GB · Physical SIM", 24500, undefined, 4], // flyer
+      ["256GB · eSIM", 23500, undefined, 2],
+      ["512GB · Physical SIM", 26500, undefined, 3], // flyer
+      ["512GB · eSIM", 25500, undefined, 1],
+      ["1TB · Physical SIM", 30500, undefined, 1],
+      ["1TB · eSIM", 29500, undefined, 1],
     ],
     specs: { Display: '6.9" Super Retina XDR, 120Hz', Chip: "A19 Pro", Camera: "48MP Fusion ×3", SIM: "eSIM only, unlocked" },
     tags: ["iphone", "eSIM", "flagship"],
@@ -70,8 +73,10 @@ export const CATALOG: CatalogEntry[] = [
     images: img("iphone-17-pro-deepblue", "iphone-17-pro-silver-2"),
     colors: ["Deep Blue", "Silver", "Cosmic Orange"],
     variants: [
-      ["256GB", 22000, undefined, 5],
-      ["512GB", 24000, undefined, 3],
+      ["256GB · Physical SIM", 22000, undefined, 3],
+      ["256GB · eSIM", 21000, undefined, 2],
+      ["512GB · Physical SIM", 24000, undefined, 2],
+      ["512GB · eSIM", 23000, undefined, 1],
     ],
     specs: { Display: '6.3" Super Retina XDR, 120Hz', Chip: "A19 Pro", Camera: "48MP Fusion ×3", SIM: "eSIM only, unlocked" },
     tags: ["iphone", "eSIM"],
@@ -87,8 +92,8 @@ export const CATALOG: CatalogEntry[] = [
     images: img("iphone-air-skyblue", "iphone-air-colours"),
     colors: ["Sky Blue", "Space Black", "Cloud White", "Light Gold"],
     variants: [
-      ["256GB", 19000, undefined, 3],
-      ["512GB", 21000, undefined, 2],
+      ["256GB · eSIM", 19000, undefined, 3],
+      ["512GB · eSIM", 21000, undefined, 2],
     ],
     specs: { Display: '6.5" ProMotion', Chip: "A19 Pro", Thickness: "5.6mm", SIM: "eSIM only" },
     tags: ["iphone", "eSIM"],
@@ -104,8 +109,10 @@ export const CATALOG: CatalogEntry[] = [
     images: img("iphone-17-black", "iphone-17-lavender-2", "iphone-17-sage"),
     colors: ["Black", "Lavender", "Sage", "Mist Blue", "White"],
     variants: [
-      ["256GB", 15500, undefined, 7],
-      ["512GB", 17500, undefined, 3],
+      ["256GB · Physical SIM", 15500, undefined, 4],
+      ["256GB · eSIM", 14800, undefined, 3],
+      ["512GB · Physical SIM", 17500, undefined, 2],
+      ["512GB · eSIM", 16800, undefined, 1],
     ],
     specs: { Display: '6.3" ProMotion, 120Hz', Chip: "A19", Camera: "48MP Dual Fusion" },
     tags: ["iphone"],
@@ -252,8 +259,9 @@ export const CATALOG: CatalogEntry[] = [
     images: img("iphone-13-midnight"),
     colors: ["Midnight", "Starlight", "Blue"],
     variants: [
-      ["128GB", 4000, 4400, 6],
-      ["256GB", 4500, undefined, 2],
+      ["128GB · Unlocked", 4000, 4400, 4],
+      ["128GB · Locked", 3500, undefined, 2],
+      ["256GB · Unlocked", 4500, undefined, 2],
     ],
     specs: { Display: '6.1" Super Retina XDR', Chip: "A15 Bionic" },
     tags: ["iphone", "uk used", "budget"],
@@ -271,9 +279,10 @@ export const CATALOG: CatalogEntry[] = [
     colors: ["Pacific Blue", "Graphite", "Gold", "Silver"],
     // Prices sit within the Dec 2026 Accra market for UK used units (about GH₵3,900–5,000).
     variants: [
-      ["128GB", 4300, undefined, 3],
-      ["256GB", 4700, undefined, 2],
-      ["512GB", 5200, undefined, 1],
+      ["128GB · Unlocked", 4300, undefined, 2],
+      ["128GB · Locked", 3800, undefined, 1],
+      ["256GB · Unlocked", 4700, undefined, 2],
+      ["512GB · Unlocked", 5200, undefined, 1],
     ],
     specs: {
       Display: '6.7" Super Retina XDR OLED',
@@ -299,8 +308,9 @@ export const CATALOG: CatalogEntry[] = [
     cardImage: "/images/products/iphone-12-colours.png",
     colors: ["Blue", "Black"],
     variants: [
-      ["64GB", 2700, undefined, 0],
-      ["128GB", 2950, undefined, 4],
+      ["64GB · Unlocked", 2700, undefined, 0],
+      ["128GB · Unlocked", 2950, undefined, 3],
+      ["128GB · Locked", 2500, undefined, 1],
     ],
     specs: { Display: '6.1" OLED', Chip: "A14 Bionic", Network: "5G" },
     tags: ["iphone", "uk used", "budget"],
@@ -486,7 +496,8 @@ export const CATALOG: CatalogEntry[] = [
     images: img("ipad-11-yellow"),
     colors: ["Yellow", "Blue", "Pink", "Silver"],
     variants: [
-      ["128GB · Wi-Fi only", 5200, 5700, 6], // Threads "reduction sale" (was the earlier flyer price)
+      ["128GB · Wi-Fi only", 5200, 5700, 4], // Threads "reduction sale" (was the earlier flyer price)
+      ["128GB · Wi-Fi + Cellular", 6700, undefined, 2],
       ["256GB · Wi-Fi only", 6200, 7900, 3], // Threads "reduction sale" (was the earlier flyer price)
     ],
     specs: { Display: '11" Liquid Retina', Chip: "A16", Connectivity: "Wi-Fi 6" },
@@ -603,9 +614,9 @@ export const CATALOG: CatalogEntry[] = [
     cardImage: "/images/products/iphone-18-pro-max-card.png",
     colors: ["Burgundy", "Silver", "Glacier Blue", "Black"],
     variants: [
-      ["256GB · eSIM", 17999, 19500, 5], // flyer
-      ["256GB · Physical SIM", 18900, 21000, 4], // flyer
-      ["256GB · eSIM Locked", 12000, 14500, 3], // flyer
+      ["256GB · eSIM · Unlocked", 17999, 19500, 5], // flyer
+      ["256GB · Physical SIM · Unlocked", 18900, 21000, 4], // flyer
+      ["256GB · eSIM · Locked", 12000, 14500, 3], // flyer
     ],
     specs: { Storage: "256GB", SIM: "eSIM, physical SIM or locked eSIM", Warranty: "1 year" },
     tags: ["iphone", "eSIM", "flagship", "mega sales"],
@@ -683,6 +694,7 @@ export const CATALOG: CatalogEntry[] = [
     colors: ["Blue", "Purple", "Starlight", "Space Grey"],
     variants: [
       ["128GB · Wi-Fi only", 10500, undefined, 3], // flyer
+      ["128GB · Wi-Fi + Cellular", 12000, undefined, 1],
       ["256GB · Wi-Fi only", 12800, undefined, 2], // flyer
     ],
     specs: { Display: '13" Liquid Retina', Chip: "Apple M4", Warranty: "1 year" },
