@@ -709,3 +709,8 @@
     transition: none !important;
   }
 }
+
+/* A category with nothing under the current filters: still there (so shoppers see it exists), but faded. */
+.tiles li[data-empty] {
+  opacity: 0.45;
+}
