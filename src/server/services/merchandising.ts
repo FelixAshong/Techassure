@@ -1,7 +1,7 @@
 import "server-only";
 import { percentOff } from "@/lib/money";
 import { estimateTradeIn } from "@/lib/trade-in";
-import { categoryTiles } from "@/lib/product";
+import { categoryTiles, leadImage } from "@/lib/product";
 import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
 import { queryProducts, toCard } from "./catalog";
@@ -119,7 +119,7 @@ export async function homePageData(settings: StoreSettings) {
   const product = (slug: string) => bySlug.get(slug);
   const image = (slug: string, i = 0) => {
     const p = product(slug);
-    return p ? { src: p.images[i] ?? p.images[0], alt: p.name } : undefined;
+    return p ? { src: p.images[i] ?? leadImage(p), alt: p.name } : undefined;
   };
 
   const swapUpTo = estimateTradeIn({ ...SPOTLIGHT.swapExample, grade: "good", issues: [] })?.max ?? 0;
@@ -134,7 +134,7 @@ export async function homePageData(settings: StoreSettings) {
         href: `/product/${p.slug}`,
         price,
         was,
-        image: { src: "photo" in cfg ? cfg.photo : p.images[0], alt: p.name },
+        image: { src: "photo" in cfg ? cfg.photo : leadImage(p), alt: p.name },
         off,
       },
     ];
@@ -167,7 +167,7 @@ export async function homePageData(settings: StoreSettings) {
       const p = product(d.slug);
       if (!p) return [];
       // the deal shows the product's main photo (or the slide's own), not its card-only photo
-      const card = { ...toCard(p), image: "photo" in d ? d.photo : p.images[0] };
+      const card = { ...toCard(p), image: "photo" in d ? d.photo : leadImage(p) };
       return [
         (async () => ({
           look: d.look,
