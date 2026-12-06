@@ -105,18 +105,31 @@ describe("migrations", () => {
   it("upgrades a v1 database without losing data", () => {
     const v1 = { version: 1, products: [], users: [], swaps: [], coupons: [], subscribers: [], audit: [], counters: { order: 1, swap: 1 }, orders: [{ id: "o1" }] };
     const v2 = migrate(v1 as never)!;
-    expect(v2.version).toBe(8);
+    expect(v2.version).toBe(9);
     expect(v2.orders[0]).toMatchObject({ id: "o1", channel: "online" });
     expect(v2.settings.delivery.fees.default).toBeGreaterThan(0);
     expect(v2.reviews).toEqual([]);
   });
 
   it("adds new catalogue products (iPhone 12 Pro Max) to a v7 database, leaving existing ones as edited", () => {
-    const kept = { id: "p_iphone-12", slug: "iphone-12", name: "iPhone 12", status: "active", variants: [], price: "edited" };
+    const kept = { id: "p_iphone-14", slug: "iphone-14", name: "iPhone 14", status: "active", variants: [], price: "edited" };
     const v8 = migrate({ version: 7, products: [kept] } as never)!;
     const bySlug = new Map(v8.products.map((p) => [p.slug, p]));
-    expect(bySlug.get("iphone-12")).toEqual(kept);
+    expect(bySlug.get("iphone-14")).toEqual(kept);
     expect(bySlug.get("iphone-12-pro-max")).toMatchObject({ images: [], cardImage: "/images/products/iphone-12-pro-max-colours.png", warrantyMonths: 12 });
+  });
+
+  it("gives listed phones and iPads SIM, lock and connectivity options in v9, leaving others alone", () => {
+    const v = (label: string) => ({ id: label, label, price: 1, stock: 1, sku: "x" });
+    const products = [
+      { id: "p_iphone-12", slug: "iphone-12", name: "iPhone 12", status: "active", variants: [v("128GB")], price: "edited" },
+      { id: "p_iphone-14", slug: "iphone-14", name: "iPhone 14", status: "active", variants: [v("128GB")] },
+    ];
+    const v9 = migrate({ version: 8, products } as never)!;
+    const [twelve, fourteen] = v9.products;
+    expect(twelve.variants.map((x) => x.label)).toContain("128GB · Locked");
+    expect(twelve).toMatchObject({ price: "edited" }); // only the variants change
+    expect(fourteen.variants.map((x) => x.label)).toEqual(["128GB"]);
   });
 
   it("gives '+' models their own slug and ids instead of sharing the base model's", () => {
