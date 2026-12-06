@@ -67,9 +67,28 @@ export async function getProductById(id: string): Promise<Product | undefined> {
   return (await db()).products.find((p) => p.id === id);
 }
 
-export async function getRelated(p: Product, limit = 4): Promise<ProductCardDTO[]> {
+export async function getRelated(p: Product, limit = 5): Promise<ProductCardDTO[]> {
   const pool = await queryProducts({ category: p.category, inStock: true });
   return pool.filter((x) => x.id !== p.id).slice(0, limit).map(toCard);
+}
+
+/**
+ * "Frequently bought together": the product's own bundleSlugs when set, otherwise in-stock
+ * accessories ranked by tags shared with the product (then brand, then price).
+ */
+export async function getBundle(p: Product, limit = 4): Promise<ProductCardDTO[]> {
+  const pool = (await queryProducts({ inStock: true })).filter((x) => x.id !== p.id);
+  if (p.bundleSlugs?.length) {
+    return p.bundleSlugs.flatMap((slug) => pool.filter((x) => x.slug === slug)).slice(0, limit).map(toCard);
+  }
+  if (p.category === "accessories") return [];
+  const tags = new Set([...p.tags, p.brand].map((t) => t.toLowerCase()));
+  const score = (x: Product) => x.tags.filter((t) => tags.has(t.toLowerCase())).length + (x.brand === p.brand ? 1 : 0);
+  return pool
+    .filter((x) => x.category === "accessories" && x.tags.some((t) => tags.has(t.toLowerCase())))
+    .sort((a, b) => score(b) - score(a) || primaryVariant(a).price - primaryVariant(b).price)
+    .slice(0, limit)
+    .map(toCard);
 }
 
 /** Units sold per product, from non-cancelled orders. */
