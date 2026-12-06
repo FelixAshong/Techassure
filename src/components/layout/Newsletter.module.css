@@ -62,16 +62,51 @@
   color: var(--text-dim);
 }
 
-.status:empty {
-  display: none;
+.form:has([aria-invalid="true"]) {
+  border-color: var(--danger-500);
 }
 
-.status[data-tone="ok"] {
+.note {
+  font-size: 13px !important;
+  color: var(--text-dim) !important;
+  margin-top: -8px;
+}
+
+.error {
+  margin-top: -8px;
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--danger-500) !important;
+}
+
+.tick {
   color: #0f7b53;
+  margin-bottom: -8px;
 }
 
-.status[data-tone="err"] {
-  color: var(--danger-500);
+.inner h2:focus {
+  outline: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .brands {
