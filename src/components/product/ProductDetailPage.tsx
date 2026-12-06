@@ -16,6 +16,7 @@ import {
   RefreshCcw,
   ShieldCheck,
   ShoppingBag,
+  Camera,
   Star,
   Store,
   Truck,
@@ -25,6 +26,7 @@ import { toast } from "@/features/toast/store";
 import { usePurchase } from "@/features/use-purchase";
 import { swatchFor } from "@/lib/colors";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
+import { photoShowsColor } from "@/lib/product";
 import { STORE } from "@/lib/store-info";
 import { CATEGORIES, CONDITIONS, type CategorySlug, type DeliveryConfig, type Product, type ProductCardDTO } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
@@ -67,7 +69,9 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
   const [picked, setPicked] = useState<string[]>(() => bundle.slice(0, 1).map((b) => b.id));
   const addLine = useCart((s) => s.add);
   const p = usePurchase(product, card);
-  const gallery = product.images;
+  // The chosen colour's photos when it has any (named "-<colour>"), otherwise every photo.
+  const colorShots = p.color ? product.images.filter((src) => photoShowsColor(src, p.color!)) : [];
+  const gallery = colorShots.length ? colorShots : product.images;
   const discount = percentOff(p.variant.price, p.variant.compareAtPrice);
   const category = CATEGORIES.find((c) => c.slug === product.category);
   const canSwap = SWAPPABLE.includes(product.category);
@@ -77,9 +81,8 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
 
   const chooseColor = (c: string) => {
     p.setColor(c);
-    // Show that colour's photo when the gallery has one (e.g. ".../iphone-18-pro-max-glacier-blue-pair.png").
-    const shot = gallery.findIndex((src) => src.includes(`-${c.toLowerCase().replace(/\s+/g, "-")}`));
-    if (shot >= 0) setActiveImage(shot);
+    // The gallery switches to that colour's photos (e.g. ".../iphone-12-blue-pair.png"); start on its first.
+    setActiveImage(0);
   };
   const openReviews = () => {
     setTab("reviews");
@@ -140,15 +143,24 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
               >
                 <Heart size={18} fill={p.inWishlist ? "currentColor" : "none"} />
               </button>
-              <Image
-                src={gallery[activeImage] ?? gallery[0]}
-                alt={`${product.name}${p.color ? `, ${p.color}` : ""}`}
-                fill
-                sizes="(max-width: 900px) 92vw, 640px"
-                className={styles.stageImg}
-                loading="eager"
-                fetchPriority="high"
-              />
+              {gallery.length ? (
+                <Image
+                  src={gallery[activeImage] ?? gallery[0]}
+                  alt={`${product.name}${p.color ? `, ${p.color}` : ""}`}
+                  fill
+                  sizes="(max-width: 900px) 92vw, 640px"
+                  className={styles.stageImg}
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              ) : (
+                // No gallery photos yet. The card image is never used here (e.g. colour line-ups are for cards only).
+                <div className={styles.noPhoto}>
+                  <Camera size={34} aria-hidden />
+                  <b>Photos coming soon</b>
+                  <small>We&apos;re taking fresh photos of this {product.name}.</small>
+                </div>
+              )}
               {product.warrantyMonths === 12 && (
                 <Image src="/images/badges/warranty-1-year.png" alt="1 year warranty" width={480} height={300} className={styles.warrantyBadge} />
               )}
@@ -533,9 +545,12 @@ export function ProductDetailPage({ product, card, related, bundle, delivery, re
 
       {/* Phones: price and Add to bag stay in reach while scrolling. */}
       <div className={styles.stickyBar}>
-        <span className={styles.stickyImg}>
-          <Image src={card.image} alt="" fill sizes="44px" />
-        </span>
+        {gallery.length > 0 && (
+          <span className={styles.stickyImg}>
+            {/* The gallery's photo, not the card image: card images (e.g. colour line-ups) are for product cards only. */}
+            <Image src={gallery[activeImage] ?? gallery[0]} alt="" fill sizes="44px" />
+          </span>
+        )}
         <div>
           <small>{product.name}</small>
           <b>{formatPrice(p.variant.price)}</b>
