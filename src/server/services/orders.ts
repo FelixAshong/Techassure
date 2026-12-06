@@ -116,7 +116,15 @@ export async function placeOrder(input: CheckoutInput, userId?: string): Promise
       delivery:
         input.delivery.method === "pickup"
           ? { method: "pickup", branch: branchFor(input.delivery.branch).city }
-          : { method: "delivery", region: input.delivery.region, city: input.delivery.city, address: input.delivery.address },
+          : {
+              method: "delivery",
+              region: input.delivery.region,
+              city: input.delivery.city,
+              address: input.delivery.address,
+              houseInfo: input.delivery.houseInfo || undefined,
+              altPhone: input.delivery.altPhone,
+              riderNote: input.delivery.riderNote || undefined,
+            },
       payment: { method: input.payment.method, status: "pending", momoNetwork: input.payment.momoNetwork },
       status: "pending",
       timeline: [{ status: "pending", at: now, note: "Order placed online" }],
@@ -179,6 +187,7 @@ export async function updateOrderStatus(
   status: OrderStatus,
   actor: PublicUser,
   note?: string,
+  riderFee?: number,
 ): Promise<Order> {
   return transact((draft) => {
     const order = draft.orders.find((o) => o.id === id);
@@ -194,6 +203,11 @@ export async function updateOrderStatus(
       if (order.payment.status === "paid") order.payment.status = "refunded";
     }
     if (status === "delivered" && order.payment.method === "cod") order.payment.status = "paid";
+    // Online delivery orders tell the customer the rider fee when they go out (SMS, WhatsApp, email).
+    if (status === "out_for_delivery" && order.channel !== "in_store" && order.delivery.method === "delivery") {
+      if (riderFee === undefined) throw badRequest("Enter the delivery fee the customer pays our rider.");
+      order.delivery.riderFee = riderFee;
+    }
 
     order.status = status;
     order.timeline.push({ status, at: nowIso(), note, by: actor.name });
