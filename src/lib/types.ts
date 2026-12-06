@@ -55,6 +55,11 @@ export type Product = {
   cardImage?: string;
   colors: string[];
   variants: ProductVariant[];
+  /**
+   * Slugs for the "Frequently bought together" box on the product page, in order. Leave empty to
+   * let the store pick in-stock accessories that share tags with this product.
+   */
+  bundleSlugs?: string[];
   specs: Record<string, string>;
   tags: string[];
   featured: boolean;
