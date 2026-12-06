@@ -1,6 +1,6 @@
 import "server-only";
 import { formatGHS } from "@/lib/money";
-import { STORE } from "@/lib/store-info";
+import { STORE, branchFor } from "@/lib/store-info";
 import { ORDER_STATUS_LABEL, type Order, type OutboxMessage, type SwapRequest } from "@/lib/types";
 import { newId, nowIso } from "@/server/db/ids";
 import type { Database } from "@/server/db/store";
@@ -30,8 +30,28 @@ export const notify = {
     });
   },
   orderStatus(draft: Database, o: Order) {
+    const fee = o.delivery.riderFee;
+    if (o.status === "out_for_delivery" && fee !== undefined) {
+      // The rider fee isn't in the order total, so tell the customer on every channel we have.
+      const text = `Order ${o.number} is with our rider and on its way to ${o.delivery.city ?? o.delivery.region}. Delivery fee: ${fee ? formatGHS(fee) : "free"}${fee ? ", paid to the rider when it arrives" : ""}. Track: ${site()}/track-order?order=${o.number}`;
+      deliver(draft, { channel: "sms", to: o.customer.phone, template: "order.out_for_delivery", body: `techassure: ${text}` });
+      deliver(draft, { channel: "whatsapp", to: o.customer.phone, template: "order.out_for_delivery", body: `techassure: ${text}` });
+      if (o.customer.email)
+        deliver(draft, {
+          channel: "email",
+          to: o.customer.email,
+          subject: `Your order ${o.number} is on its way`,
+          template: "order.out_for_delivery",
+          body: `Hi ${o.customer.name.split(" ")[0]}, ${text.charAt(0).toLowerCase()}${text.slice(1)}`,
+        });
+      return;
+    }
     const extra =
-      o.status === "ready" ? ` Collect at ${STORE.address}.` : o.status === "out_for_delivery" ? " Our rider will call you." : "";
+      o.status === "ready"
+        ? ` Collect at ${branchFor(o.delivery.branch).place}.`
+        : o.status === "out_for_delivery"
+          ? " Our rider will call you."
+          : "";
     deliver(draft, {
       channel: "sms",
       to: o.customer.phone,
