@@ -1,7 +1,10 @@
 Category,Product,Slug,Condition,Colour,Status,Current file,Name the new file
+Smartphones,iPhone 12 Pro Max,iphone-12-pro-max,UK used,Pacific Blue,need,,iphone-12-pro-max-pacific-blue.png
+Smartphones,iPhone 12 Pro Max,iphone-12-pro-max,UK used,Graphite,need,,iphone-12-pro-max-graphite.png
+Smartphones,iPhone 12 Pro Max,iphone-12-pro-max,UK used,Gold,need,,iphone-12-pro-max-gold.png
+Smartphones,iPhone 12 Pro Max,iphone-12-pro-max,UK used,Silver,need,,iphone-12-pro-max-silver.png
 Smartphones,iPhone 12,iphone-12,UK used,Blue,have,iphone-12-blue.png,iphone-12-blue.png
-Smartphones,iPhone 12,iphone-12,UK used,Black,need,,iphone-12-black.png
-Smartphones,iPhone 12,iphone-12,UK used,White,need,,iphone-12-white.png
+Smartphones,iPhone 12,iphone-12,UK used,Black,have,,iphone-12-black.png
 Smartphones,iPhone 13,iphone-13,UK used,Midnight,have,iphone-13-midnight.png,iphone-13-midnight.png
 Smartphones,iPhone 13,iphone-13,UK used,Starlight,need,,iphone-13-starlight.png
 Smartphones,iPhone 13,iphone-13,UK used,Blue,need,,iphone-13-blue.png
