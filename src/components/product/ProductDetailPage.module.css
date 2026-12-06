@@ -611,10 +611,18 @@
     flex-direction: column;
   }
 
+  /* Stacked, flex: 1 would squash the bag button's height instead of filling a row. */
   .qty,
   .addCart,
   .buyNow {
+    flex: none;
     width: 100%;
+  }
+
+  /* One column: keep the photo a sensible size so the price and buttons stay near the top. */
+  .gallery {
+    width: min(100%, 460px);
+    justify-self: center;
   }
 
   .infoGrid {
