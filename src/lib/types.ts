@@ -202,6 +202,8 @@ export type SwapRequest = {
     grade: DeviceGrade;
     batteryHealth?: number;
     issues: string[];
+    /** Answers to the device questions, e.g. { sim: "eSIM only", network: "Locked" }. */
+    options?: Record<string, string>;
     notes?: string;
   };
   targetProductId?: string;
