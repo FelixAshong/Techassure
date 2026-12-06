@@ -265,7 +265,12 @@ export const CATALOG: CatalogEntry[] = [
     condition: "uk-used",
     summary: "UK used. 5G, OLED and Face ID — the best-value iPhone entry point.",
     description: UK_USED_NOTE,
-    images: img("iphone-12-blue"),
+    // Product-page photos, named by colour so choosing a colour shows its photo. White to come.
+    images: img(
+      "iphone-12-black", "iphone-12-black-pair", "iphone-12-black-camera", "iphone-12-black-front",
+      "iphone-12-blue-duo", "iphone-12-blue-pair", "iphone-12-blue-camera", "iphone-12-blue-front", "iphone-12-blue-screen",
+    ),
+    cardImage: "/images/products/iphone-12-colours.png",
     colors: ["Blue", "Black", "White"],
     variants: [
       ["64GB", 2700, undefined, 0],
