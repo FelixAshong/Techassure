@@ -164,6 +164,8 @@ export type Order = {
   couponCode?: string;
   delivery: {
     method: DeliveryMethod;
+    /** Pickup branch city, e.g. "Kumasi". Missing on older orders, which were all Accra. */
+    branch?: string;
     region?: string;
     city?: string;
     address?: string;
