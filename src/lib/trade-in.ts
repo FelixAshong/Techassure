@@ -49,9 +49,58 @@ export const TRADE_IN_ISSUES = [
   "Battery service warning",
   "Camera fault",
   "Speaker / mic fault",
-  "Network locked",
   "Replaced screen",
 ] as const;
+
+/**
+ * Questions about the version of the device (beyond model and storage), by kind of device. Each
+ * answer's factor scales the estimate: a network-locked or eSIM-only phone resells for less here,
+ * a cellular iPad for more. "Not sure" leaves it to the in-store check.
+ */
+export const DEVICE_QUESTIONS = {
+  phone: [
+    {
+      key: "sim",
+      label: "SIM",
+      answers: [
+        { value: "Physical SIM + eSIM", factor: 1 },
+        { value: "eSIM only", factor: 0.92 },
+        { value: "Not sure", factor: 1 },
+      ],
+    },
+    {
+      key: "network",
+      label: "Network",
+      answers: [
+        { value: "Unlocked", factor: 1 },
+        { value: "Locked", factor: 0.8 },
+        { value: "Not sure", factor: 1 },
+      ],
+    },
+  ],
+  tablet: [
+    {
+      key: "connectivity",
+      label: "Connectivity",
+      answers: [
+        { value: "Wi-Fi only", factor: 1 },
+        { value: "Wi-Fi + Cellular", factor: 1.08 },
+      ],
+    },
+  ],
+  laptop: [],
+} as const satisfies Record<string, readonly { key: string; label: string; answers: readonly { value: string; factor: number }[] }[]>;
+
+export type DeviceKind = keyof typeof DEVICE_QUESTIONS;
+
+/** What kind of device a model name is, for which questions to ask. */
+export function deviceKind(model: string): DeviceKind {
+  if (/\b(ipad|tab|tablet)\b/i.test(model)) return "tablet";
+  if (/\b(macbook|laptop|notebook|thinkpad|xps|zenbook|surface laptop)\b/i.test(model)) return "laptop";
+  return "phone";
+}
+
+export const deviceQuestions = (model: string) => DEVICE_QUESTIONS[deviceKind(model)];
 
 export function estimateTradeIn(d: {
   model: string;
@@ -59,10 +108,16 @@ export function estimateTradeIn(d: {
   grade: DeviceGrade;
   batteryHealth?: number;
   issues: string[];
+  /** Answers to `deviceQuestions(model)`, keyed by question (e.g. { network: "Locked" }). */
+  options?: Record<string, string>;
 }): { min: number; max: number } | null {
   const base = TRADE_IN_TABLE[d.model]?.[d.storage];
   if (!base) return null;
   let value = base * GRADE_INFO[d.grade].factor;
+  for (const q of deviceQuestions(d.model)) {
+    const answer = d.options?.[q.key];
+    value *= q.answers.find((a) => a.value === answer)?.factor ?? 1;
+  }
   if (d.batteryHealth !== undefined && d.batteryHealth < 80) value *= 0.92;
   value *= Math.max(0.5, 1 - 0.07 * d.issues.length);
   const round = (n: number) => Math.round(n / 50) * 50;
