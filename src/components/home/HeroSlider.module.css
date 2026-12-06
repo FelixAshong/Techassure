@@ -153,12 +153,14 @@
   margin-bottom: -48px;
 }
 
+/* Anchored to the slide's bottom edge (not its top), so the same share of the phones is cut
+   off however wide or tall the slide is. */
 .slide[data-bleed] .product img {
-  inset: 20% auto auto 50%;
+  inset: auto auto 0 50%;
   width: 118%;
   height: auto;
   max-width: none;
-  transform: translateX(-50%) rotate(-10deg);
+  transform: translate(-50%, 30%) rotate(-10deg);
   transform-origin: 50% 30%;
 }
 
@@ -358,13 +360,16 @@
     left: 46px;
   }
 
+  /* The tiles are narrow here: words keep the left side, the photo the bottom-right corner. */
   .tile b {
-    max-width: none;
+    max-width: 60%;
     font-size: 17px;
   }
 
-  .tile img {
-    max-width: 70%;
+  .tile img,
+  .used img {
+    max-width: 48%;
+    height: 100%;
   }
 }
 
@@ -450,6 +455,7 @@
   .slide[data-bleed] .product img {
     inset: 10% auto auto 50%;
     width: 96%;
+    transform: translateX(-50%) rotate(-10deg);
   }
 
   .title {
@@ -499,6 +505,7 @@
     right: -2%;
     bottom: 0;
     height: 62%;
+    max-width: 70%;
   }
 }
 
