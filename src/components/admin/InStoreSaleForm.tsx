@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { recordSale } from "@/app/admin/actions";
 import { formatGHS, multiplyMoney, sumMoney } from "@/lib/money";
+import { leadImage } from "@/lib/product";
 import type { Product } from "@/lib/types";
 import s from "./admin.module.css";
 
@@ -79,7 +80,7 @@ export function InStoreSaleForm({ products }: { products: Product[] }) {
                         className={s.cellFlex}
                         style={{ width: "100%", border: 0, background: "none", padding: 8, cursor: stock ? "pointer" : "not-allowed", textAlign: "left", opacity: stock ? 1 : 0.5 }}
                       >
-                        <Image className={s.thumb} src={p.images[0]} alt="" width={40} height={40} />
+                        <Image className={s.thumb} src={leadImage(p)} alt="" width={40} height={40} />
                         <span style={{ flex: 1 }}>{p.name}</span>
                         <span className={s.small}>{stock ? `${stock} in stock` : "Sold out"}</span>
                         <Plus size={16} />
