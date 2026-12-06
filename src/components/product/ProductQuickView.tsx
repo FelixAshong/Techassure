@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeftRight, ChevronLeft, ChevronRight, Heart, Minus, Plus, ShoppingBag, Star, X } from "lucide-react";
+import { ArrowLeftRight, Camera, ChevronLeft, ChevronRight, Heart, Minus, Plus, ShoppingBag, Star, X } from "lucide-react";
 import { api } from "@/features/api";
 import { usePurchase } from "@/features/use-purchase";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
@@ -83,13 +83,20 @@ function QuickViewPanel({ product, card, onClose }: { product: Product; card: Pr
       <div className={styles.gallery}>
         <div className={styles.mainImage}>
           <div className={styles.imageStage}>
-            <Image
-              src={gallery[activeImage] ?? gallery[0]}
-              alt={product.name}
-              fill
-              sizes="(max-width: 900px) 90vw, 420px"
-              priority
-            />
+            {gallery.length ? (
+              <Image
+                src={gallery[activeImage] ?? gallery[0]}
+                alt={product.name}
+                fill
+                sizes="(max-width: 900px) 90vw, 420px"
+                priority
+              />
+            ) : (
+              <div className={styles.noPhoto}>
+                <Camera size={30} aria-hidden />
+                <b>Photos coming soon</b>
+              </div>
+            )}
           </div>
           {p.color && <span className={styles.colorChip}>{p.color}</span>}
         </div>
