@@ -3,6 +3,7 @@ import s from "@/components/admin/admin.module.css";
 import { DownloadLink, Empty, OrderBadge, PageHead, PaymentBadge } from "@/components/admin/ui";
 import { formatDateTime } from "@/lib/format";
 import { formatGHS } from "@/lib/money";
+import { branchFor } from "@/lib/store-info";
 import { ORDER_STATUS_LABEL, ORDER_STATUSES, type OrderStatus } from "@/lib/types";
 import { listOrders } from "@/server/services/orders";
 
@@ -72,7 +73,7 @@ export default async function OrdersPage({ searchParams }: Props) {
                       <div className={`${s.muted} ${s.small}`}>{o.customer.phone}</div>
                     </td>
                     <td className={s.small}>{o.lines.map((l) => `${l.quantity}× ${l.name}`).join(", ")}</td>
-                    <td className={s.small}>{o.delivery.method === "pickup" ? "Pickup" : `Delivery · ${o.delivery.city}`}</td>
+                    <td className={s.small}>{o.delivery.method === "pickup" ? `Pickup · ${branchFor(o.delivery.branch).city}` : `Delivery · ${o.delivery.city}`}</td>
                     <td>
                       <PaymentBadge status={o.payment.status} />
                       <div className={`${s.muted} ${s.small}`}>{o.payment.method.toUpperCase()}</div>
