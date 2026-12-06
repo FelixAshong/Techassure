@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkCoupon, quote } from "@/lib/pricing";
+import { checkCoupon, deliveryFeeFor, quote } from "@/lib/pricing";
 import { estimateTradeIn } from "@/lib/trade-in";
 import type { Coupon } from "@/lib/types";
 
@@ -14,22 +14,19 @@ describe("quote", () => {
     expect(q.total).toBe(1500.29);
   });
 
-  it("charges Accra delivery below the free threshold and waives it above", () => {
-    expect(quote([{ unitPrice: 1000, quantity: 1 }], { method: "delivery", region: "Greater Accra" }).deliveryFee).toBe(40);
-    const big = quote([{ unitPrice: 5000, quantity: 1 }], { method: "delivery", region: "Greater Accra" });
-    expect(big.deliveryFee).toBe(0);
-    expect(big.freeDelivery).toBe(true);
+  it("leaves delivery out of the total, because the rider fee is sent later", () => {
+    const q = quote([{ unitPrice: 1000, quantity: 1 }], { method: "delivery", region: "Greater Accra" });
+    expect(q).toMatchObject({ deliveryFee: 0, total: 1000, deliveryLater: true });
+    expect(quote([{ unitPrice: 1000, quantity: 1 }], { method: "pickup" }).deliveryLater).toBe(false);
   });
 
-  it("uses the default fee outside Accra regardless of basket size", () => {
-    expect(quote([{ unitPrice: 9000, quantity: 1 }], { method: "delivery", region: "Ashanti" }).deliveryFee).toBe(80);
+  it("suggests the Accra rider fee below the free threshold and waives it above", () => {
+    expect(deliveryFeeFor("delivery", "Greater Accra", 1000).fee).toBe(40);
+    expect(deliveryFeeFor("delivery", "Greater Accra", 5000)).toEqual({ fee: 0, free: true });
   });
 
-  it("applies the free-delivery threshold after discounts", () => {
-    const q = quote([{ unitPrice: 5000, quantity: 1 }], { method: "delivery", region: "Greater Accra" }, coupon());
-    expect(q.discount).toBe(500);
-    expect(q.deliveryFee).toBe(40);
-    expect(q.total).toBe(4540);
+  it("suggests the default fee outside Accra regardless of basket size", () => {
+    expect(deliveryFeeFor("delivery", "Ashanti", 9000).fee).toBe(80);
   });
 
   it("caps fixed discounts at the subtotal and ignores ineligible coupons", () => {
