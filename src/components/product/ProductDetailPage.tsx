@@ -183,9 +183,7 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
 
             <div className={styles.options}>
               <div className={styles.option}>
-                <span className={styles.optionLabel}>
-                  {product.category === "laptops" ? "Configuration" : "Storage"}
-                </span>
+                <span className={styles.optionLabel}>{category?.option ?? "Option"}</span>
                 <div className={styles.variantChips} role="radiogroup" aria-label="Choose an option">
                   {product.variants.map((v) => (
                     <button
@@ -259,7 +257,7 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
                   <ArrowLeftRight size={18} /> {p.inCompare ? "In Compare" : "Add to Compare"}
                 </button>
                 <Link href={`/swap?for=${product.slug}`}>
-                  <RefreshCcw size={18} /> Swap my phone for this
+                  <RefreshCcw size={18} /> Swap my device for this
                 </Link>
               </div>
               <div className={styles.share}>
@@ -303,9 +301,14 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
               <div className={styles.infoGrid}>
                 <div className={styles.infoCol}>
                   <h2>Description</h2>
-                  {product.description.split("\n\n").map((para) => (
-                    <p key={para.slice(0, 24)}>{para}</p>
-                  ))}
+                  {/* The portal's rule: a blank line starts a new paragraph. */}
+                  {product.description
+                    .split(/\n\s*\n/)
+                    .map((para) => para.trim())
+                    .filter(Boolean)
+                    .map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
                 </div>
                 <div className={styles.infoCol}>
                   <h2>Why buy from us</h2>
@@ -353,9 +356,11 @@ export function ProductDetailPage({ product, card, related, delivery, reviews }:
               <div className={styles.infoCol}>
                 <h2>Delivery &amp; warranty</h2>
                 <ul className={styles.shippingList}>
-                  <li>
-                    <strong>Pickup:</strong> Free — {STORE.address}, {STORE.city} ({STORE.hours})
-                  </li>
+                  {STORE.branches.map((b) => (
+                    <li key={b.city}>
+                      <strong>Pickup in {b.city}:</strong> Free — {b.place} ({STORE.hours})
+                    </li>
+                  ))}
                   <li>
                     <strong>Greater Accra:</strong> {formatPrice(delivery.fees["Greater Accra"])}, same/next day — free over{" "}
                     {formatPrice(delivery.freeThreshold)}
