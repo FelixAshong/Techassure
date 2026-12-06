@@ -76,6 +76,13 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
   const colorShots = p.color ? product.images.filter((src) => photoShowsColor(src, p.color!)) : [];
   const gallery = colorShots.length ? colorShots : product.images;
   const shown = gallery[activeImage] ?? gallery[0];
+  // Under the big photo, after this colour's photos: one photo of each other colour, to switch to it.
+  const otherColors = colorShots.length
+    ? product.colors.flatMap((c) => {
+        const src = c === p.color ? undefined : product.images.find((img) => photoShowsColor(img, c));
+        return src ? [{ color: c, src }] : [];
+      })
+    : [];
   const discount = percentOff(p.variant.price, p.variant.compareAtPrice);
   const category = CATEGORIES.find((c) => c.slug === product.category);
   const canSwap = SWAPPABLE.includes(product.category);
@@ -176,7 +183,7 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
                 <Image src="/images/badges/warranty-1-year.png" alt="1 year warranty" width={480} height={300} className={styles.warrantyBadge} />
               )}
             </div>
-            {gallery.length > 1 && (
+            {gallery.length + otherColors.length > 1 && (
               <div className={styles.thumbs}>
                 {gallery.map((src, index) => (
                   <button
@@ -188,6 +195,14 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
                     aria-current={index === activeImage}
                   >
                     <Image src={src} alt="" fill sizes="76px" className={photoFits[src] ? styles.thumbFlush : undefined} style={{ objectPosition: photoFits[src] }} />
+                  </button>
+                ))}
+                {otherColors.map(({ color, src }) => (
+                  <button key={color} type="button" className={styles.thumbColor} onClick={() => chooseColor(color)} aria-label={`Show ${color}`}>
+                    <span className={styles.thumb}>
+                      <Image src={src} alt="" fill sizes="76px" className={photoFits[src] ? styles.thumbFlush : undefined} style={{ objectPosition: photoFits[src] }} />
+                    </span>
+                    <small>{color}</small>
                   </button>
                 ))}
               </div>
@@ -377,6 +392,10 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
               </a>
             </div>
 
+          </div>
+
+          {/* Supporting info: under the photos on wide screens, after the buy buttons on phones. */}
+          <div className={styles.extras}>
             <div className={styles.deliveryBox}>
               <p className={styles.boxTitle}>
                 <Truck size={18} /> Delivery &amp; pickup
