@@ -6,7 +6,7 @@ import { api, ApiError } from "@/features/api";
 import { useSession } from "@/features/auth/session";
 import { formatGHS } from "@/lib/money";
 import { STORE } from "@/lib/store-info";
-import { estimateTradeIn, GRADE_INFO, TRADE_IN_ISSUES, TRADE_IN_TABLE } from "@/lib/trade-in";
+import { deviceQuestions, estimateTradeIn, GRADE_INFO, TRADE_IN_ISSUES, TRADE_IN_TABLE } from "@/lib/trade-in";
 import type { DeviceGrade } from "@/lib/types";
 import styles from "./SwapDialog.module.css";
 
@@ -63,6 +63,8 @@ export function SwapDialog({
   const [grade, setGrade] = useState<DeviceGrade | null>(null);
   const [battery, setBattery] = useState<number | undefined | null>(null);
   const [issues, setIssues] = useState<string[]>([]);
+  // Answers to the device questions (SIM, network lock, Wi-Fi / Cellular), by question key.
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   // null until the shopper types; until then a signed-in shopper's details are used.
   const [nameInput, setName] = useState<string | null>(null);
   const [phoneInput, setPhone] = useState<string | null>(null);
@@ -83,16 +85,22 @@ export function SwapDialog({
   const listed = brand !== "Other" && model in TRADE_IN_TABLE;
   const storages = listed ? Object.keys(TRADE_IN_TABLE[model]) : ANY_STORAGE;
   const models = brand && brand !== "Other" ? MODELS.filter((m) => brandOf(m) === brand && m.toLowerCase().includes(q.trim().toLowerCase())) : [];
+  const questions = useMemo(() => (model.trim() ? deviceQuestions(model) : []), [model]);
+  // Only answers to this device's questions (a different model may ask different ones).
+  const options = useMemo(
+    () => Object.fromEntries(questions.flatMap((q) => (answers[q.key] ? [[q.key, answers[q.key]]] : []))),
+    [questions, answers],
+  );
   const estimate = useMemo(
     () =>
       listed && storage && grade
-        ? estimateTradeIn({ model, storage, grade, batteryHealth: battery ?? undefined, issues })
+        ? estimateTradeIn({ model, storage, grade, batteryHealth: battery ?? undefined, issues, options })
         : null,
-    [listed, model, storage, grade, battery, issues],
+    [listed, model, storage, grade, battery, issues, options],
   );
   const phoneOk = PHONE_RE.test(phone.replace(/[\s-]/g, ""));
   const ready = [
-    () => model.trim().length >= 2 && !!storage,
+    () => model.trim().length >= 2 && !!storage && questions.every((q) => options[q.key]),
     () => !!grade && battery !== null,
     () => name.trim().length >= 2 && phoneOk,
   ];
@@ -117,11 +125,11 @@ export function SwapDialog({
         json: {
           type: "swap",
           customer: { name: name.trim(), phone: phone.replace(/[\s-]/g, ""), email: user?.email ?? "" },
-          device: { model: model.trim(), storage, grade, batteryHealth: battery ?? undefined, issues, notes: `Prefers the ${branch} branch` },
+          device: { model: model.trim(), storage, grade, batteryHealth: battery ?? undefined, issues, options, notes: `Prefers the ${branch} branch` },
           targetProductId: target.id,
         },
       });
-      const r = { number: swap.number, device: `${model.trim()} ${storage}`, estimate: swap.estimate };
+      const r = { number: swap.number, device: [`${model.trim()} ${storage}`, ...Object.values(options)].join(" · "), estimate: swap.estimate };
       setResult(r);
       setStep(3);
       onDone(r);
@@ -217,6 +225,17 @@ export function SwapDialog({
                   </div>
                 </fieldset>
               )}
+              {model &&
+                questions.map((q) => (
+                  <fieldset key={q.key} className={styles.q}>
+                    <legend>{q.label}</legend>
+                    <div className={styles.opts}>
+                      {q.answers.map((a) => (
+                        <Opt key={a.value} on={options[q.key] === a.value} onClick={() => setAnswers((x) => ({ ...x, [q.key]: a.value }))} label={a.value} />
+                      ))}
+                    </div>
+                  </fieldset>
+                ))}
             </>
           )}
 
