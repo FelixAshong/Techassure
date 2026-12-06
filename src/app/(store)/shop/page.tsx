@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ShopPage } from "@/components/shop/ShopPage";
-import { parseShopParams, PRICE_PRESETS, SHOP_PAGE_SIZE } from "@/components/shop/params";
+import { facetRow, parseShopParams, rowMatches, SHOP_PAGE_SIZE } from "@/components/shop/params";
+import { categoryTiles } from "@/lib/product";
 import { CATEGORIES } from "@/lib/types";
-import { brandList, homeCollections, queryProducts, toCard } from "@/server/services/catalog";
+import { queryProducts, toCard, totalStock } from "@/server/services/catalog";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -17,29 +18,20 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function ShopRoute({ searchParams }: Props) {
   const params = parseShopParams(await searchParams);
-  const preset = PRICE_PRESETS.find((p) => p.id === params.price)!;
-  const results = await queryProducts({
-    q: params.q || undefined,
-    category: params.category,
-    brand: params.brand,
-    condition: params.condition,
-    min: preset.min,
-    max: preset.max,
-    onSale: params.deals,
-    sort: params.sort,
-  });
-  const start = (params.page - 1) * SHOP_PAGE_SIZE;
-  const [brands, home] = await Promise.all([brandList(), homeCollections()]);
+  // The search text and sort narrow the pool here; every other filter is applied with the same
+  // rule the browser uses for the counts, so a count always matches what the filter shows.
+  const pool = await queryProducts({ q: params.q || undefined, sort: params.sort });
+  const rows = pool.map(facetRow);
+  const results = pool.filter((_, i) => rowMatches(rows[i], params));
+  const shown = Math.min(results.length, params.page * SHOP_PAGE_SIZE);
 
   return (
     <ShopPage
       params={params}
-      items={results.slice(start, start + SHOP_PAGE_SIZE).map(toCard)}
+      items={results.slice(0, shown).map(toCard)}
       total={results.length}
-      pageSize={SHOP_PAGE_SIZE}
-      brands={brands}
-      categoryCounts={home.categoryCounts}
-      spotlight={home.deals[0]}
+      rows={rows}
+      tiles={categoryTiles(pool.filter((p) => totalStock(p) > 0))}
     />
   );
 }
