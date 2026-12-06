@@ -89,8 +89,8 @@ export async function setStock(productId: string, variantId: string, stock: numb
 export async function changeOrderStatus(orderId: string, payload: unknown): Promise<ActionResult> {
   try {
     const actor = await requireStaff();
-    const { status, note } = orderStatusUpdate.parse(payload);
-    await updateOrderStatus(orderId, status, actor, note);
+    const { status, note, riderFee } = orderStatusUpdate.parse(payload);
+    await updateOrderStatus(orderId, status, actor, note, riderFee);
     if (status === "cancelled") refreshStore(); // stock released
     revalidatePath("/admin", "layout");
     return { ok: true, message: "Order updated" };
