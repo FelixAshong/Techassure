@@ -64,7 +64,7 @@ const SPOTLIGHT = {
     { title: "Creator Kit", slugs: ["iphone-17-pro-max", "apple-20w-usb-c-power-adapter"], href: "/shop?q=pro", count: { q: "pro" } },
     { title: "Study on iPad", slugs: ["ipad-air-13-m4", "apple-magic-keyboard-for-ipad"], href: "/shop?category=tablets", count: { category: "tablets" } },
     { title: "Sound Corner", slugs: ["harman-kardon-onyx-studio-9", "beats-solo-pro"], href: "/shop?category=audio", count: { category: "audio" } },
-    { title: "Under GH₵5,000", slugs: ["iphone-13", "samsung-galaxy-a36-5g"], href: "/shop?sort=price-asc", count: { max: 4999 } },
+    { title: "Under GH₵5,000", slugs: ["iphone-13", "samsung-galaxy-a36-5g"], href: "/shop?max=4999&sort=price-asc", count: { max: 4999 } },
   ] as const,
   flashImage: "airpods-max-usb-c",
   newArrivalImage: "iphone-18-pro-max",
@@ -158,7 +158,7 @@ export async function homePageData(settings: StoreSettings) {
         (!c.max || toCard(p).price <= c.max),
     ).length;
     return { title: idea.title, href: idea.href, count, images: idea.slugs.flatMap((s) => image(s) ?? []) };
-  });
+  }).filter((idea) => idea.count > 0); // a tile never leads to an empty listing
 
   // Each photo's measured empty space underneath (`foot`) lets the slide stand it on the card's edge.
   const footOf = async (src: string) => (await imageFit(src)).foot;
@@ -194,7 +194,7 @@ export async function homePageData(settings: StoreSettings) {
     return {
       flash: flashImg && flashFit && { image: flashImg, fit: flashFit, upTo },
       newArrival:
-        newP && newImg && newFit
+        newP && newImg && newFit && newP.variants.some((v) => v.stock > 0)
           ? {
               image: newImg,
               fit: newFit,
