@@ -259,19 +259,45 @@ export const CATALOG: CatalogEntry[] = [
     tags: ["iphone", "uk used", "budget"],
   },
   {
+    name: "iPhone 12 Pro Max",
+    brand: "Apple",
+    category: "phones",
+    condition: "uk-used",
+    summary: "UK used. 6.7\" Super Retina XDR, triple camera with LiDAR, 5G and a stainless steel frame.",
+    description: UK_USED_NOTE,
+    // Product-page photos per colour are on the way (the page says "Photos coming soon" until then).
+    images: [],
+    cardImage: "/images/products/iphone-12-pro-max-colours.png",
+    colors: ["Pacific Blue", "Graphite", "Gold", "Silver"],
+    // Prices sit within the Dec 2026 Accra market for UK used units (about GH₵3,900–5,000).
+    variants: [
+      ["128GB", 4300, undefined, 3],
+      ["256GB", 4700, undefined, 2],
+      ["512GB", 5200, undefined, 1],
+    ],
+    specs: {
+      Display: '6.7" Super Retina XDR OLED',
+      Chip: "A14 Bionic",
+      Camera: "12MP wide, ultra wide and 2.5x telephoto + LiDAR",
+      Network: "5G",
+      "Face ID": "Yes",
+    },
+    tags: ["iphone", "uk used"],
+  },
+  {
     name: "iPhone 12",
     brand: "Apple",
     category: "phones",
     condition: "uk-used",
     summary: "UK used. 5G, OLED and Face ID — the best-value iPhone entry point.",
     description: UK_USED_NOTE,
-    // Product-page photos, named by colour so choosing a colour shows its photo. White to come.
+    // Product-page photos, named by colour so choosing a colour shows its photos.
     images: img(
       "iphone-12-black", "iphone-12-black-pair", "iphone-12-black-camera", "iphone-12-black-front",
       "iphone-12-blue-duo", "iphone-12-blue-pair", "iphone-12-blue-camera", "iphone-12-blue-front", "iphone-12-blue-screen",
     ),
     cardImage: "/images/products/iphone-12-colours.png",
-    colors: ["Blue", "Black", "White"],
+    colors: ["Blue", "Black"],
     variants: [
       ["64GB", 2700, undefined, 0],
       ["128GB", 2950, undefined, 4],
