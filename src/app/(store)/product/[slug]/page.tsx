@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetailPage } from "@/components/product/ProductDetailPage";
+import { photoFits } from "@/server/services/photo-fit";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { CONDITIONS } from "@/lib/types";
 import { getBundle, getProductBySlug, leadImage, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
@@ -65,6 +66,7 @@ export default async function ProductRoute({ params }: PageProps) {
         card={card}
         related={await getRelated(product)}
         bundle={await getBundle(product)}
+        photoFits={await photoFits(product.images)}
         delivery={(await getSettings()).delivery}
         reviews={
           <ProductReviews
