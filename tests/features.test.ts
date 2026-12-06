@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { quote } from "@/lib/pricing";
+import { deliveryFeeFor } from "@/lib/pricing";
 import type { PublicUser } from "@/lib/types";
 import { migrate } from "@/server/db/migrations";
 import { db, resetStoreCache, transact } from "@/server/db/store";
@@ -73,7 +73,7 @@ describe("settings", () => {
     const s = (await db()).settings;
     await updateSettings({ ...s, delivery: { ...s.delivery, fees: { ...s.delivery.fees, Ashanti: 55 } } }, admin);
     const cfg = (await db()).settings.delivery;
-    expect(quote([{ unitPrice: 100, quantity: 1 }], { method: "delivery", region: "Ashanti" }, null, cfg).deliveryFee).toBe(55);
+    expect(deliveryFeeFor("delivery", "Ashanti", 100, cfg).fee).toBe(55);
   });
 });
 
