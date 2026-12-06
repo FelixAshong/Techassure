@@ -82,6 +82,18 @@
         "design/options-concepts"
       ],
       "port": 4111
+    },
+    {
+      "name": "checkout",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4112",
+        "--directory",
+        "design/checkout-concepts"
+      ],
+      "port": 4112
     }
   ]
 }
