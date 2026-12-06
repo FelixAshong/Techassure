@@ -1,5 +1,5 @@
 import { percentOff } from "./money";
-import type { Product, ProductCardDTO, ProductVariant } from "./types";
+import { CATEGORIES, type Product, type ProductCardDTO, type ProductVariant } from "./types";
 
 /** Pure product helpers shared by server services and client components. */
 
@@ -49,3 +49,14 @@ export function toCard(p: Product): ProductCardDTO {
   };
 }
 
+
+/** One tile per category that has products: its short name, how many, and the photo of a
+    featured (else the first) product. Used by the home page and the shop's category row. */
+export function categoryTiles(products: Product[]) {
+  return CATEGORIES.flatMap((c) => {
+    const inCat = products.filter((p) => p.category === c.slug);
+    if (!inCat.length) return [];
+    const pick = inCat.find((p) => p.featured) ?? inCat[0];
+    return [{ slug: c.slug, name: c.short, count: inCat.length, image: { src: pick.cardImage ?? pick.images[0], alt: "" } }];
+  });
+}
