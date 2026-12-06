@@ -78,6 +78,39 @@
   filter: drop-shadow(0 18px 18px rgba(4, 25, 44, 0.2));
 }
 
+/* Close-ups that are cut off: no padding or shadow, pinned (object-position) to the cut side. */
+.stageImgFlush {
+  object-fit: contain;
+}
+
+/* Hover to inspect full product shots (close-ups are already up close): with a mouse, the photo
+   magnifies around the pointer (origin set by aimZoom). */
+@media (hover: hover) and (pointer: fine) {
+  .stage:has(.stageImg) {
+    cursor: zoom-in;
+  }
+
+  .stageImg {
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+    transition: transform 0.25s ease;
+  }
+
+  .stage:hover .stageImg {
+    transform: scale(2.2);
+  }
+
+  /* The heart button and badges stay usable and unmagnified. */
+  .stage button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageImg {
+    transition: none;
+  }
+}
+
 .noPhoto {
   position: absolute;
   inset: 0;
@@ -171,6 +204,7 @@
   border: 2px solid transparent;
   border-radius: 14px;
   background: var(--flyer-soft);
+  overflow: hidden;
   cursor: pointer;
 }
 
@@ -178,6 +212,11 @@
 .thumbOn img {
   object-fit: contain;
   padding: 5px;
+}
+
+.thumb img.thumbFlush,
+.thumbOn img.thumbFlush {
+  padding: 0;
 }
 
 .thumbOn {
