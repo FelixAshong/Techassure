@@ -51,14 +51,28 @@
 }
 
 /* ── top: gallery + buy box ── */
+/* Photos top-left, delivery and payment info under them, the buying details down the right.
+   The second row takes any extra height, so the info sits right under the photos. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "gallery detail"
+    "extras detail";
+  gap: 24px 36px;
   align-items: start;
 }
 
+.extras {
+  grid-area: extras;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
 .gallery {
+  grid-area: gallery;
   display: grid;
   gap: 12px;
   min-width: 0;
@@ -189,6 +203,7 @@
 
 .thumbs {
   display: flex;
+  align-items: flex-start;
   gap: 10px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -223,7 +238,46 @@
   border-color: var(--primary-500);
 }
 
+/* Other colours, after this colour's photos: a photo and the colour's name; tapping switches colour. */
+.thumbColor {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.thumbColor small {
+  max-width: 76px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumbColor:hover .thumb {
+  border-color: #cfd6e1;
+}
+
+.thumbColor:hover small {
+  color: var(--text);
+}
+
+/* A divider between this colour's photos and the other colours. */
+:is(.thumb, .thumbOn) + .thumbColor {
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-strong);
+}
+
 .detail {
+  grid-area: detail;
   display: grid;
   gap: 14px;
   align-content: start;
@@ -939,6 +993,11 @@
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "gallery"
+      "detail"
+      "extras";
     gap: 22px;
   }
 
