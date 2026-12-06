@@ -56,6 +56,7 @@ export default async function SwapsPage({ searchParams }: Props) {
                   <dd>
                     {w.device.model} {w.device.storage} · {GRADE_INFO[w.device.grade].label}
                     {w.device.batteryHealth ? ` · battery ${w.device.batteryHealth}%` : ""}
+                    {Object.values(w.device.options ?? {}).map((answer) => ` · ${answer}`)}
                   </dd>
                   {w.device.issues.length > 0 && (
                     <>
