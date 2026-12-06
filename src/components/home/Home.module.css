@@ -103,6 +103,28 @@
 }
 
 /* brands: two marquee rows, the top drifting right, the bottom drifting left */
+.brandsWrap {
+  position: relative;
+}
+
+.marqueePause {
+  position: absolute;
+  right: 0;
+  bottom: -30px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--mute);
+}
+
+.marqueePause:hover {
+  color: var(--ink);
+}
+
 .brands {
   display: grid;
   gap: 18px;
@@ -126,7 +148,8 @@
   animation-name: brandsRight;
 }
 
-.brands:hover .brandRow {
+.brands:hover .brandRow,
+.brands[data-paused] .brandRow {
   animation-play-state: paused;
 }
 
@@ -176,6 +199,10 @@
 @media (prefers-reduced-motion: reduce) {
   .brandRow {
     animation: none;
+  }
+
+  .marqueePause {
+    display: none;
   }
 
   .dealTrack > article {
@@ -779,40 +806,6 @@
   height: 36%;
 }
 
-.bp .bpEnds {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-  color: #e5484d;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-variant-numeric: tabular-nums;
-}
-
-.clock b {
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.clock i {
-  padding: 0 2px;
-  color: var(--ink);
-  font-style: normal;
-  font-weight: 800;
-}
-
 .bp .bpHuge {
   margin: 10px 0 6px;
   color: var(--ocean);
@@ -1098,11 +1091,6 @@
 
   .idea:last-child:nth-child(odd) .ideaArt {
     inset: 4% 22% 24%;
-  }
-
-  .clock b {
-    padding: 5px 8px;
-    font-size: 16px;
   }
 
   .spot h2.bpName {
