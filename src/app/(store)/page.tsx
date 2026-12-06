@@ -9,6 +9,7 @@ import {
   TrustBar,
   UpgradeIdeas,
 } from "@/components/home/HomeSections";
+import { Newsletter } from "@/components/layout/Newsletter";
 import { homePageData } from "@/server/services/merchandising";
 import { getSettings } from "@/server/services/settings";
 import styles from "@/components/home/Home.module.css";
@@ -19,7 +20,7 @@ export const revalidate = 3600;
 /**
  * Home page (design 03 with the design 02 slider), laid out from Baymard / NN/g homepage research:
  * categories near the top, visible rows instead of tabs, deal rows hold only real discounts,
- * each product appears in one row only. The sign-up band above the footer comes from the layout.
+ * each product appears in one row only. The sign-up band sits on the home page only, not on every page.
  */
 export default async function HomePage() {
   const settings = await getSettings();
@@ -45,6 +46,7 @@ export default async function HomePage() {
         <UpgradeIdeas ideas={d.ideas} />
         <SwapPromo swap={d.swap} />
       </div>
+      <Newsletter />
     </>
   );
 }
