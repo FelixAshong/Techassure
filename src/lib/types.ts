@@ -169,6 +169,12 @@ export type Order = {
     region?: string;
     city?: string;
     address?: string;
+    /** Extra directions for our rider, all optional. */
+    houseInfo?: string;
+    altPhone?: string;
+    riderNote?: string;
+    /** What the customer pays our rider, set by staff when the order goes out. Not part of `total`. */
+    riderFee?: number;
   };
   payment: { method: PaymentMethod; status: PaymentStatus; reference?: string; momoNetwork?: string };
   status: OrderStatus;
@@ -269,7 +275,7 @@ export type ContactMessage = {
 /** Mock notification log — the real SMS/WhatsApp/email provider plugs in at services/notify.ts. */
 export type OutboxMessage = {
   id: string;
-  channel: "sms" | "email";
+  channel: "sms" | "whatsapp" | "email";
   to: string;
   subject?: string;
   body: string;
