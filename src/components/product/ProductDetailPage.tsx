@@ -29,7 +29,7 @@ import { formatGHS as formatPrice, percentOff } from "@/lib/money";
 import { photoShowsColor } from "@/lib/product";
 import { optionParts, optionRows, variantFor } from "@/lib/variant-options";
 import { STORE } from "@/lib/store-info";
-import { CATEGORIES, CONDITIONS, type CategorySlug, type DeliveryConfig, type Product, type ProductCardDTO } from "@/lib/types";
+import { CATEGORIES, CONDITIONS, type CategorySlug, type Product, type ProductCardDTO } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 import { SwapDialog, type SwapResult } from "./SwapDialog";
 import styles from "./ProductDetailPage.module.css";
@@ -53,7 +53,6 @@ type Props = {
   bundle: ProductCardDTO[];
   /** Cut-off (close-up) photos and where they meet the frame, e.g. "center bottom". */
   photoFits: Record<string, string>;
-  delivery: DeliveryConfig;
   reviews: React.ReactNode;
 };
 
@@ -63,7 +62,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Product page (design 04 "Bundle Beside the Details"): gallery and buy box on top, with colour
  * swatches and a Buy it now / Swap & save choice; tabs below with the bundle box beside them.
  */
-export function ProductDetailPage({ product, card, related, bundle, photoFits, delivery, reviews }: Props) {
+export function ProductDetailPage({ product, card, related, bundle, photoFits, reviews }: Props) {
   const [activeImage, setActiveImage] = useState(0);
   const [tab, setTab] = useState<TabId>("description");
   const [mode, setMode] = useState<"buy" | "swap">("buy");
@@ -412,8 +411,8 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
                 <li>
                   <Truck size={16} />
                   <span>
-                    <b>Delivery:</b> {formatPrice(delivery.fees["Greater Accra"])} Greater Accra, {formatPrice(delivery.fees.default)} elsewhere.{" "}
-                    <b>Free in Greater Accra over {formatPrice(delivery.freeThreshold)}.</b>
+                    <b>Delivery by our own rider:</b> we send you the price by SMS, WhatsApp and email when it&apos;s on its way, and you pay
+                    the rider when it arrives.
                   </span>
                 </li>
                 <li>
@@ -512,11 +511,15 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
                   <li>
                     <CheckCircle2 size={17} />{" "}
                     <span>
-                      <b>Greater Accra:</b> {formatPrice(delivery.fees["Greater Accra"])}, same or next day. Free over {formatPrice(delivery.freeThreshold)}.
+                      <b>Delivery:</b> by our own rider, usually same or next day in Greater Accra and 1 to 3 days elsewhere.
                     </span>
                   </li>
                   <li>
-                    <CheckCircle2 size={17} /> <span><b>Other regions:</b> {formatPrice(delivery.fees.default)} by courier, 1 to 3 days</span>
+                    <CheckCircle2 size={17} />{" "}
+                    <span>
+                      <b>Delivery fee:</b> not added at checkout. We send it by SMS, WhatsApp and email when your order goes out (it&apos;s on
+                      the Track order page too), and you pay the rider when it arrives.
+                    </span>
                   </li>
                   <li>
                     <CheckCircle2 size={17} />{" "}
