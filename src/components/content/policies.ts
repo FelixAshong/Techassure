@@ -1,4 +1,4 @@
-import { DEFAULT_DELIVERY, STORE } from "@/lib/store-info";
+import { STORE } from "@/lib/store-info";
 
 /**
  * Store policies. These are sensible defaults written for techassure's model
@@ -39,18 +39,18 @@ export const POLICIES: Policy[] = [
   {
     slug: "delivery",
     title: "Delivery & pickup",
-    summary: "Pickup in Accra or Kumasi, same-day Accra delivery and nationwide courier.",
+    summary: "Free pickup in Accra or Kumasi, or delivery across Ghana by our own riders.",
     sections: [
       {
         heading: "Store pickup — free",
         body: [`Collect from our ${STORE.branches.map((b) => `${b.city} branch (${b.place})`).join(" or ")} during opening hours (${STORE.hours}). Choose the branch at checkout. We'll call when your order is ready. You can inspect your device before you pay on pickup.`],
       },
       {
-        heading: "Delivery",
+        heading: "Delivery by our own rider",
         body: [
-          `Greater Accra: from GH₵${DEFAULT_DELIVERY.fees["Greater Accra"]}, usually same or next day. Free on orders over GH₵${DEFAULT_DELIVERY.freeThreshold.toLocaleString("en-GH")}.`,
-          `Other regions: from GH₵${DEFAULT_DELIVERY.fees.default} by courier, typically 1–3 working days.`,
-          "Current fees are always shown at checkout before you pay.",
+          "Our own techassure riders bring your order: usually the same or next day in Greater Accra, and 1–3 working days in other regions.",
+          "The delivery fee isn't added at checkout. When your package is ready and handed to our rider, we send you the fee by SMS, WhatsApp and email, and it shows on the Track Order page. You pay the rider when it arrives.",
+          "At checkout you can add your house number or gate, another number the rider can call, and a note for the rider.",
         ],
       },
       { heading: "Tracking", body: ["Track any order on our Track Order page with your order number and phone number."] },
