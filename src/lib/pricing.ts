@@ -10,6 +10,8 @@ export type Quote = {
   deliveryFee: number;
   total: number;
   freeDelivery: boolean;
+  /** Delivery is paid to our rider; the price is sent when the order goes out, so it isn't in `total`. */
+  deliveryLater: boolean;
 };
 
 export type CouponCheck = { ok: true } | { ok: false; reason: string };
@@ -25,6 +27,10 @@ export function checkCoupon(coupon: Coupon, subtotal: number, now = new Date()):
   return { ok: true };
 }
 
+/**
+ * The usual fee for a trip, from Admin → Settings. Checkout charges pickup fees only; for delivery this
+ * is the rider fee staff are offered when an order goes out (they can change it).
+ */
 export function deliveryFeeFor(
   method: DeliveryMethod,
   region: string | undefined,
@@ -59,7 +65,8 @@ export function quote(
   }
 
   const afterDiscount = toCedis(toPesewas(subtotal) - toPesewas(discount));
-  const { fee, free } = deliveryFeeFor(delivery.method, delivery.region, afterDiscount, config);
+  const deliveryLater = delivery.method === "delivery";
+  const { fee, free } = deliveryLater ? { fee: 0, free: false } : deliveryFeeFor("pickup", undefined, afterDiscount, config);
 
   return {
     subtotal,
@@ -67,5 +74,6 @@ export function quote(
     deliveryFee: fee,
     total: toCedis(toPesewas(afterDiscount) + toPesewas(fee)),
     freeDelivery: free,
+    deliveryLater,
   };
 }
