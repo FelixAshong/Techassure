@@ -7,7 +7,7 @@ import { api, ApiError } from "@/features/api";
 import form from "@/components/ui/Form.module.css";
 import { formatGHS } from "@/lib/money";
 import { STORE } from "@/lib/store-info";
-import { estimateTradeIn, GRADE_INFO, TRADE_IN_ISSUES, TRADE_IN_TABLE } from "@/lib/trade-in";
+import { deviceQuestions, estimateTradeIn, GRADE_INFO, TRADE_IN_ISSUES, TRADE_IN_TABLE } from "@/lib/trade-in";
 import type { DeviceGrade } from "@/lib/types";
 
 const MODELS = Object.keys(TRADE_IN_TABLE);
@@ -23,18 +23,32 @@ export function SwapForm({ target }: { target: Target }) {
   const [grade, setGrade] = useState<DeviceGrade>("good");
   const [battery, setBattery] = useState(88);
   const [issues, setIssues] = useState<string[]>([]);
+  // Answers to the device questions (SIM, network lock, Wi-Fi / Cellular), by question key.
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<{ number: string; estimate: { min: number; max: number } } | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
+  const deviceName = model === OTHER ? customModel : model;
+  const questions = useMemo(() => (deviceName.trim() ? deviceQuestions(deviceName) : []), [deviceName]);
+  // Only answers to this device's questions (a different model may ask different ones).
+  const options = useMemo(
+    () => Object.fromEntries(questions.flatMap((q) => (answers[q.key] ? [[q.key, answers[q.key]]] : []))),
+    [questions, answers],
+  );
+  const unanswered = questions.filter((q) => !options[q.key]);
   const storages = model === OTHER ? ["64GB", "128GB", "256GB", "512GB", "1TB"] : Object.keys(TRADE_IN_TABLE[model]);
   const estimate = useMemo(
-    () => (model === OTHER ? null : estimateTradeIn({ model, storage, grade, batteryHealth: battery, issues })),
-    [model, storage, grade, battery, issues],
+    () => (model === OTHER ? null : estimateTradeIn({ model, storage, grade, batteryHealth: battery, issues, options })),
+    [model, storage, grade, battery, issues, options],
   );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (unanswered.length) {
+      setError(`Please choose your device's ${unanswered.map((q) => q.label).join(" and ")}.`);
+      return;
+    }
     const fd = new FormData(e.currentTarget);
     setPending(true);
     setError("");
@@ -50,6 +64,7 @@ export function SwapForm({ target }: { target: Target }) {
               grade,
               batteryHealth: battery,
               issues,
+              options,
               notes: String(fd.get("notes") ?? "") || undefined,
             },
             targetProductId: type === "swap" ? target?.id : undefined,
@@ -130,7 +145,7 @@ export function SwapForm({ target }: { target: Target }) {
               {model === OTHER && (
                 <label className={form.field}>
                   <span className={form.label}>Model name</span>
-                  <input className={form.input} value={customModel} onChange={(e) => setCustomModel(e.target.value)} required minLength={2} placeholder="e.g. Tecno Camon 30" />
+                  <input className={form.input} value={customModel} onChange={(e) => setCustomModel(e.target.value)} required minLength={2} placeholder="e.g. iPhone XR, Galaxy Note 20 or Pixel 7" />
                 </label>
               )}
               <label className={form.field}>
@@ -142,6 +157,19 @@ export function SwapForm({ target }: { target: Target }) {
                 </select>
               </label>
             </div>
+
+            {questions.map((q) => (
+              <div key={q.key} className={form.field}>
+                <span className={form.label}>{q.label}</span>
+                <div className={form.chips} role="radiogroup" aria-label={q.label}>
+                  {q.answers.map((a) => (
+                    <button key={a.value} type="button" className={form.chip} aria-pressed={options[q.key] === a.value} onClick={() => setAnswers((x) => ({ ...x, [q.key]: a.value }))}>
+                      {a.value}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
 
             <div className={form.field}>
               <span className={form.label}>Condition</span>
