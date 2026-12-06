@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { DEVICE_QUESTIONS } from "./trade-in";
+import { BRANCH_CITIES } from "./store-info";
 import { CATEGORIES, CONDITIONS, ORDER_STATUSES, SWAP_STATUSES } from "./types";
 
 const normalisePhone = (v: string) => v.replace(/[\s()-]/g, "");
@@ -39,12 +40,14 @@ export const checkoutSchema = z
     lines: z.array(cartLineInput).min(1, "Your cart is empty").max(30),
     delivery: z.object({
       method: z.enum(["pickup", "delivery"]),
+      branch: z.enum(BRANCH_CITIES).optional(),
       region: z.string().max(40).optional(),
       city: z.string().max(60).optional(),
       address: z.string().trim().max(240).optional(),
     }),
     payment: z.object({
-      method: z.enum(["momo", "card", "cod", "bank"]),
+      // Online orders are paid by mobile money or on pickup/delivery; card and bank are in-store only.
+      method: z.enum(["momo", "cod"]),
       momoNetwork: z.string().max(30).optional(),
     }),
     couponCode: z.string().trim().toUpperCase().max(30).optional(),
