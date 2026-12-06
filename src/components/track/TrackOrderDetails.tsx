@@ -23,7 +23,7 @@ export type OrderTrackingView = {
   status: OrderStatus;
   createdAt: string;
   total: number;
-  delivery: { method: "pickup" | "delivery"; branch?: string; city?: string; region?: string };
+  delivery: { method: "pickup" | "delivery"; branch?: string; city?: string; region?: string; riderFee?: number };
   lines: { name: string; variantLabel: string; color?: string; image: string; quantity: number; unitPrice: number }[];
   timeline: { status: OrderStatus; at: string; note?: string }[];
 };
@@ -104,6 +104,18 @@ export function TrackOrderDetails({ order }: { order: OrderTrackingView }) {
                     : ""}
               </span>
             </p>
+            {order.delivery.method === "delivery" && !cancelled && (
+              <p className={styles.arrival}>
+                <span className={styles.arrivalLabel}>Delivery fee: </span>
+                <span className={styles.arrivalDate}>
+                  {order.delivery.riderFee === undefined
+                    ? "We'll send it by SMS, WhatsApp and email when your package is handed to our rider."
+                    : order.delivery.riderFee
+                      ? `${formatGHS(order.delivery.riderFee)}, paid to our rider when it arrives`
+                      : "Free"}
+                </span>
+              </p>
+            )}
 
             {cancelled ? (
               <p className={styles.arrival}><CircleX size={18} /> This order was cancelled. Any payment made has been refunded.</p>
