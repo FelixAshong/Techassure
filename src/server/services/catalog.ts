@@ -1,5 +1,5 @@
 import "server-only";
-import { primaryVariant, toCard, totalStock } from "@/lib/product";
+import { leadImage, primaryVariant, toCard, totalStock } from "@/lib/product";
 import type { ProductInput } from "@/lib/schemas";
 import type {
   CategorySlug,
@@ -10,7 +10,7 @@ import type {
   PublicUser,
 } from "@/lib/types";
 
-export { primaryVariant, toCard, totalStock };
+export { leadImage, primaryVariant, toCard, totalStock };
 import { audit, newId, nowIso, uniqueSlug } from "@/server/db/ids";
 import { db, transact } from "@/server/db/store";
 import { notFound } from "@/server/errors";
@@ -41,9 +41,18 @@ function matches(p: Product, q: ProductQuery): boolean {
   if (q.q) {
     // Variant labels make storage searchable ("256GB"), which the header menu links to.
     const hay = `${p.name} ${p.brand} ${p.tags.join(" ")} ${p.category} ${p.variants.map((v) => v.label).join(" ")}`.toLowerCase();
-    if (!q.q.toLowerCase().split(/\s+/).filter(Boolean).every((t) => hay.includes(t))) return false;
+    if (!q.q.toLowerCase().split(/\s+/).filter(Boolean).every((t) => termMatches(hay, t))) return false;
   }
   return true;
+}
+
+/**
+ * Words match anywhere ("gala" finds Galaxy), but numbers match whole numbers only, with an
+ * optional storage unit: "12" finds "iPhone 12" and "12GB" but not "128GB", or every phone would match.
+ */
+function termMatches(hay: string, term: string): boolean {
+  if (!/^\d+$/.test(term)) return hay.includes(term);
+  return new RegExp(`(?:^|[^a-z0-9])${term}(?:gb|tb)?(?:$|[^a-z0-9])`).test(hay);
 }
 
 const SORTERS: Record<NonNullable<ProductQuery["sort"]>, (a: Product, b: Product) => number> = {
