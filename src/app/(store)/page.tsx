@@ -30,7 +30,7 @@ export default async function HomePage() {
       {/* On desktop the hero and trust bar fill the first screen together. */}
       <div className={styles.fold}>
         <HeroSlider slides={d.slides} offers={d.offers} />
-        <TrustBar freeThreshold={settings.delivery.freeThreshold} />
+        <TrustBar />
       </div>
       <div className={`container ${styles.body}`}>
         <BrandGrid brands={d.brands} />
