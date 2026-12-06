@@ -6,6 +6,7 @@ import s from "@/components/admin/admin.module.css";
 import { OrderBadge, PageHead, PaymentBadge } from "@/components/admin/ui";
 import { formatDateTime } from "@/lib/format";
 import { formatGHS, multiplyMoney } from "@/lib/money";
+import { deliveryFeeFor } from "@/lib/pricing";
 import { branchFor } from "@/lib/store-info";
 import { ORDER_STATUS_LABEL } from "@/lib/types";
 import { db } from "@/server/db/store";
@@ -23,9 +24,12 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function OrderDetailPage({ params }: Props) {
   const { id } = await params;
-  const order = (await db()).orders.find((o) => o.id === id);
+  const data = await db();
+  const order = data.orders.find((o) => o.id === id);
   if (!order) notFound();
   const d = order.delivery;
+  const riderOrder = d.method === "delivery" && order.channel !== "in_store";
+  const suggestedRiderFee = deliveryFeeFor("delivery", d.region, order.subtotal - order.discount, data.settings.delivery).fee;
 
   return (
     <>
@@ -80,7 +84,7 @@ export default async function OrderDetailPage({ params }: Props) {
                 </>
               )}
               <dt>{d.method === "pickup" ? "Pickup" : "Delivery"}</dt>
-              <dd className={s.num}>{order.deliveryFee ? formatGHS(order.deliveryFee) : "Free"}</dd>
+              <dd className={s.num}>{order.deliveryFee ? formatGHS(order.deliveryFee) : riderOrder ? "Paid to rider" : "Free"}</dd>
               <dt>
                 <strong>Total</strong>
               </dt>
@@ -130,6 +134,32 @@ export default async function OrderDetailPage({ params }: Props) {
                       <br />
                       {d.city}, {d.region}
                     </dd>
+                    {d.houseInfo && (
+                      <>
+                        <dt>House / gate</dt>
+                        <dd>{d.houseInfo}</dd>
+                      </>
+                    )}
+                    {d.altPhone && (
+                      <>
+                        <dt>Other number</dt>
+                        <dd>
+                          <a href={`tel:${d.altPhone}`}>{d.altPhone}</a>
+                        </dd>
+                      </>
+                    )}
+                    {d.riderNote && (
+                      <>
+                        <dt>Note for rider</dt>
+                        <dd>{d.riderNote}</dd>
+                      </>
+                    )}
+                    {riderOrder && (
+                      <>
+                        <dt>Rider fee</dt>
+                        <dd>{d.riderFee === undefined ? "Not sent yet (set it when you mark it out for delivery)" : `${formatGHS(d.riderFee)} · sent to customer`}</dd>
+                      </>
+                    )}
                   </>
                 )}
                 <dt>Payment</dt>
@@ -173,7 +203,13 @@ export default async function OrderDetailPage({ params }: Props) {
         </div>
 
         <div className={s.noPrint}>
-          <OrderActions orderId={order.id} next={ORDER_TRANSITIONS[order.status]} payment={order.payment.status} reference={order.payment.reference} />
+          <OrderActions
+            orderId={order.id}
+            next={ORDER_TRANSITIONS[order.status]}
+            payment={order.payment.status}
+            reference={order.payment.reference}
+            riderFee={riderOrder ? (d.riderFee ?? suggestedRiderFee) : undefined}
+          />
         </div>
       </div>
     </>
