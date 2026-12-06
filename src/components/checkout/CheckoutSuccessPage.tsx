@@ -48,7 +48,7 @@ export function CheckoutSuccessPage({ order }: { order: Order }) {
           <p>
             {order.delivery.method === "pickup"
               ? `Pick up at ${branchFor(order.delivery.branch).place}. We'll call ${order.customer.phone} when it's ready.`
-              : `We'll call ${order.customer.phone} to arrange delivery to ${order.delivery.city ?? order.delivery.region}.`}
+              : `Our rider will bring it to ${order.delivery.city ?? order.delivery.region}. When it's handed to the rider, we'll send the delivery fee to ${order.customer.phone} by SMS and WhatsApp${order.customer.email ? " and by email" : ""}. You pay the rider when it arrives.`}
             {order.payment.method === "bank" && " Bank details have been sent by SMS — use your order number as the reference."}
           </p>
 
