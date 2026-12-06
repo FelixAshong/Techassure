@@ -6,6 +6,7 @@ import s from "@/components/admin/admin.module.css";
 import { OrderBadge, PageHead, PaymentBadge } from "@/components/admin/ui";
 import { formatDateTime } from "@/lib/format";
 import { formatGHS, multiplyMoney } from "@/lib/money";
+import { branchFor } from "@/lib/store-info";
 import { ORDER_STATUS_LABEL } from "@/lib/types";
 import { db } from "@/server/db/store";
 import { ORDER_TRANSITIONS } from "@/server/services/orders";
@@ -120,7 +121,7 @@ export default async function OrderDetailPage({ params }: Props) {
               </div>
               <dl className={s.dl}>
                 <dt>Method</dt>
-                <dd>{d.method === "pickup" ? "Store pickup (UPSA)" : "Delivery"}</dd>
+                <dd>{d.method === "pickup" ? `Store pickup (${branchFor(d.branch).city})` : "Delivery"}</dd>
                 {d.method === "delivery" && (
                   <>
                     <dt>Address</dt>
