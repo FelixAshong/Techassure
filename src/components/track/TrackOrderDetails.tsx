@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { formatDateTime } from "@/lib/format";
 import { formatGHS } from "@/lib/money";
+import { branchFor } from "@/lib/store-info";
 import { ORDER_STATUS_LABEL, type OrderStatus } from "@/lib/types";
 import styles from "./TrackOrderDetails.module.css";
 
@@ -22,7 +23,7 @@ export type OrderTrackingView = {
   status: OrderStatus;
   createdAt: string;
   total: number;
-  delivery: { method: "pickup" | "delivery"; city?: string; region?: string };
+  delivery: { method: "pickup" | "delivery"; branch?: string; city?: string; region?: string };
   lines: { name: string; variantLabel: string; color?: string; image: string; quantity: number; unitPrice: number }[];
   timeline: { status: OrderStatus; at: string; note?: string }[];
 };
@@ -97,7 +98,7 @@ export function TrackOrderDetails({ order }: { order: OrderTrackingView }) {
               <span className={styles.arrivalDate}>
                 {ORDER_STATUS_LABEL[order.status]}
                 {order.delivery.method === "pickup"
-                  ? " · Pickup at Sel Filling Station, UPSA"
+                  ? ` · Pickup at ${branchFor(order.delivery.branch).place}`
                   : order.delivery.city
                     ? ` · Delivery to ${order.delivery.city}`
                     : ""}
