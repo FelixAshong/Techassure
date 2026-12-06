@@ -257,6 +257,21 @@
     background 0.3s ease;
 }
 
+.dots .play {
+  width: 32px;
+  padding: 0;
+  margin-right: 4px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dots .play::before {
+  content: none;
+}
+
+.dots .play:hover {
+  color: #22c2d0;
+}
+
 .dots button[aria-current="true"]::before {
   width: 28px;
   background: #22c2d0;
