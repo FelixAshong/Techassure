@@ -94,6 +94,21 @@
   padding: 24px;
 }
 
+.noPhoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--primary-500);
+}
+
+.noPhoto b {
+  font-weight: 800;
+  color: var(--text);
+}
+
 .colorChip {
   position: absolute;
   left: 12px;
