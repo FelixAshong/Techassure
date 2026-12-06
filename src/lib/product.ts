@@ -1,4 +1,5 @@
 import { percentOff } from "./money";
+import { optionParts } from "./variant-options";
 import { CATEGORIES, type Product, type ProductCardDTO, type ProductVariant } from "./types";
 
 /** Pure product helpers shared by server services and client components. */
@@ -19,10 +20,14 @@ export const openingColor = (p: Product) => p.colors.find((c) => p.images[0] && 
 
 export const totalStock = (p: Product) => p.variants.reduce((n, v) => n + v.stock, 0);
 
-/** Cheapest purchasable variant (falls back to cheapest overall when sold out). */
+/**
+ * The version the store leads with (card price, quick add, the product page's opening choice): the
+ * cheapest in stock, but never a network-locked one when an unlocked one is in stock.
+ */
 export function primaryVariant(p: Product): ProductVariant {
   const byPrice = [...p.variants].sort((a, b) => a.price - b.price);
-  return byPrice.find((v) => v.stock > 0) ?? byPrice[0];
+  const locked = (v: ProductVariant) => optionParts(v.label).some((part) => part.toLowerCase() === "locked");
+  return byPrice.find((v) => v.stock > 0 && !locked(v)) ?? byPrice.find((v) => v.stock > 0) ?? byPrice[0];
 }
 
 export function toCard(p: Product): ProductCardDTO {
