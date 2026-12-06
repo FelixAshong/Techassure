@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Home } from "lucide-react";
 import { formatGHS } from "@/lib/money";
 import type { Order } from "@/lib/types";
-import { STORE } from "@/lib/store-info";
+import { branchFor } from "@/lib/store-info";
 import styles from "./CheckoutSuccessPage.module.css";
 
 const PAYMENT_COPY: Record<Order["payment"]["method"], string> = {
@@ -47,7 +47,7 @@ export function CheckoutSuccessPage({ order }: { order: Order }) {
           </p>
           <p>
             {order.delivery.method === "pickup"
-              ? `Pick up at ${STORE.address}. We'll call ${order.customer.phone} when it's ready.`
+              ? `Pick up at ${branchFor(order.delivery.branch).place}. We'll call ${order.customer.phone} when it's ready.`
               : `We'll call ${order.customer.phone} to arrange delivery to ${order.delivery.city ?? order.delivery.region}.`}
             {order.payment.method === "bank" && " Bank details have been sent by SMS — use your order number as the reference."}
           </p>
