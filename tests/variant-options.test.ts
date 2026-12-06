@@ -35,3 +35,26 @@ describe("leading variant", () => {
     expect(primaryVariant(p([priced("256GB", 900), priced("128GB", 800)])).label).toBe("128GB");
   });
 });
+
+describe("trade-in device questions", () => {
+  it("asks phones about SIM and network, tablets about connectivity, laptops nothing", async () => {
+    const { deviceQuestions } = await import("@/lib/trade-in");
+    expect(deviceQuestions("iPhone 13").map((q) => q.key)).toEqual(["sim", "network"]);
+    expect(deviceQuestions("iPad 10th Gen").map((q) => q.key)).toEqual(["connectivity"]);
+    expect(deviceQuestions("MacBook Air M2")).toEqual([]);
+  });
+
+  it("values a locked phone lower and accepts only known answers", async () => {
+    const { estimateTradeIn } = await import("@/lib/trade-in");
+    const { swapSchema } = await import("@/lib/schemas");
+    const base = { model: "iPhone 13", storage: "128GB", grade: "mint" as const, issues: [] };
+    const unlocked = estimateTradeIn({ ...base, options: { network: "Unlocked" } })!;
+    const locked = estimateTradeIn({ ...base, options: { network: "Locked" } })!;
+    expect(locked.max).toBeLessThan(unlocked.max);
+    const swap = (options: unknown) =>
+      swapSchema.safeParse({ type: "swap", customer: { name: "Ama", phone: "0241234567" }, device: { ...base, options } }).success;
+    expect(swap({ sim: "eSIM only", network: "Locked" })).toBe(true);
+    expect(swap({ network: "Maybe" })).toBe(false);
+    expect(swap({ colour: "Red" })).toBe(false);
+  });
+});
