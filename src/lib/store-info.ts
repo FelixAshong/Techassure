@@ -80,3 +80,23 @@ export const GHANA_REGIONS: Record<string, string[]> = {
 };
 
 export const MOMO_NETWORKS = ["MTN MoMo", "Telecel Cash", "AT Money"] as const;
+
+/** A branch's city names it, e.g. "Kumasi". */
+export type BranchCity = (typeof STORE.branches)[number]["city"];
+export const BRANCH_CITIES = STORE.branches.map((b) => b.city) as [BranchCity, ...BranchCity[]];
+
+/** The pickup branch for an order; orders placed before branches could be chosen were all Accra. */
+export const branchFor = (city?: string) => STORE.branches.find((b) => b.city === city) ?? STORE.branches[0];
+
+/** First three digits of a Ghana number for each network (numbers keep their prefix when ported, so this is a best guess). */
+const MOMO_PREFIXES: Record<(typeof MOMO_NETWORKS)[number], string[]> = {
+  "MTN MoMo": ["024", "025", "053", "054", "055", "059"],
+  "Telecel Cash": ["020", "050"],
+  "AT Money": ["026", "027", "056", "057"],
+};
+
+/** The mobile money network a Ghana phone number most likely belongs to. */
+export function momoNetworkFor(phone: string): (typeof MOMO_NETWORKS)[number] | undefined {
+  const local = phone.replace(/[^\d+]/g, "").replace(/^\+233/, "0");
+  return MOMO_NETWORKS.find((n) => MOMO_PREFIXES[n].includes(local.slice(0, 3)));
+}
