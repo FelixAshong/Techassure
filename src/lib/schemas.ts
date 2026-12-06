@@ -3,6 +3,7 @@
  * (API routes, server actions). Client forms reuse them for instant feedback.
  */
 import { z } from "zod";
+import { DEVICE_QUESTIONS } from "./trade-in";
 import { CATEGORIES, CONDITIONS, ORDER_STATUSES, SWAP_STATUSES } from "./types";
 
 const normalisePhone = (v: string) => v.replace(/[\s()-]/g, "");
@@ -65,6 +66,20 @@ export const trackSchema = z.object({
   phone: ghanaPhone,
 });
 
+// Only the known device questions and their answers (see DEVICE_QUESTIONS).
+const answersOf = (key: string) =>
+  Object.values(DEVICE_QUESTIONS)
+    .flat()
+    .filter((q) => q.key === key)
+    .flatMap((q) => q.answers.map((a) => a.value)) as [string, ...string[]];
+const deviceOptionsSchema = z
+  .object({
+    sim: z.enum(answersOf("sim")).optional(),
+    network: z.enum(answersOf("network")).optional(),
+    connectivity: z.enum(answersOf("connectivity")).optional(),
+  })
+  .strict();
+
 export const swapSchema = z.object({
   type: z.enum(["swap", "sell"]),
   customer: customerSchema,
@@ -74,6 +89,8 @@ export const swapSchema = z.object({
     grade: z.enum(["mint", "good", "fair", "broken"]),
     batteryHealth: z.number().int().min(50).max(100).optional(),
     issues: z.array(z.string().max(40)).max(10).default([]),
+    /** Answers to the device questions (SIM, network lock, connectivity), keyed by question. */
+    options: deviceOptionsSchema.optional(),
     notes: z.string().trim().max(500).optional(),
   }),
   targetProductId: z.string().optional(),
