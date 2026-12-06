@@ -3,7 +3,7 @@ import Link from "next/link";
 import s from "@/components/admin/admin.module.css";
 import { Badge, Empty, PageHead } from "@/components/admin/ui";
 import { formatGHS } from "@/lib/money";
-import { primaryVariant, totalStock } from "@/lib/product";
+import { leadImage, primaryVariant, totalStock } from "@/lib/product";
 import { CATEGORIES, CONDITIONS, type CategorySlug } from "@/lib/types";
 import { queryProducts } from "@/server/services/catalog";
 
@@ -67,7 +67,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                     <tr key={p.id}>
                       <td>
                         <div className={s.cellFlex}>
-                          <Image className={s.thumb} src={p.images[0]} alt="" width={40} height={40} />
+                          <Image className={s.thumb} src={leadImage(p)} alt="" width={40} height={40} />
                           <div>
                             <Link href={`/admin/products/${p.id}`}>{p.name}</Link>
                             <div className={`${s.muted} ${s.small}`}>
