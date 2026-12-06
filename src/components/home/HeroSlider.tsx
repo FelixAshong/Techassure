@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { formatGHS } from "@/lib/money";
 import type { HeroSlide, HomePageData } from "@/server/services/merchandising";
 import styles from "./HeroSlider.module.css";
@@ -17,7 +17,7 @@ const INTERVAL_MS = 6000;
  */
 export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: HomePageData["offers"] }) {
   const count = slides.length;
-  const { active, go, rootProps } = useCarousel(count, INTERVAL_MS);
+  const { active, go, rootProps, canPlay, playing, togglePlay } = useCarousel(count, INTERVAL_MS);
 
   const swap = offers.swap;
   const hasSide = Boolean(swap || offers.ukUsedFrom);
@@ -75,6 +75,11 @@ export function HeroSlider({ slides, offers }: { slides: HeroSlide[]; offers: Ho
                 <ChevronRight size={28} strokeWidth={2.5} />
               </button>
               <div className={styles.dots} role="group" aria-label="Choose a slide">
+                {canPlay && (
+                  <button type="button" className={styles.play} onClick={togglePlay} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
+                    {playing ? <Pause size={14} fill="currentColor" aria-hidden /> : <Play size={14} fill="currentColor" aria-hidden />}
+                  </button>
+                )}
                 {slides.map((s, i) => (
                   <button key={s.key} type="button" onClick={() => go(i)} aria-current={i === active} aria-label={`Show slide ${i + 1}: ${s.key}`} />
                 ))}
