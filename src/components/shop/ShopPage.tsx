@@ -116,8 +116,9 @@ export function ShopPage({ params, items, total, rows, tiles }: Props) {
           </li>
           {tiles.map((t) => {
             const on = params.category === t.slug;
+            const n = counts.category[t.slug] ?? 0;
             return (
-              <li key={t.slug}>
+              <li key={t.slug} data-empty={!on && n === 0 ? "" : undefined}>
                 <Link
                   href={href({ category: on ? undefined : t.slug })}
                   scroll={false}
@@ -129,7 +130,7 @@ export function ShopPage({ params, items, total, rows, tiles }: Props) {
                     <Image src={t.image.src} alt="" width={72} height={72} />
                   </span>
                   <b>{t.name}</b>
-                  <small>{fmt(counts.category[t.slug] ?? 0)} items</small>
+                  <small>{fmt(n)} items</small>
                 </Link>
               </li>
             );
@@ -161,8 +162,8 @@ export function ShopPage({ params, items, total, rows, tiles }: Props) {
           {applied.length > 0 && (
             <div className={styles.applied}>
               {applied.map((a) => (
-                <button key={a.key} type="button" className={styles.pill} onClick={() => update(a.clear)}>
-                  {a.label} <X size={12} strokeWidth={2.4} aria-label="Remove" />
+                <button key={a.key} type="button" className={styles.pill} onClick={() => update(a.clear)} aria-label={`Remove filter: ${a.label}`}>
+                  {a.label} <X size={12} strokeWidth={2.4} aria-hidden />
                 </button>
               ))}
               <button type="button" className={styles.clear} onClick={() => update(clearAll)}>
@@ -172,7 +173,9 @@ export function ShopPage({ params, items, total, rows, tiles }: Props) {
           )}
 
           <div className={styles.toolbar}>
-            <span className={styles.muted}>{fmt(total)} items</span>
+            <span className={styles.muted} role="status">
+              {fmt(total)} items
+            </span>
             <label className={styles.sort}>
               Sort by
               <select value={params.sort} onChange={(e) => update({ sort: e.target.value as ShopParams["sort"] })}>
