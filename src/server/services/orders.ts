@@ -1,5 +1,6 @@
 import "server-only";
 import { toCedis, toPesewas } from "@/lib/money";
+import { leadImage } from "@/lib/product";
 import { quote } from "@/lib/pricing";
 import type { CheckoutInput, InStoreSaleInput } from "@/lib/schemas";
 import type {
@@ -61,7 +62,7 @@ function priceLines(draft: Database, items: CheckoutInput["lines"]): OrderLine[]
       name: product.name,
       variantLabel: variant.label,
       color: item.color && product.colors.includes(item.color) ? item.color : undefined,
-      image: product.images[0],
+      image: leadImage(product),
       unitPrice: variant.price,
       quantity: item.quantity,
     });
