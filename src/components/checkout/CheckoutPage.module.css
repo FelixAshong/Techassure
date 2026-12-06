@@ -131,6 +131,7 @@
 
 .field input,
 .field select,
+.field textarea,
 .more textarea {
   width: 100%;
   min-height: 48px;
@@ -155,6 +156,7 @@
 
 .field input:focus,
 .field select:focus,
+.field textarea:focus,
 .more textarea:focus {
   border-color: var(--ocean);
   box-shadow: 0 0 0 3px #0e7fc022;
@@ -299,10 +301,103 @@
   color: var(--ocean);
 }
 
-.nudge {
+.field textarea {
+  resize: vertical;
+}
+
+/* "+233" in front of the rider's other number */
+.prefixed {
+  display: flex;
+  border: 1.5px solid #d5dbe5;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.prefixed:focus-within {
+  border-color: var(--ocean);
+  box-shadow: 0 0 0 3px #0e7fc022;
+}
+
+.prefixed:has([aria-invalid="true"]) {
+  border-color: var(--danger-500);
+}
+
+.prefixed b {
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  border-right: 1.5px solid #d5dbe5;
+  background: #f4f7fb;
+  font-size: 16px;
+}
+
+.field .prefixed input {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.subhead {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subhead em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mute);
+}
+
+.info {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: #f4f7fb;
+  list-style: none;
+}
+
+.info li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
   font-size: 14px;
-  font-weight: 600;
-  color: #0f7b53;
+  color: #3a4258;
+}
+
+.info svg {
+  margin-top: 1px;
+  color: var(--ocean);
+}
+
+.info b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.later {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: -6px;
+  font-size: 13px;
+  color: #3a4258;
+}
+
+.later svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ocean);
 }
 
 .more {
