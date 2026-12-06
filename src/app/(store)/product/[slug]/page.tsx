@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductDetailPage } from "@/components/product/ProductDetailPage";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { CONDITIONS } from "@/lib/types";
-import { getBundle, getProductBySlug, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
+import { getBundle, getProductBySlug, leadImage, getRelated, primaryVariant, queryProducts, toCard } from "@/server/services/catalog";
 import { approvedReviews } from "@/server/services/reviews";
 import { getSettings } from "@/server/services/settings";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${product.name} (${CONDITIONS[product.condition]})`,
     description: product.summary,
-    openGraph: { title: product.name, description: product.summary, images: [product.images[0]] },
+    openGraph: { title: product.name, description: product.summary, images: [leadImage(product)] },
     alternates: { canonical: `/product/${product.slug}` },
   };
 }
