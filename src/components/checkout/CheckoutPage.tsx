@@ -4,14 +4,14 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, ChevronRight, Home, MessageCircle, ShieldCheck, ShoppingCart, Store, Truck, Wallet } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Home, MessageCircle, Receipt, ShieldCheck, ShoppingCart, Store, Truck, Wallet } from "lucide-react";
 import { api, ApiError } from "@/features/api";
 import { asCoupon, useCart, type CartLine } from "@/features/cart/store";
 import { useHydrated } from "@/features/hydration";
 import { toast } from "@/features/toast/store";
 import { formatGHS, multiplyMoney } from "@/lib/money";
 import { quote } from "@/lib/pricing";
-import { customerSchema } from "@/lib/schemas";
+import { customerSchema, ghanaPhone } from "@/lib/schemas";
 import { GHANA_REGIONS, MOMO_NETWORKS, STORE, momoNetworkFor, type BranchCity } from "@/lib/store-info";
 import type { DeliveryConfig } from "@/lib/types";
 import styles from "./CheckoutPage.module.css";
@@ -45,6 +45,9 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
   const [region, setRegion] = useState("Greater Accra");
   const [city, setCity] = useState(GHANA_REGIONS["Greater Accra"][0]);
   const [address, setAddress] = useState("");
+  const [houseInfo, setHouseInfo] = useState("");
+  const [altPhone, setAltPhone] = useState("");
+  const [riderNote, setRiderNote] = useState("");
   const [payment, setPayment] = useState<Payment>("momo");
   const [network, setNetwork] = useState<string>(momoNetworkFor(defaults?.phone ?? "") ?? MOMO_NETWORKS[0]);
   const [errors, setErrors] = useState<Errors>({});
@@ -60,15 +63,14 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
 
   const method = fulfil === "delivery" ? "delivery" : "pickup";
   const totals = quote(lines, { method, region }, asCoupon(coupon), delivery);
-  const toFree =
-    method === "delivery" && region === "Greater Accra" && !totals.freeDelivery
-      ? delivery.freeThreshold - (totals.subtotal - totals.discount)
-      : 0;
-  const deliveryLabel = method === "pickup" ? `Pickup (${fulfil})` : `Delivery (${region})`;
-  const howSummary =
+  const deliveryLine =
     method === "pickup"
-      ? `Collect in ${fulfil} · ${totals.deliveryFee ? formatGHS(totals.deliveryFee) : "Free"}`
-      : `Delivery to ${city}, ${region} · ${totals.deliveryFee ? formatGHS(totals.deliveryFee) : "Free"}`;
+      ? { label: `Pickup (${fulfil})`, value: totals.deliveryFee ? formatGHS(totals.deliveryFee) : "Free" }
+      : { label: `Delivery (${region})`, value: "Sent when it's ready" };
+  const howSummary =
+    method === "pickup" ? `Collect in ${fulfil} · ${deliveryLine.value}` : `Delivery to ${city}, ${region} · fee sent when it's ready`;
+  /** The rider's number in +233 form; the field shows +233 in front, so people type the rest. */
+  const altPhoneFull = altPhone.trim() ? `+233${altPhone.replace(/\D/g, "").replace(/^(233|0)/, "")}` : "";
 
   function checkStep(n: Step): Errors {
     const found: Errors = {};
@@ -76,7 +78,11 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
       const r = customerSchema.safeParse({ name, phone, email });
       if (!r.success) for (const i of r.error.issues) found[`customer.${i.path.join(".")}`] ??= i.message;
     }
-    if (n === 2 && method === "delivery" && address.trim().length < 5) found["delivery.address"] = "Enter a delivery address or landmark";
+    if (n === 2 && method === "delivery") {
+      if (address.trim().length < 5) found["delivery.address"] = "Enter a delivery address or landmark";
+      if (altPhoneFull && !ghanaPhone.safeParse(altPhoneFull).success)
+        found["delivery.altPhone"] = "Enter a Ghana number, e.g. 20 123 4567";
+    }
     return found;
   }
 
@@ -112,7 +118,7 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
         json: {
           customer: { name, phone, email },
           lines: lines.map(({ productId, variantId, color, quantity }) => ({ productId, variantId, color, quantity })),
-          delivery: method === "pickup" ? { method, branch: fulfil } : { method, region, city, address },
+          delivery: method === "pickup" ? { method, branch: fulfil } : { method, region, city, address, houseInfo, altPhone: altPhoneFull, riderNote },
           payment: { method: payment, momoNetwork: payment === "momo" ? network : undefined },
           couponCode: coupon?.code,
           notes,
@@ -166,7 +172,7 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
         </button>
       </div>
     );
-  const summary = <Summary lines={hydrated ? lines : null} totals={totals} couponCode={coupon?.code} deliveryLabel={deliveryLabel} />;
+  const summary = <Summary lines={hydrated ? lines : null} totals={totals} couponCode={coupon?.code} deliveryLine={deliveryLine} />;
   const emptyCart = !hydrated || lines.length === 0;
 
   return (
@@ -268,10 +274,7 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
                 <Truck size={22} strokeWidth={1.6} aria-hidden />
                 <span>
                   <b>Deliver to me</b>
-                  <small>
-                    {formatGHS(delivery.fees["Greater Accra"] ?? delivery.fees.default)} in Greater Accra, free over {formatGHS(delivery.freeThreshold)} ·{" "}
-                    {formatGHS(delivery.fees.default)} elsewhere
-                  </small>
+                  <small>Our own rider · price sent when it&apos;s ready</small>
                 </span>
               </label>
             </fieldset>
@@ -318,7 +321,53 @@ export function CheckoutPage({ defaults, delivery }: { defaults?: Defaults; deli
                   />
                   {err("delivery.address")}
                 </label>
-                {toFree > 0 && <p className={styles.nudge}>Add {formatGHS(toFree)} more for free delivery in Greater Accra.</p>}
+                <p className={styles.subhead}>
+                  Additional notes <em>Optional</em>
+                </p>
+                <div className={styles.row2}>
+                  <label className={styles.field}>
+                    <span>House number, building or gate</span>
+                    <input name="houseInfo" maxLength={120} placeholder="e.g. Blue gate, house 12" value={houseInfo} onChange={(e) => setHouseInfo(e.target.value)} />
+                  </label>
+                  <label className={styles.field}>
+                    <span>Another number the rider can call</span>
+                    <span className={styles.prefixed}>
+                      <b aria-hidden>+233</b>
+                      <input
+                        name="altPhone"
+                        type="tel"
+                        inputMode="tel"
+                        placeholder="20 123 4567"
+                        aria-label="Another number the rider can call, after +233"
+                        value={altPhone}
+                        onChange={(e) => setAltPhone(e.target.value)}
+                        {...invalid("delivery.altPhone")}
+                      />
+                    </span>
+                    {err("delivery.altPhone")}
+                  </label>
+                </div>
+                <label className={styles.field}>
+                  <span>Note for the rider</span>
+                  <textarea name="riderNote" rows={3} maxLength={300} placeholder="e.g. Please call when you get to the junction" value={riderNote} onChange={(e) => setRiderNote(e.target.value)} />
+                </label>
+                <ul className={styles.info}>
+                  <li>
+                    <Truck size={20} aria-hidden />
+                    <span>
+                      <b>Our own techassure rider brings it</b>
+                      Your package goes straight from our shop to you with one of our riders.
+                    </span>
+                  </li>
+                  <li>
+                    <Receipt size={20} aria-hidden />
+                    <span>
+                      <b>Delivery fee: paid to our rider when it arrives</b>
+                      When your package is ready and handed to our rider, we&apos;ll send you the delivery price by SMS, WhatsApp and
+                      email{email.trim() ? "" : " (if you add one in step 1)"}. You can also see it on the Track order page.
+                    </span>
+                  </li>
+                </ul>
               </>
             )}
             <button type="button" className={styles.continue} onClick={() => goTo(3)}>
@@ -410,12 +459,12 @@ function Summary({
   lines,
   totals,
   couponCode,
-  deliveryLabel,
+  deliveryLine,
 }: {
   lines: CartLine[] | null;
   totals: ReturnType<typeof quote>;
   couponCode?: string;
-  deliveryLabel: string;
+  deliveryLine: { label: string; value: string };
 }) {
   return (
     <div className={styles.summary}>
@@ -456,14 +505,19 @@ function Summary({
           </div>
         )}
         <div>
-          <dt>{deliveryLabel}</dt>
-          <dd>{totals.deliveryFee ? formatGHS(totals.deliveryFee) : "Free"}</dd>
+          <dt>{deliveryLine.label}</dt>
+          <dd>{deliveryLine.value}</dd>
         </div>
       </dl>
       <p className={styles.grand}>
-        <span>Total</span>
+        <span>{totals.deliveryLater ? "Total today" : "Total"}</span>
         <b>{formatGHS(totals.total)}</b>
       </p>
+      {totals.deliveryLater && (
+        <p className={styles.later}>
+          <Receipt size={16} aria-hidden /> Excludes delivery. We&apos;ll send the rider&apos;s fee when your order is on its way, and you pay the rider when it arrives.
+        </p>
+      )}
       <ul className={styles.trust}>
         <li>
           <Check size={16} aria-hidden /> Check your device before you pay at pickup
