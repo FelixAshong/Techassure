@@ -78,6 +78,33 @@
   filter: drop-shadow(0 18px 18px rgba(4, 25, 44, 0.2));
 }
 
+.noPhoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  color: #3a4258;
+}
+
+.noPhoto svg {
+  margin-bottom: 4px;
+  color: var(--primary-500);
+}
+
+.noPhoto b {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.noPhoto small {
+  font-size: 13.5px;
+}
+
 .tag,
 .tagDeal {
   position: absolute;
