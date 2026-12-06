@@ -58,6 +58,18 @@
         "design/hero-concepts"
       ],
       "port": 4103
+    },
+    {
+      "name": "product-concepts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4110",
+        "--directory",
+        "design/product-concepts"
+      ],
+      "port": 4110
     }
   ]
 }
