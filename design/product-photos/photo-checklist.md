@@ -18,9 +18,12 @@ Status key: ✅ have it · 🔁 have a photo, just rename it · ⬜ need it
 
 | Product | Cond. | Colour | Status | Name the file |
 |---|---|---|---|---|
+| **iPhone 12 Pro Max** | UK used | Pacific Blue | ⬜ | `iphone-12-pro-max-pacific-blue.png` |
+|  |  | Graphite | ⬜ | `iphone-12-pro-max-graphite.png` |
+|  |  | Gold | ⬜ | `iphone-12-pro-max-gold.png` |
+|  |  | Silver | ⬜ | `iphone-12-pro-max-silver.png` |
 | **iPhone 12** | UK used | Blue | ✅ | `iphone-12-blue.png` |
-|  |  | Black | ⬜ | `iphone-12-black.png` |
-|  |  | White | ⬜ | `iphone-12-white.png` |
+|  |  | Black | ✅ | `iphone-12-black.png` |
 | **iPhone 13** | UK used | Midnight | ✅ | `iphone-13-midnight.png` |
 |  |  | Starlight | ⬜ | `iphone-13-starlight.png` |
 |  |  | Blue | ⬜ | `iphone-13-blue.png` |
