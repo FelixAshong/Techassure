@@ -108,7 +108,13 @@ const money = z.coerce.number().nonnegative().max(1_000_000);
 
 export const variantInput = z.object({
   id: z.string().optional(),
-  label: z.string().trim().min(1).max(40),
+  // Options are separated by " · " ("256GB · eSIM · Unlocked"); "|" is accepted as easier to type.
+  label: z
+    .string()
+    .trim()
+    .min(1)
+    .max(60)
+    .transform((s) => s.split(/\s*[|·]\s*/).filter(Boolean).join(" · ")),
   price: money,
   compareAtPrice: money.optional(),
   stock: z.coerce.number().int().min(0).max(100_000),
