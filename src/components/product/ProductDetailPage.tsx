@@ -27,6 +27,7 @@ import { usePurchase } from "@/features/use-purchase";
 import { swatchFor } from "@/lib/colors";
 import { formatGHS as formatPrice, percentOff } from "@/lib/money";
 import { photoShowsColor } from "@/lib/product";
+import { optionParts, optionRows, variantFor } from "@/lib/variant-options";
 import { STORE } from "@/lib/store-info";
 import { CATEGORIES, CONDITIONS, type CategorySlug, type DeliveryConfig, type Product, type ProductCardDTO } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
@@ -247,25 +248,32 @@ export function ProductDetailPage({ product, card, related, bundle, photoFits, d
             </div>
             {product.summary && <p className={styles.summary}>{product.summary}</p>}
 
-            <div className={styles.option}>
-              <span className={styles.optionLabel}>{category?.option ?? "Option"}</span>
-              <div className={styles.chips} role="radiogroup" aria-label={category?.option ?? "Option"}>
-                {product.variants.map((v) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={v.id === p.variant.id}
-                    disabled={v.stock === 0}
-                    className={v.id === p.variant.id ? styles.chipOn : styles.chip}
-                    onClick={() => p.selectVariant(v.id)}
-                  >
-                    <strong>{v.label}</strong>
-                    <span>{v.stock === 0 ? "Sold out" : formatPrice(v.price)}</span>
-                  </button>
-                ))}
+            {optionRows(product.variants, category?.option ?? "Option").map((row, ri) => (
+              <div key={row.name + ri} className={styles.option}>
+                <span className={styles.optionLabel}>{row.name}</span>
+                <div className={styles.chips} role="radiogroup" aria-label={row.name}>
+                  {row.values.map((value) => {
+                    // The variant this choice leads to (keeps the other choices where it can).
+                    const target = variantFor(product.variants, p.variant, ri, value)!;
+                    const on = optionParts(p.variant.label)[ri] === value;
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        disabled={target.stock === 0}
+                        className={on ? styles.chipOn : styles.chip}
+                        onClick={() => p.selectVariant(target.id)}
+                      >
+                        <strong>{value}</strong>
+                        <span>{target.stock === 0 ? "Sold out" : formatPrice(target.price)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            ))}
             {product.colors.length > 0 && (
               <div className={styles.option}>
                 <span className={styles.optionLabel}>
