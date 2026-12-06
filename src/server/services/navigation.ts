@@ -83,7 +83,7 @@ const MENUS: { label: string; href: string; match: (p: Product) => boolean; fami
     family: (p) => [`${p.brand} TVs`, `brand=${p.brand}`],
   },
   {
-    label: "Air con",
+    label: "AC",
     href: "/shop?category=air-conditioners",
     match: (p) => p.category === "air-conditioners",
     family: (p) => [`${p.brand} air conditioners`, `brand=${p.brand}`],
