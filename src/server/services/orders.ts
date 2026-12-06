@@ -2,6 +2,7 @@ import "server-only";
 import { toCedis, toPesewas } from "@/lib/money";
 import { leadImage } from "@/lib/product";
 import { quote } from "@/lib/pricing";
+import { branchFor } from "@/lib/store-info";
 import type { CheckoutInput, InStoreSaleInput } from "@/lib/schemas";
 import type {
   Order,
@@ -114,8 +115,8 @@ export async function placeOrder(input: CheckoutInput, userId?: string): Promise
       couponCode: coupon?.code,
       delivery:
         input.delivery.method === "pickup"
-          ? { method: "pickup" }
-          : { ...input.delivery },
+          ? { method: "pickup", branch: branchFor(input.delivery.branch).city }
+          : { method: "delivery", region: input.delivery.region, city: input.delivery.city, address: input.delivery.address },
       payment: { method: input.payment.method, status: "pending", momoNetwork: input.payment.momoNetwork },
       status: "pending",
       timeline: [{ status: "pending", at: now, note: "Order placed online" }],
