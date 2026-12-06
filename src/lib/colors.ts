@@ -31,6 +31,7 @@ const SWATCHES: Record<string, string> = {
   midnight: "#232a35",
   starlight: "#efe9de",
   graphite: "#4a4b4d",
+  "pacific blue": "#2f4f63",
 };
 
 export const swatchFor = (name: string) => SWATCHES[name.trim().toLowerCase()] ?? "#c7ccd6";
