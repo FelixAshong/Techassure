@@ -91,7 +91,23 @@ const steps: Record<number, (db: AnyDb) => AnyDb> = {
     });
     return { ...db, version: 8, products: [...products, ...added] };
   },
+  // v8 → v9: variants list their options ("256GB · eSIM · Unlocked", "128GB · Wi-Fi + Cellular") and
+  // the product page shows a row of choices per option. These products get their catalogue variants
+  // with SIM, network-lock and connectivity choices.
+  8: (db) => {
+    const fresh = new Map(CATALOG.map((e, i) => toProduct(e, i, Date.now())).map((p) => [p.slug, p]));
+    const products = (db.products ?? []).map((p) =>
+      OPTION_PRODUCTS.includes(p.slug) && fresh.has(p.slug) ? { ...p, variants: fresh.get(p.slug)!.variants } : p,
+    );
+    return { ...db, version: 9, products };
+  },
 };
+
+/** Products given SIM / network-lock / connectivity options in v9. */
+const OPTION_PRODUCTS = [
+  "iphone-18-pro-max", "iphone-17-pro-max", "iphone-17-pro", "iphone-17", "iphone-air",
+  "iphone-13", "iphone-12-pro-max", "iphone-12", "ipad-11th-gen-a16", "ipad-air-13-m4",
+];
 
 /** Models the v4 catalogue replaced (e.g. MacBook Pro M4 → M5 Pro / M6). */
 const SUPERSEDED = ["macbook-pro-14-m4", "macbook-pro-16-m4-pro", "ipad-pro-13-m4"];
@@ -99,5 +115,5 @@ const SUPERSEDED = ["macbook-pro-14-m4", "macbook-pro-16-m4-pro", "ipad-pro-13-m
 export function migrate(db: AnyDb): Database | null {
   let current = db;
   while (steps[current.version]) current = steps[current.version](current);
-  return current.version === 8 ? (current as Database) : null;
+  return current.version === 9 ? (current as Database) : null;
 }
