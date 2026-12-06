@@ -4,16 +4,17 @@
  * arithmetic goes through `lib/money.ts` to avoid float drift.
  */
 
+/** `option` names what a product's variants differ by (shown above the variant chips). */
 export const CATEGORIES = [
-  { slug: "phones", name: "Smartphones", short: "Phones" },
-  { slug: "laptops", name: "Laptops & Computers", short: "Laptops" },
-  { slug: "tablets", name: "iPads & Tablets", short: "Tablets" },
-  { slug: "audio", name: "Sounds", short: "Sounds" },
-  { slug: "wearables", name: "Smartwatches", short: "Watches" },
-  { slug: "accessories", name: "Accessories", short: "Accessories" },
-  { slug: "gaming", name: "Gaming", short: "Gaming" },
-  { slug: "televisions", name: "Televisions", short: "TVs" },
-  { slug: "air-conditioners", name: "Air Conditioners", short: "ACs" },
+  { slug: "phones", name: "Smartphones", short: "Phones", option: "Storage" },
+  { slug: "laptops", name: "Laptops & Computers", short: "Laptops", option: "Configuration" },
+  { slug: "tablets", name: "iPads & Tablets", short: "Tablets", option: "Storage" },
+  { slug: "audio", name: "Sounds", short: "Sounds", option: "Option" },
+  { slug: "wearables", name: "Smartwatches", short: "Watches", option: "Size" },
+  { slug: "accessories", name: "Accessories", short: "Accessories", option: "Option" },
+  { slug: "gaming", name: "Gaming", short: "Gaming", option: "Edition" },
+  { slug: "televisions", name: "Televisions", short: "TVs", option: "Screen size" },
+  { slug: "air-conditioners", name: "Air Conditioners", short: "ACs", option: "Capacity" },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
