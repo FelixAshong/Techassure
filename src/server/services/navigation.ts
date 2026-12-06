@@ -1,5 +1,5 @@
 import "server-only";
-import { PRICE_PRESETS } from "@/components/shop/params";
+import { inPreset, PRICE_PRESETS } from "@/components/shop/params";
 import type { Product } from "@/lib/types";
 import { primaryVariant, queryProducts } from "./catalog";
 
@@ -147,10 +147,7 @@ export async function categoryMenus(): Promise<Record<string, CategoryMenu>> {
             title: "By price",
             pills: false,
             links: PRICE_PRESETS.filter((r) => r.id !== "all").flatMap((r) => {
-              const n = list.filter((p) => {
-                const price = primaryVariant(p).price;
-                return (r.min === undefined || price >= r.min) && (r.max === undefined || price <= r.max); // same bounds as the shop filter
-              }).length;
+              const n = list.filter((p) => inPreset(primaryVariant(p).price, r)).length; // same bounds as the shop filter
               return n ? [{ label: r.label, href: join(m.href, `price=${r.id}`), note: String(n) }] : [];
             }),
           };
