@@ -1,7 +1,8 @@
 import "server-only";
 import { percentOff } from "@/lib/money";
 import { estimateTradeIn } from "@/lib/trade-in";
-import { CATEGORIES, type StoreSettings } from "@/lib/types";
+import { categoryTiles } from "@/lib/product";
+import type { StoreSettings } from "@/lib/types";
 import { brands as BRAND_LOGOS } from "@/data/brands";
 import { queryProducts, toCard } from "./catalog";
 import { imageFit } from "./media";
@@ -70,8 +71,9 @@ const SPOTLIGHT = {
   /** "Deal of the Day" slides, in order. `look` picks the slide design: "split" is the light
       split with the blue slash and accessories, "bigprice" a huge price with the products on the right. */
   dealsOfTheDay: [
-    { slug: "samsung-galaxy-z-fold7", look: "split", extras: ["beats-solo-pro", "airpods-pro-3"] },
-    { slug: "iphone-18-pro-max", look: "bigprice", extras: ["airpods-max-usb-c", "airpods-pro-3"] },
+    // `photo` replaces the product's main photo on the slide only.
+    { slug: "samsung-galaxy-z-fold7", look: "split", extras: [], photo: "/images/products/galaxy-z-fold7-blue-shadow.png" },
+    { slug: "iphone-18-pro-max", look: "bigprice", extras: [], photo: "/images/products/iphone-18-pro-max-lineup.png" },
     // The MacBook on its own, in its product photo; `wide` gives a laptop a wider, larger stage.
     { slug: "macbook-pro-14-m6", look: "split", extras: [], wide: true },
   ],
@@ -164,8 +166,8 @@ export async function homePageData(settings: StoreSettings) {
     SPOTLIGHT.dealsOfTheDay.flatMap((d) => {
       const p = product(d.slug);
       if (!p) return [];
-      // the deal shows the product's main photo, not its card-only photo
-      const card = { ...toCard(p), image: p.images[0] };
+      // the deal shows the product's main photo (or the slide's own), not its card-only photo
+      const card = { ...toCard(p), image: "photo" in d ? d.photo : p.images[0] };
       return [
         (async () => ({
           look: d.look,
@@ -205,12 +207,7 @@ export async function homePageData(settings: StoreSettings) {
   const ukUsedPhones = ukUsed.filter((c) => c.category === "phones" && c.brand === "Apple");
 
   // Shop by category: each tile shows a featured (else the newest) in-stock product of that category.
-  const categories = CATEGORIES.flatMap((c) => {
-    const inCat = live.filter((p) => p.category === c.slug);
-    if (!inCat.length) return [];
-    const pick = inCat.find((p) => p.featured) ?? inCat[0];
-    return [{ slug: c.slug, name: c.short, count: inCat.length, image: { src: pick.cardImage ?? pick.images[0], alt: "" } }];
-  });
+  const categories = categoryTiles(live);
 
   // Each product appears in one row only: rows lower down skip what the spotlight and Best Deals show.
   const shown = new Set<string>([...dealIds, ...bestDeals.map((c) => c.id)]);
